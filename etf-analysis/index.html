@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ETF 持股分析</title>
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#f7f7f5; --surface:#fcfcfb; --ink:#0b0b0b; --ink-soft:#52514e; --muted:#7b7a76;
+    --line:#e3e2de; --grid:#ecebe7; --accent:#2b5fa8;
+    --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:where(:not([data-theme="light"])){
+      color-scheme:dark;
+      --bg:#15161a; --surface:#1a1a19; --ink:#f0efec; --ink-soft:#c3c2b7; --muted:#8d8c86;
+      --line:#2c2e35; --grid:#2a2a28; --accent:#7aa8e0;
+      --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500;
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#15161a; --surface:#1a1a19; --ink:#f0efec; --ink-soft:#c3c2b7; --muted:#8d8c86;
+    --line:#2c2e35; --grid:#2a2a28; --accent:#7aa8e0;
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Helvetica Neue",Arial,sans-serif; line-height:1.6;}
+  .wrap{max-width:860px; margin:0 auto; padding:56px 16px 60px;}
+  a.home-link{position:fixed; top:14px; left:14px; z-index:10; font-size:.82rem; color:var(--accent);
+    background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:4px 12px; text-decoration:none;}
+  h1{font-size:1.5rem; margin:0 0 6px;}
+  h2{font-size:1.05rem; margin:30px 0 8px;}
+  .sub{color:var(--ink-soft); font-size:.9rem; margin:0 0 20px;}
+  footer{margin-top:40px; font-size:.78rem; color:var(--muted);}
+
+  .list{display:grid; gap:12px;}
+  a.card{display:block; background:var(--surface); border:1px solid var(--line); border-radius:10px;
+    padding:16px 20px; text-decoration:none; color:inherit;}
+  a.card:hover{border-color:var(--accent);}
+  .card .name{font-weight:600; font-size:1.05rem;}
+  .card .name::after{content:" →"; color:var(--accent);}
+  .card .path{font-size:.78rem; color:var(--muted); font-family:ui-monospace,monospace; margin-top:4px;}
+  .search{width:100%; padding:10px 14px; font-size:.95rem; border:1px solid var(--line); border-radius:8px;
+    background:var(--surface); color:var(--ink); margin:0 0 16px;}
+  .empty{color:var(--muted);}
+</style>
+</head>
+<body>
+<a class="home-link" href="../index.html">← 回首頁</a>
+<div class="wrap">
+  <h1>ETF 持股分析</h1>
+  <p class="sub">ETF 前十大持股的基本面與近期財務表現簡介，全程 WebSearch 查證並附來源。檔名帶產出日期，最新在最上面。僅供研究參考，非投資建議。</p>
+  <input class="search" id="q" type="search" placeholder="輸入 ETF 代號或名稱搜尋" autocomplete="off">
+  <div class="list" id="list">
+<!-- ETF:START -->
+    <a class="card" href="00678_群益NBI生技_持股分析_20261202.html">
+      <div class="name">00678　群益NBI生技</div>
+      <div class="path">ETF 持股分析 · 2026-12-02 · etf-analysis/00678_群益NBI生技_持股分析_20261202.html</div>
+    </a>
+<!-- ETF:END -->
+  </div>
+  <footer>最後更新：2026-12-02</footer>
+</div>
+<script>
+document.getElementById('q').addEventListener('input',function(e){
+  var q=e.target.value.trim().toLowerCase();
+  document.querySelectorAll('#list a.card').forEach(function(c){
+    c.style.display=(!q||c.textContent.toLowerCase().indexOf(q)>=0)?'':'none';
+  });
+});
+</script>
+</body>
+</html>
