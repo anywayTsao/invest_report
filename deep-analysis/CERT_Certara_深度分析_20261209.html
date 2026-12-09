@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CERT Certara　投資邏輯深度分析</title>
+  <meta property="og:title" content="CERT Certara　投資邏輯深度分析">
+  <meta property="og:description" content="Certara：軟體首度雙位數成長是轉型亮點，但服務疲弱、EPS指引下修且PE約34倍，建議僅以1–2%試單，等突破11.87或回測10.35至11.04不破再進。">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="CERT Certara　投資邏輯深度分析">
+  <meta name="twitter:description" content="Certara：軟體首度雙位數成長是轉型亮點，但服務疲弱、EPS指引下修且PE約34倍，建議僅以1–2%試單，等突破11.87或回測10.35至11.04不破再進。">
+  <style>
+    /* ============================================================
+       Design system 沿用 industry-tracker 的 navy/orange 風格
+       （.claude/skills/industry-tracker/resource/report_template.html），
+       只把正文換成 deep-analysis 自己的章節內容。
+       ============================================================ */
+    :root {
+      --navy: #1F3A5F;
+      --navy-d: #15233B;
+      --orange: #E8853B;
+      --text: #1E293B;
+      --text-dim: #64748B;
+      --border: #E2E8F0;
+      --bg: #fff;
+      --paper: #fff;
+      --green: #16A34A;
+      --green-d: #15803D;
+      --green-bg: #F0FDF4;
+      --red: #DC2626;
+      --red-d: #B91C1C;
+      --red-bg: #FEF2F2;
+      --amber: #F59E0B;
+      --amber-d: #92400E;
+      --amber-bg: #FFF8E1;
+      --thead: #EDEEF1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 14px;
+      background: var(--bg);
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 24px auto;
+      background: var(--paper);
+      padding: 0 0 40px;
+    }
+
+    a {
+      color: var(--navy);
+    }
+
+    .banner {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-d) 100%);
+      color: #fff;
+      padding: 36px 44px 30px;
+    }
+
+    .banner .label {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      color: #9DB2CE;
+      font-weight: 700;
+    }
+
+    .banner h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 8px 0 10px;
+      line-height: 1.4;
+    }
+
+    .banner .sub {
+      font-size: 13px;
+      color: #C9D6E8;
+      line-height: 1.8;
+    }
+
+    .banner .badges {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 12px;
+    }
+
+    /* 錨點導覽列 */
+    nav.subnav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--paper);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      padding: 0 44px;
+    }
+
+    nav.subnav a {
+      white-space: nowrap;
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 13px 12px;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav.subnav a:hover {
+      color: var(--navy);
+      border-bottom-color: var(--orange);
+    }
+
+    nav.subnav a.home-link {
+      color: var(--navy);
+      border-right: 1px solid var(--border);
+      margin-right: 6px;
+      padding-right: 16px;
+    }
+
+    nav.subnav a.home-link:hover {
+      color: var(--orange);
+      border-bottom-color: var(--orange);
+    }
+
+    .body-wrap {
+      padding: 32px 44px 0;
+    }
+
+    .exec {
+      background: var(--amber-bg);
+      border-left: 5px solid var(--amber);
+      border-radius: 6px;
+      padding: 20px 26px;
+      margin-bottom: 20px;
+    }
+
+    .exec .exec-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-d);
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .exec p {
+      font-size: 14.5px;
+      line-height: 1.85;
+      color: #1F2937;
+    }
+
+    .exec b {
+      color: var(--amber-d);
+    }
+
+    h2.section {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      border-left: 5px solid var(--navy);
+      padding-left: 14px;
+      margin: 44px 0 18px;
+      scroll-margin-top: 54px;
+    }
+
+    h2.section span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    h3.sub {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy-d);
+      margin: 26px 0 12px;
+    }
+
+    p {
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-bottom: 14px;
+    }
+
+    ul li {
+      margin-bottom: 6px;
+      line-height: 1.7;
+    }
+
+    ul.checklist {
+      list-style: none;
+      padding-left: 2px;
+    }
+
+    ul.checklist li::before {
+      content: "⬜ ";
+      color: var(--text-dim);
+    }
+
+    ul.checklist li.checked::before {
+      content: "✅ ";
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+
+    .card h3.sub:first-child {
+      margin-top: 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 8px 0 20px;
+    }
+
+    .stat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 7px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .stat .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+
+    .stat .v {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-top: 5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 18px;
+      font-size: 12.8px;
+    }
+
+    thead th {
+      background: var(--thead);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td,
+    tr td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    tr th {
+      background: var(--thead);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.current td {
+      background: var(--amber-bg);
+      font-weight: 700;
+      color: var(--amber-d);
+    }
+
+    .tbl-wrap {
+      overflow-x: auto;
+    }
+
+    /* 建議戰略 / 情緒判斷 用色語意膠囊（pos=綠／warn=橘／neg=紅／空字串=中性navy） */
+    .pill {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 14px;
+      background: #F1F5F9;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .pill.pos {
+      background: var(--green-bg);
+      color: var(--green-d);
+      border-color: transparent;
+    }
+
+    .pill.neg {
+      background: var(--red-bg);
+      color: var(--red-d);
+      border-color: transparent;
+    }
+
+    .pill.warn {
+      background: var(--amber-bg);
+      color: var(--amber-d);
+      border-color: transparent;
+    }
+
+    span.g {
+      color: var(--green-d);
+      font-weight: 700;
+    }
+
+    span.r {
+      color: var(--red-d);
+      font-weight: 700;
+    }
+
+    span.w {
+      color: var(--amber-d);
+      font-weight: 700;
+    }
+
+    .warn-box {
+      background: var(--red-bg);
+      border: 1px solid #FECACA;
+      border-left: 4px solid var(--red);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 10px 0 18px;
+      font-size: 13px;
+      line-height: 1.75;
+      color: #7F1D1D;
+    }
+
+    .warn-box b {
+      color: var(--red-d);
+    }
+
+    /* ---- 投資重點快照（簡易分析區塊）專用樣式 ---- */
+    .snap-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .snap-hero .snap-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.5;
+    }
+
+    .snap-hero .snap-desc {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-top: 4px;
+      line-height: 1.7;
+    }
+
+    .snap-eps {
+      text-align: right;
+    }
+
+    .snap-eps .v {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .snap-eps .v.pos {
+      color: var(--green-d);
+    }
+
+    .snap-eps .v.neg {
+      color: var(--red-d);
+    }
+
+    .snap-eps .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    .snap-hist {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 8px 0 20px;
+    }
+
+    .kpi {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid #94A3B8;
+      border-radius: 7px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .kpi.pos {
+      border-top-color: var(--green);
+    }
+
+    .kpi.neg {
+      border-top-color: var(--red);
+    }
+
+    .kpi.warn {
+      border-top-color: var(--amber);
+    }
+
+    .kpi .v {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .kpi .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.5;
+      margin-top: 5px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 8px 0 20px;
+    }
+
+    .pillar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+
+    .pillar .ptype {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--orange);
+    }
+
+    .pillar .ptitle {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 4px 0;
+    }
+
+    .pillar .pkey {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .pillar ul {
+      padding-left: 18px;
+      margin-bottom: 0;
+      font-size: 12.8px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-d);
+      background: var(--amber-bg);
+      padding: 1px 8px;
+      border-radius: 10px;
+      margin-left: 6px;
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: -8px;
+    }
+
+    @media (max-width: 900px) {
+
+      .kpis,
+      .pillars {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .kpis,
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+
+      .snap-eps {
+        text-align: left;
+      }
+    }
+
+    footer.foot {
+      margin-top: 40px;
+      padding: 20px 44px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.8;
+      scroll-margin-top: 54px;
+    }
+
+    @media (max-width: 900px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .banner,
+      .body-wrap {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      nav.subnav {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      footer.foot {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      table {
+        font-size: 11.5px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .page {
+        margin: 0;
+        max-width: 100%;
+      }
+
+      nav.subnav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <div class="banner">
+      <div class="label">DEEP ANALYSIS · 深度分析</div>
+      <h1>CERT Certara — 投資邏輯深度分析</h1>
+      <div class="sub">當前股價：11.10 USD　|　當前 PE：約34x（近4季調整後EPS 0.32）　|　52 週區間：4.45 – 12.61</div>
+      <div class="badges">
+        <span class="badge">分析日期 2026-12-09</span>
+        <span class="badge">框架：五大商業邏輯＋PE/PEG＋生命週期＋VCP＋凱利</span>
+        <span class="badge">目前階段：4 多頭上漲</span>
+        <span class="badge">建議戰略：分批進場</span>
+      </div>
+    </div>
+
+    <nav class="subnav">
+      <a class="home-link" href="../index.html">← 回首頁</a>
+      <a href="#summary">結論摘要</a>
+      <a href="#snapshot">投資重點快照</a>
+      <a href="#enterprise">企業價值</a>
+      <a href="#valuation">市場估值</a>
+      <a href="#lifecycle">生命週期</a>
+      <a href="#vcp">VCP進出場</a>
+      <a href="#portfolio">投資組合</a>
+      <a href="#watch">後續觀測</a>
+      <a href="#disclaimer">重要提醒</a>
+      <a href="#sources">資料來源</a>
+    </nav>
+
+    <div class="body-wrap">
+
+      <!-- ============ 結論摘要 ============ -->
+      <h2 class="section" id="summary">結論摘要<span>SUMMARY</span></h2>
+      <div class="exec">
+        <div class="exec-label">EXECUTIVE SUMMARY · 一句話總結</div>
+        <p>軟體首度雙位數成長是轉型亮點，但服務疲弱、EPS指引下修且PE約34倍，建議僅以1–2%試單，等突破11.87或回測10.35至11.04不破再進。</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="l">企業價值</div><div class="v">平庸</div></div>
+        <div class="stat"><div class="l">市場估值</div><div class="v">偏高</div></div>
+        <div class="stat"><div class="l">股價階段</div><div class="v">4 多頭上漲</div></div>
+        <div class="stat"><div class="l">建議倉位</div><div class="v">試單倉 1–2%</div></div>
+      </div>
+
+      <div class="card">
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>維度</th><th>結論</th><th>信心度</th></tr>
+            <tr><td>企業價值</td><td>平庸</td><td>中</td></tr>
+            <tr><td>市場估值</td><td>偏高（PEG ≈ 約3.3）</td><td>中</td></tr>
+            <tr><td>股價階段</td><td>4 多頭上漲</td><td>中</td></tr>
+            <tr><td>建議戰略</td><td><span class="pill pos">分批進場</span></td><td>—</td></tr>
+            <tr><td>建議倉位</td><td>試單倉 1–2%</td><td>—</td></tr>
+          </table>
+        </div>
+        <h3 class="sub">主要風險</h3>
+        <ul><li>服務營收與預訂持續下滑</li><li>調整後EPS指引低於前一年，估值偏高</li><li>債務約291M與GAAP持續經營虧損</li></ul>
+        <h3 class="sub">主要催化劑</h3>
+        <ul><li>軟體成長持續雙位數並帶動2027指引</li><li>FDA減少動物試驗帶動模型導向需求</li><li>庫藏股與新管理層改善執行</li></ul>
+      </div>
+
+      <!-- ============ 投資重點快照（原「簡易分析」報告的全部內容） ============ -->
+      <h2 class="section" id="snapshot">投資重點快照<span>SNAPSHOT · 簡易分析完整內容</span></h2>
+
+      <div class="card">
+        <div class="snap-hero">
+          <div>
+            <div class="snap-title">Certara · 生物模擬與藥物開發軟體 · 軟體加速但服務疲弱的轉型股</div>
+            <div class="snap-desc">生技製藥軟體與服務 · 軟體約51%／服務約49%(Q3 2026) · 全球逾2600家藥廠與機構 · 轉型期</div>
+          </div>
+          <div class="snap-eps">
+            <div class="v pos">0.44</div>
+            <div class="l">2025（調整後稀釋EPS，含已出售業務） EPS（USD）· 截至 2026-12-09</div>
+          </div>
+        </div>
+        <div class="snap-hist">2024 調整後EPS 0.45｜26Q3 調整後EPS 0.09｜2025 營收 +9%（2026 指引 +2~3%）</div>
+      </div>
+
+      <div class="exec">
+        <div class="exec-label">THESIS · 核心論述</div>
+        <p>Certara 是全球領先的生物模擬（PBPK／QSP）與藥物開發軟體供應商，2026年5月出售法規與醫學寫作業務後聚焦軟體。<b>Q3 2026 軟體營收年增11%，為兩年來首度雙位數</b>，但<span class='r'>服務營收年減2%、2026全年調整後EPS指引僅0.31–0.34</span>，股價自低點4.45反彈約150%已反映轉型預期。成敗關鍵在軟體加速能否持續並帶動EPS重回成長，以及新CEO的執行力。</p>
+      </div>
+
+      <div class="kpis"><div class="kpi pos"><div class="v">94.9M</div><div class="l">26Q3 營收<br>年增 4%</div></div><div class="kpi pos"><div class="v">+11%</div><div class="l">26Q3 軟體營收<br>首度雙位數(兩年)</div></div><div class="kpi"><div class="v">31.8%</div><div class="l">26Q3 調整後EBITDA率<br>去年同期 31.5%</div></div><div class="kpi neg"><div class="v">0.31–0.34</div><div class="l">2026 調整後EPS指引<br>低於2025的0.44</div></div><div class="kpi warn"><div class="v">~34x</div><div class="l">近4季調整後EPS PE<br>股價 11.10</div></div><div class="kpi pos"><div class="v">214.9M</div><div class="l">現金(26Q3)<br>債務約291M</div></div></div>
+
+      <h3 class="sub">KEY SWING FACTORS · 三大支柱</h3>
+      <div class="pillars"><div class="pillar"><div class="ptype">GROWTH</div><div class="ptitle">成長動能</div><div class="pkey">軟體 TTM 預訂 +8%、26Q3 軟體預訂 +15%</div><ul><li>26Q3 軟體營收48.8M(+11%)，軟體預訂46.9M(+15%)，領先指標轉強</li><li>服務營收46.1M(-2%)，服務預訂-5%，TTM 預訂出貨比1.15</li><li>2026 全年營收成長指引收斂至2~3%，軟體高於區間、服務低於區間</li></ul></div><div class="pillar"><div class="ptype">MOAT</div><div class="ptitle">競爭護城河</div><div class="pkey">監管認可的模擬平台與轉換成本</div><ul><li>Simcyp、Phoenix 等為FDA／EMA審查常見工具，具轉換成本與品牌</li><li>服務客戶逾2600家，跨70國，法規科學知識累積</li><li>新增Chemaxon等併購擴大軟體組合，唯有機成長僅個位數至低雙位數</li></ul></div><div class="pillar"><div class="ptype">RISK</div><div class="ptitle">風險</div><div class="pkey">服務疲弱＋EPS指引下修＋估值偏高</div><ul><li>調整後EPS指引由0.45左右降至0.31–0.34，主因業務出售與稅率</li><li>一線大型藥廠服務需求偏弱，法規服務已出售</li><li>近4季調整後PE約34倍，PEG遠高於1</li></ul></div></div>
+
+      <div class="card">
+        <h3 class="sub">損益軌跡 （2023–2025 與 26Q3；營收單位：百萬美元）</h3>
+        <div class="tbl-wrap"><table><tr><th>項目</th><th>2023</th><th>2024</th><th>2025</th><th>26Q3</th></tr><tr><td>營收(百萬美元)</td><td>N/A</td><td>385.1</td><td>418.8</td><td>94.9</td></tr><tr><td>毛利率</td><td>N/A</td><td>59.9%</td><td>61.5%</td><td>66.9%</td></tr><tr><td>營益率</td><td>N/A</td><td>-0.4%</td><td>5.0%</td><td>2.4%</td></tr><tr><td>EPS(USD)</td><td>N/A</td><td>0.45</td><td>0.44</td><td>0.09</td></tr><tr><td>ROE</td><td>N/A</td><td>N/A</td><td>N/A</td><td>—</td></tr></table></div>
+        <p class="note">EPS為調整後稀釋EPS（GAAP為-0.08／-0.01）；毛利率為營收減營業成本自行推算；2024-2025含已於2026/5/8出售的法規與醫學寫作業務，26Q3為持續經營單位（去年同期重編為90.9M，原報104.6M）。2023年與ROE未查證。</p>
+        <h3 class="sub">近 5 季損益</h3>
+        <div class="tbl-wrap"><table><tr><th>季別</th><th>營收(百萬美元)</th><th>毛利率</th><th>EPS(USD)</th></tr><tr><td>25Q3(重編)</td><td>90.9</td><td>63.3%</td><td>0.09</td></tr><tr><td>25Q4(原報)</td><td>103.6</td><td>N/A</td><td>0.09</td></tr><tr><td>26Q1(原報)</td><td>106.9</td><td>N/A</td><td>0.09</td></tr><tr><td>26Q2</td><td>93.3</td><td>N/A</td><td>0.05</td></tr><tr><td>26Q3</td><td>94.9</td><td>66.9%</td><td>0.09</td></tr></table></div>
+        <p class="note">25Q4與26Q1為出售前原報口徑（含寫作業務），26Q2起為持續經營；調整後EPS，26Q2為由9個月0.23扣除Q1、Q3推算。</p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">KEY WATCH 關鍵觀察點</h3>
+        <ul><li>26Q3 軟體營收年增11%、軟體預訂年增15%，為兩年來首次雙位數成長，是轉型成敗的核心觀察</li><li>2026全年指引：營收成長2~3%、調整後EBITDA率29~31%、調整後EPS 0.31–0.34，EPS低於2025年0.44</li><li>前9個月買回庫藏股57.4M美元，庫藏股由約4.9M股增至約14.5M股，稀釋股數指引155–157M</li><li>現金214.9M、債務約291.2M，前9個月持續經營營業現金流46.3M</li><li>近3場指引檢核：Q2 重申營收0~4%並於Q3收斂至2~3%，EPS區間由0.31–0.36縮為0.31–0.34，指引尚屬可達；管理層可信度：中（新CEO上任僅一年，歷史資料短）</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">催化劑 CATALYSTS</h3>
+        <ul><li>軟體營收持續雙位數成長並反映於2027指引<span class="tag">（待驗證）</span></li><li>新CEO Jon Resnick與新任CCO、CPO推動產品與銷售重整<span class="tag">（進行中）</span></li><li>FDA／EMA減少動物試驗，推動模型導向藥物開發(NAMs)需求<span class="tag">（結構性）</span></li><li>庫藏股與去槓桿，現金214.9M<span class="tag">（進行中）</span></li><li>2027年財測於約2月底財報公布<span class="tag">（待驗證）</span></li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">主要風險 KEY RISKS</h3>
+        <ul><li>服務營收26Q3年減2%、服務預訂年減5%，占營收約49%</li><li>2026調整後EPS指引0.31–0.34較2025的0.44明顯下降</li><li>GAAP仍為持續經營虧損：26Q3 -3.6M，前9個月 -21.5M</li><li>債務約291M，利息負擔壓縮EPS</li><li>近4季調整後PE約34倍，估值偏高</li><li>AI原生工具與大型藥廠自建模擬能力可能侵蝕市占</li></ul>
+        <p class="note">估值提醒：股價11.10，約34倍近4季調整後EPS、EV/EBITDA約16倍；對個位數至低雙位數EPS成長偏高，須軟體加速確認。｜ 生命週期：成熟期後段轉型：軟體進入再加速嘗試，服務為成熟甚至停滯，整體屬低成長利基壟斷型軟體</p>
+      </div>
+
+      <!-- ============ 企業價值分析（五大商業邏輯） ============ -->
+      <h2 class="section" id="enterprise">企業價值分析<span>FIVE-PILLAR BUSINESS LOGIC</span></h2>
+
+      <div class="card">
+        <h3 class="sub">1.1 經營團隊</h3>
+        <ul>
+          <li><b>資訊透明度：</b>中高：財報稿主動揭露持續經營與已出售業務拆分、預訂與TTM出貨比，並說明服務預訂疲弱原因；但未提供積壓訂單與AI相關量化資訊。</li>
+          <li><b>言行一致性：</b>中：2026指引在Q1因出售業務重編，Q2重申營收，Q3收斂營收至2~3%、EPS上限由0.36降至0.34，大致落於原區間；新CEO上任一年，記錄不足8季。</li>
+          <li><b>資本配置：</b>偏重庫藏股（前9個月57.4M）與出售非核心業務（寫作業務），債務約291M維持不動；併購轉為小型補強（Chemaxon），對成長空間而言有限。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.2 產業趨勢</h3>
+        <ul>
+          <li><b>產業生命週期：</b>成長初期至成熟：生物模擬軟體隨FDA減少動物試驗與模型導向開發而受惠，但生技預算循環與大藥廠需求影響服務端。</li>
+          <li><b>市場規模：</b>TAM 生物模擬與藥物開發軟體/服務市場，規模未取得可驗證的單一權威數字，不予推估 ／ SAM 公司對外揭露客戶逾2600家，具體SAM未查證 ／ SOM TTM 軟體預訂202.4M、服務預訂206.8M，合計約409M</li>
+          <li><b>競爭格局：</b>主要為Simulations Plus、Schrodinger、Dassault(BIOVIA)等軟體商，以及IQVIA、ICON等CRO；Certara在PBPK與監管遞交領域具領先，確切市占未取得可驗證數據。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.3 商業模式</h3>
+        <ul>
+          <li><b>價值主張：</b>以模型取代部分臨床與動物試驗，縮短審查時程並降低藥物開發成本，產品為FDA／EMA常見遞交工具。</li>
+          <li><b>目標客群與通路：</b>全球生技製藥公司（含大型藥廠）、學研機構與監管機關，透過直銷與年度授權／服務專案銷售。</li>
+        </ul>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>含金量指標</th><th>數值</th></tr>
+            <tr><td>營業利益率</td><td>2.4%（26Q3持續經營 2.3/94.9）；調整後EBITDA率31.8%（含金量 低）</td></tr>
+            <tr><td>營業現金流／稅後淨利</td><td>GAAP淨損，不適用；前9個月持續經營OCF 46.3M</td></tr>
+            <tr><td>資本支出／營收</td><td>約8%（9個月資本支出含軟體資本化22.7M／營收282.3M）</td></tr>
+            <tr><td>現金循環天數</td><td>未取得</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.4 競爭優勢</h3>
+        <ul>
+          <li><b>類型：</b>轉換成本、品牌（監管認可）、專利／專有模型</li>
+          <li><b>強度與期間：</b>監管遞交慣性與資料庫累積使軟體黏著度高，預期可持續5年以上，但服務端差異化有限、AI工具可能壓縮定價。</li>
+          <li><b>ROE 軌跡：</b>GAAP淨損，ROE近年約0%上下；股東權益1,062.8M（2025年底），大量商譽使資產報酬率偏低</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.5 成長動能</h3>
+        <ul>
+          <li><b>營收驅動：</b>軟體(約51%)×授權續約與漲價；服務(約49%)×專案數量與ASP；客戶集中於大型藥廠，TTM軟體預訂+8%、服務預訂-2%。</li>
+          <li><b>毛利率改善動能：</b>出售低毛利寫作業務使毛利率由約63%升至約67%；5%裁員與規模效益；軟體占比提高。</li>
+          <li><b>EPS 三大引擎：</b>股數由庫藏股減少（稀釋股數指引155–157M，高於2025的160–162M下降），ROE偏低，EPS成長主要靠軟體占比提高與利潤率，而非ROE。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.6 經營假設（三情境）</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>情境</th><th>未來 3 年 EPS CAGR</th><th>對應企業價值</th></tr>
+            <tr><td>悲觀</td><td>約-3%</td><td>軟體成長回落至個位數、服務持續衰退，企業價值平庸</td></tr>
+            <tr><td>高機率</td><td>約10%</td><td>軟體高個位至低雙位數成長、EBITDA率穩定，企業價值平庸偏優質</td></tr>
+            <tr><td>樂觀</td><td>約18%</td><td>軟體持續雙位數＋服務止穩，槓桿與庫藏股放大EPS，企業價值優質</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ 市場估值（PEG / PE） ============ -->
+      <h2 class="section" id="valuation">市場估值<span>PEG / PE VALUATION</span></h2>
+
+      <div class="card">
+        <h3 class="sub">2.1 估值現況</h3>
+        <ul>
+          <li>近 4 季 EPS：0.32（近4季調整後，Q4'25 0.09＋9個月 0.23）</li>
+          <li>預估 G（未來 3–5 年 EPS CAGR）：約10% — 依據：以2026指引中點0.325為基期，假設軟體約高個位至低雙位數成長、EBITDA率29~31%、持續買回；FactSet共識未取得，Yahoo顯示的2026年0.45已為出售前口徑，不採用。</li>
+          <li><b>靜態 PE：</b>約34.7x</li>
+          <li><b>動態 PE：</b>約34x（以2026指引中點0.325）</li>
+          <li><b>PEG：</b>約3.3</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.2 PEG 區間對照</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>市場情緒</th><th>PEG 區間</th><th>目前是否符合</th></tr>
+            <tr><td>貪婪興奮</td><td>1.5–2.0</td><td></td></tr><tr class="current"><td>樂觀開心</td><td>1.2–1.5</td><td>✓</td></tr><tr><td>過渡階段</td><td>0.8–1.2</td><td></td></tr><tr><td>悲觀失望</td><td>0.6–0.8</td><td></td></tr><tr><td>恐懼絕望</td><td>0.4–0.6</td><td></td></tr>
+          </table>
+        </div>
+        <p>→ <b>市場情緒判斷：</b><span class="pill">樂觀開心</span></p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.3 PE 預估區間</h3>
+        <ul>
+          <li>合理 PE 區間：20x – 28x</li>
+          <li>對應股價區間：約7.4 – 約10.4</li>
+          <li>便宜價：7.0　|　合理價：9.0　|　偏高價：11.0　|　昂貴價：13.0</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.4 安全邊際三層級</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>層級</th><th>評估</th></tr>
+            <tr><td>市場估值 MOS</td><td>約-19%（合理價9.0對11.10）</td></tr>
+            <tr><td>企業價值 MOS</td><td>約+10%（未來3年企業價值估約12.2 對11.10，未計風險）</td></tr>
+            <tr><td>投資組合 MOS</td><td>單檔上限約2%，限生技工具／軟體曝險</td></tr>
+          </table>
+        </div>
+      </div>
+
+      
+
+      <!-- ============ 股價生命週期定位 ============ -->
+      <h2 class="section" id="lifecycle">股價生命週期定位<span>SWING LIFECYCLE STAGE</span></h2>
+
+      <div class="card">
+        <h3 class="sub">3.1 技術面快照</h3>
+        <ul>
+          <li>股價 vs 50 / 150 / 200 DMA：收盤11.10；50DMA 10.57（+5.0%）／150DMA 8.15（+36.2%）／200DMA 7.68（+44.5%）</li>
+          <li>200 DMA 趨勢：上揚</li>
+          <li>近 6 個月波段高低點：墊高</li>
+          <li>量價型態：量價中性（10日均量為50日均量的0.92倍）</li>
+          <li>股價乖離（季線）：+8.2%（相對60MA 10.26）</li>
+          <li>是否出現特定型態：VCP（僅1T，未成熟）</li>
+        </ul>
+        <p class="note"><b>TradingView 實測數據</b>（NASDAQ:CERT｜截至 2026-12-08 收盤）</p><ul><li>距歷史新高：-75.6%</li><li>52週高低位置：距52週高點 -12.0%／高於52週低點 +149.4%</li><li>50DMA 10.57（+5.0%）／150DMA 8.15（+36.2%）／200DMA 7.68（+44.5%）</li><li>200DMA 斜率：+4.9%（上揚）</li><li>趨勢模板通過：7/7</li><li>RSI 51.5／ADX 28.3</li><li>10日相對量：1.08</li></ul><p class="note">資料來源：TradingView；價格僅還原分割，不還原現金股利；資料依TradingView方案可能延遲；最後一根未收盤K線已剔除；currentPrice 取2026-12-08收盤11.10</p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">3.2 階段判定</h3>
+        <p>→ <b>目前處於：</b><span class="pill">4 多頭上漲</span></p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">3.3 主要風險識別</h3>
+        <ul>
+          <li>永久虧損風險：中</li>
+          <li>錯失機會風險：中</li>
+        </ul>
+      </div>
+
+      <!-- ============ VCP 型態與進出場 ============ -->
+      <h2 class="section" id="vcp">VCP 型態與進出場<span>VCP PATTERN &amp; ENTRY/EXIT</span></h2>
+      <div class="card">
+        <h3 class="sub">4.1 VCP結構檢視</h3><ul><li>分析級別：週K</li><li>收縮次數：1T（11/2高點12.61回檔至11/23低點10.35，深度17.92%；已確認）</li><li>每波回檔是否遞減至上一波一半以內：不成立（僅1T，無法比較每波是否小於上波一半）</li><li>最後一波回檔是否 &lt;5%：否（最後一波17.92%，未&lt;5%）</li><li>凹洞量能：有（2026-11-23週，量6.59M，為50週均量0.43倍；非52週最低量）</li><li>是否創新高：否（距歷史高點45.48約-75.5%；52週高點12.61已在11/2週創出）</li><li>量價配合：否（13週上漲量/下跌量0.89，量價配合不佳）</li><li>回檔深度序列：17.9%（僅1T，已確認，無進行中回檔）</li><li>基準價與突破狀態：基準價11.87（2026-11-30週）；週收11.15未站上；最後一週量為50週均量0.99倍</li><li>停損參考價：凹洞量週低點10.35／最近一波谷底10.35／基準價-7% 11.04</li></ul><p class="note">週K資料截至 2026-11-30，由 TradingView K 線機械計算</p><h3 class="sub">4.2 可能進場點</h3><div class="tbl-wrap"><table><tr><th>進場點</th><th>條件是否成立</th><th>對應停損</th><th>建議下注</th></tr><tr><td>凹洞量能點</td><td>成立：11/23當週量為50週均量0.43倍，惟僅1T且回檔17.92%，型態尚未成熟</td><td>10.35（凹洞量當週低點／最近一波谷底），約-6.8%</td><td>約20%</td></tr><tr><td>帶量突破點</td><td>未成立：週收11.15未站上基準價11.87，最後一週量約為50週均量0.99倍，未達1.4倍</td><td>11.04（基準價11.87 -7%）</td><td>約50%</td></tr><tr><td>回測成功點</td><td>未成立：尚無突破，待突破後回測基準價不破</td><td>10.35（最近一波谷底）</td><td>約30%</td></tr></table></div><h3 class="sub">4.3 七大供需轉折訊號</h3><ul class="checklist"><li>極限大量</li><li>超買反轉（季線乖離 &gt;50% / 80%）</li><li>產業逆風</li><li class="checked">利多不漲</li><li>利空下跌</li><li class="checked">量價背離</li><li>大量黑K</li></ul>
+      </div>
+
+      <!-- ============ 投資組合建議（凱利公式） ============ -->
+      <h2 class="section" id="portfolio">投資組合建議<span>KELLY POSITION SIZING</span></h2>
+
+      <div class="card">
+        <h3 class="sub">5.1 倉位定位</h3>
+        <ul>
+          <li><b>類型：</b>試單倉</li>
+          <li><b>建議週期：</b>6–18個月</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">5.2 下注比重（金字塔分批）</h3>
+        <ul>
+          <li>估計勝率：45%</li>
+          <li>估計賠率：約1.5</li>
+          <li>1/4 凱利公式下的最大下注比重：約2%</li>
+          <li><b>目前建議買入：</b>目前11.10屬偏高價（合理價約9.0）；僅在突破11.87帶量或回測10.35至11.04不破時，以試單倉1–2%分批進場，不追高；9.0以下合理價可加到3%，7.0以下便宜價可到5%。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">5.3 預先設定的賣出條件</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>賣出理由</th><th>觸發條件</th></tr>
+            <tr><td>錯判買進理由</td><td>軟體營收成長回落至個位數（低於+6%），或軟體預訂年增低於5%</td></tr><tr><td>買進理由消失</td><td>2027指引調整後EPS低於0.31，或調整後EBITDA率低於29%</td></tr><tr><td>市場估值過高</td><td>股價高於13且PEG大於3，或週K出現極限大量收黑</td></tr><tr><td>機會成本過高</td><td>出現PEG小於1且軟體成長更快的標的，或股價跌破10.35仍無基本面改善</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ 後續觀測重點 ============ -->
+      <h2 class="section" id="watch">後續觀測重點<span>FORWARD WATCHLIST</span></h2>
+
+      <div class="card">
+        <h3 class="sub">質化催化劑</h3>
+        <ul><li>FDA／EMA認可更多模型導向證據(NAMs)</li><li>新任CCO Julien Perrier與CPO Grant Peterson帶動銷售與產品整合</li><li>AI功能納入Simcyp／Phoenix平台提升定價</li><li>出售寫作業務後毛利率改善</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">量化催化劑</h3>
+        <ul>
+          <li>下次法說會：待公告（預期2027年2月底）</li>
+          <li>下次財報公布：待公告（預期2027年2月底，含2027年指引）</li>
+        </ul>
+        <p><b>關鍵觀測指標：</b></p>
+        <ul><li>軟體營收年增率與軟體預訂年增率（需維持在10%以上）</li><li>服務預訂TTM出貨比（高於1.1）</li><li>調整後EBITDA率（29–31%）</li><li>調整後稀釋EPS（2026為0.31–0.34）</li><li>稀釋股數與庫藏股買回金額</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">觸發重新評估的條件</h3>
+        <ul><li>週收盤突破11.87且量大於50週均量1.4倍：升級為進場做多</li><li>收盤跌破10.35：停損或減碼</li><li>跌至9.0以下：合理價，加碼至3%</li><li>跌至7.0以下：便宜價，可至5%</li><li>2027指引軟體成長低於10%或EPS低於0.31：重新評估買進理由</li></ul>
+      </div>
+
+      <!-- ============ 重要提醒 ============ -->
+      <h2 class="section" id="disclaimer">重要提醒<span>IMPORTANT NOTES</span></h2>
+      <div class="warn-box">
+        <p>本報告依「投資邏輯」框架建構，內容包含對企業價值、市場估值、技術面之分析判斷，<b>僅供投資邏輯思考之用，並非個別投資建議</b>。實際投資決策請依個人財務狀況、風險承受度與獨立判斷為準。</p>
+      </div>
+
+    </div>
+
+    <footer class="foot" id="sources">
+      <p style="margin-bottom:10px;"><b>資料來源：</b>Certara 2026Q3 財報新聞稿（sec.gov 8-K／certara.com，2026-11-05）、Certara 2026Q1／Q2 財報新聞稿（certara.com，2026-05-11、2026-08-04）、Certara 2025Q4 財報新聞稿（certara.com，2026-02-26）、Investing.com／StockAnalysis 分析師目標價頁面（日期不一）、TradingView（日K／週K 價量，tv_technicals.py 計算）</p>
+      <p>分析框架：投資邏輯（企業價值 × 市場估值 × 波段順向 × 投資組合）　|　由 deep-analysis workflow（stock-analysis skill 完整框架）產出　|　最後更新 2026-12-09</p>
+    </footer>
+
+  </div>
+</body>
+
+</html>

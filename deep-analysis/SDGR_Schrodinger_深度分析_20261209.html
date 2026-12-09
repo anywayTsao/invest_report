@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SDGR Schrodinger　投資邏輯深度分析</title>
+  <meta property="og:title" content="SDGR Schrodinger　投資邏輯深度分析">
+  <meta property="og:description" content="Schrodinger：仍虧損的計算藥物研發平台，ACV 指引上調但軟體收入增速疲弱，現價約合理價，建議約2%試單倉分批。">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SDGR Schrodinger　投資邏輯深度分析">
+  <meta name="twitter:description" content="Schrodinger：仍虧損的計算藥物研發平台，ACV 指引上調但軟體收入增速疲弱，現價約合理價，建議約2%試單倉分批。">
+  <style>
+    /* ============================================================
+       Design system 沿用 industry-tracker 的 navy/orange 風格
+       （.claude/skills/industry-tracker/resource/report_template.html），
+       只把正文換成 deep-analysis 自己的章節內容。
+       ============================================================ */
+    :root {
+      --navy: #1F3A5F;
+      --navy-d: #15233B;
+      --orange: #E8853B;
+      --text: #1E293B;
+      --text-dim: #64748B;
+      --border: #E2E8F0;
+      --bg: #fff;
+      --paper: #fff;
+      --green: #16A34A;
+      --green-d: #15803D;
+      --green-bg: #F0FDF4;
+      --red: #DC2626;
+      --red-d: #B91C1C;
+      --red-bg: #FEF2F2;
+      --amber: #F59E0B;
+      --amber-d: #92400E;
+      --amber-bg: #FFF8E1;
+      --thead: #EDEEF1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 14px;
+      background: var(--bg);
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 24px auto;
+      background: var(--paper);
+      padding: 0 0 40px;
+    }
+
+    a {
+      color: var(--navy);
+    }
+
+    .banner {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-d) 100%);
+      color: #fff;
+      padding: 36px 44px 30px;
+    }
+
+    .banner .label {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      color: #9DB2CE;
+      font-weight: 700;
+    }
+
+    .banner h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 8px 0 10px;
+      line-height: 1.4;
+    }
+
+    .banner .sub {
+      font-size: 13px;
+      color: #C9D6E8;
+      line-height: 1.8;
+    }
+
+    .banner .badges {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 12px;
+    }
+
+    /* 錨點導覽列 */
+    nav.subnav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--paper);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      padding: 0 44px;
+    }
+
+    nav.subnav a {
+      white-space: nowrap;
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 13px 12px;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav.subnav a:hover {
+      color: var(--navy);
+      border-bottom-color: var(--orange);
+    }
+
+    nav.subnav a.home-link {
+      color: var(--navy);
+      border-right: 1px solid var(--border);
+      margin-right: 6px;
+      padding-right: 16px;
+    }
+
+    nav.subnav a.home-link:hover {
+      color: var(--orange);
+      border-bottom-color: var(--orange);
+    }
+
+    .body-wrap {
+      padding: 32px 44px 0;
+    }
+
+    .exec {
+      background: var(--amber-bg);
+      border-left: 5px solid var(--amber);
+      border-radius: 6px;
+      padding: 20px 26px;
+      margin-bottom: 20px;
+    }
+
+    .exec .exec-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-d);
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .exec p {
+      font-size: 14.5px;
+      line-height: 1.85;
+      color: #1F2937;
+    }
+
+    .exec b {
+      color: var(--amber-d);
+    }
+
+    h2.section {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      border-left: 5px solid var(--navy);
+      padding-left: 14px;
+      margin: 44px 0 18px;
+      scroll-margin-top: 54px;
+    }
+
+    h2.section span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    h3.sub {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy-d);
+      margin: 26px 0 12px;
+    }
+
+    p {
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-bottom: 14px;
+    }
+
+    ul li {
+      margin-bottom: 6px;
+      line-height: 1.7;
+    }
+
+    ul.checklist {
+      list-style: none;
+      padding-left: 2px;
+    }
+
+    ul.checklist li::before {
+      content: "⬜ ";
+      color: var(--text-dim);
+    }
+
+    ul.checklist li.checked::before {
+      content: "✅ ";
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+
+    .card h3.sub:first-child {
+      margin-top: 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 8px 0 20px;
+    }
+
+    .stat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 7px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .stat .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+
+    .stat .v {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-top: 5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 18px;
+      font-size: 12.8px;
+    }
+
+    thead th {
+      background: var(--thead);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td,
+    tr td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    tr th {
+      background: var(--thead);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.current td {
+      background: var(--amber-bg);
+      font-weight: 700;
+      color: var(--amber-d);
+    }
+
+    .tbl-wrap {
+      overflow-x: auto;
+    }
+
+    /* 建議戰略 / 情緒判斷 用色語意膠囊（pos=綠／warn=橘／neg=紅／空字串=中性navy） */
+    .pill {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 14px;
+      background: #F1F5F9;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .pill.pos {
+      background: var(--green-bg);
+      color: var(--green-d);
+      border-color: transparent;
+    }
+
+    .pill.neg {
+      background: var(--red-bg);
+      color: var(--red-d);
+      border-color: transparent;
+    }
+
+    .pill.warn {
+      background: var(--amber-bg);
+      color: var(--amber-d);
+      border-color: transparent;
+    }
+
+    span.g {
+      color: var(--green-d);
+      font-weight: 700;
+    }
+
+    span.r {
+      color: var(--red-d);
+      font-weight: 700;
+    }
+
+    span.w {
+      color: var(--amber-d);
+      font-weight: 700;
+    }
+
+    .warn-box {
+      background: var(--red-bg);
+      border: 1px solid #FECACA;
+      border-left: 4px solid var(--red);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 10px 0 18px;
+      font-size: 13px;
+      line-height: 1.75;
+      color: #7F1D1D;
+    }
+
+    .warn-box b {
+      color: var(--red-d);
+    }
+
+    /* ---- 投資重點快照（簡易分析區塊）專用樣式 ---- */
+    .snap-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .snap-hero .snap-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.5;
+    }
+
+    .snap-hero .snap-desc {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-top: 4px;
+      line-height: 1.7;
+    }
+
+    .snap-eps {
+      text-align: right;
+    }
+
+    .snap-eps .v {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .snap-eps .v.pos {
+      color: var(--green-d);
+    }
+
+    .snap-eps .v.neg {
+      color: var(--red-d);
+    }
+
+    .snap-eps .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    .snap-hist {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 8px 0 20px;
+    }
+
+    .kpi {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid #94A3B8;
+      border-radius: 7px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .kpi.pos {
+      border-top-color: var(--green);
+    }
+
+    .kpi.neg {
+      border-top-color: var(--red);
+    }
+
+    .kpi.warn {
+      border-top-color: var(--amber);
+    }
+
+    .kpi .v {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .kpi .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.5;
+      margin-top: 5px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 8px 0 20px;
+    }
+
+    .pillar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+
+    .pillar .ptype {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--orange);
+    }
+
+    .pillar .ptitle {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 4px 0;
+    }
+
+    .pillar .pkey {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .pillar ul {
+      padding-left: 18px;
+      margin-bottom: 0;
+      font-size: 12.8px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-d);
+      background: var(--amber-bg);
+      padding: 1px 8px;
+      border-radius: 10px;
+      margin-left: 6px;
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: -8px;
+    }
+
+    @media (max-width: 900px) {
+
+      .kpis,
+      .pillars {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .kpis,
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+
+      .snap-eps {
+        text-align: left;
+      }
+    }
+
+    footer.foot {
+      margin-top: 40px;
+      padding: 20px 44px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.8;
+      scroll-margin-top: 54px;
+    }
+
+    @media (max-width: 900px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .banner,
+      .body-wrap {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      nav.subnav {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      footer.foot {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      table {
+        font-size: 11.5px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .page {
+        margin: 0;
+        max-width: 100%;
+      }
+
+      nav.subnav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <div class="banner">
+      <div class="label">DEEP ANALYSIS · 深度分析</div>
+      <h1>SDGR Schrodinger — 投資邏輯深度分析</h1>
+      <div class="sub">當前股價：24.39 USD　|　當前 PE：不適用（虧損，近4季EPS約-0.79）　|　52 週區間：10.95 – 34.00</div>
+      <div class="badges">
+        <span class="badge">分析日期 2026-12-09</span>
+        <span class="badge">框架：五大商業邏輯＋PE/PEG＋生命週期＋VCP＋凱利</span>
+        <span class="badge">目前階段：4 多頭上漲</span>
+        <span class="badge">建議戰略：分批進場</span>
+      </div>
+    </div>
+
+    <nav class="subnav">
+      <a class="home-link" href="../index.html">← 回首頁</a>
+      <a href="#summary">結論摘要</a>
+      <a href="#snapshot">投資重點快照</a>
+      <a href="#enterprise">企業價值</a>
+      <a href="#valuation">市場估值</a>
+      <a href="#lifecycle">生命週期</a>
+      <a href="#vcp">VCP進出場</a>
+      <a href="#portfolio">投資組合</a>
+      <a href="#watch">後續觀測</a>
+      <a href="#disclaimer">重要提醒</a>
+      <a href="#sources">資料來源</a>
+    </nav>
+
+    <div class="body-wrap">
+
+      <!-- ============ 結論摘要 ============ -->
+      <h2 class="section" id="summary">結論摘要<span>SUMMARY</span></h2>
+      <div class="exec">
+        <div class="exec-label">EXECUTIVE SUMMARY · 一句話總結</div>
+        <p>Schrodinger 是仍虧損的計算藥物研發平台，ACV 與藥物探索指引雙雙上調但軟體收入增速疲弱，現價約合理價，建議僅以約2%試單倉分批、等基準價 28.89 帶量突破或回測 24.66 再加碼。</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="l">企業價值</div><div class="v">平庸</div></div>
+        <div class="stat"><div class="l">市場估值</div><div class="v">合理</div></div>
+        <div class="stat"><div class="l">股價階段</div><div class="v">4 多頭上漲</div></div>
+        <div class="stat"><div class="l">建議倉位</div><div class="v">試單倉 約2%</div></div>
+      </div>
+
+      <div class="card">
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>維度</th><th>結論</th><th>信心度</th></tr>
+            <tr><td>企業價值</td><td>平庸</td><td>低</td></tr>
+            <tr><td>市場估值</td><td>合理（PEG ≈ 不適用）</td><td>低</td></tr>
+            <tr><td>股價階段</td><td>4 多頭上漲</td><td>低</td></tr>
+            <tr><td>建議戰略</td><td><span class="pill pos">分批進場</span></td><td>—</td></tr>
+            <tr><td>建議倉位</td><td>試單倉 約2%</td><td>—</td></tr>
+          </table>
+        </div>
+        <h3 class="sub">主要風險</h3>
+        <ul><li>軟體收入受 hosted 轉型延後認列，Q3 僅 +6%，ACV 增速由 +27% 降至 +17%</li><li>藥物探索收入依賴一次性里程碑，指引隱含 Q4 大幅回落</li><li>持續虧損與現金燒耗（Q3 營業損失 26.1M），現金約 373M</li></ul>
+        <h3 class="sub">主要催化劑</h3>
+        <ul><li>2027 年 ACV 指引與藥物探索管線里程碑</li><li>營運費用下降推動 2028 前後轉盈</li><li>週K 站上基準價 28.89 帶量突破</li></ul>
+      </div>
+
+      <!-- ============ 投資重點快照（原「簡易分析」報告的全部內容） ============ -->
+      <h2 class="section" id="snapshot">投資重點快照<span>SNAPSHOT · 簡易分析完整內容</span></h2>
+
+      <div class="card">
+        <div class="snap-hero">
+          <div>
+            <div class="snap-title">Schrodinger (SDGR) · 計算藥物研發軟體平台 · ACV 成長與轉盈時點之賭</div>
+            <div class="snap-desc">醫藥計算軟體 · 軟體約59%／藥物探索約37%／補助約3%（Q3 2026）· 大型藥廠與生技客戶 · 成長初期</div>
+          </div>
+          <div class="snap-eps">
+            <div class="v neg">-1.41</div>
+            <div class="l">2025 EPS（USD）· 截至 2026-12-09</div>
+          </div>
+        </div>
+        <div class="snap-hist">2024 EPS 約-2.6（推估）｜26Q3 EPS -0.50｜2025 營收 +23.3%</div>
+      </div>
+
+      <div class="exec">
+        <div class="exec-label">THESIS · 核心論述</div>
+        <p>Schrodinger 以<b>物理模擬+機器學習</b>平台向藥廠收取軟體訂閱，並以合作與自有管線分享下游價值。Q3 2026 營收 64.5M（<span class='g'>+19%</span>）、ACV 44.7M（+17%）、2026 ACV 指引上調至 222-232M，但軟體收入僅 +6%、Q3 營業損失 26.1M。核心張力在於<span class='r'>仍虧損且藥物探索靠里程碑</span>，成敗關鍵為 ACV 增速能否守住10%以上並讓 opex 低於營收成長。</p>
+      </div>
+
+      <div class="kpis"><div class="kpi"><div class="v">約269M</div><div class="l">近4季營收<br>(百萬美元)</div></div><div class="kpi pos"><div class="v">+19%</div><div class="l">Q3 2026 營收年增<br>含里程碑</div></div><div class="kpi pos"><div class="v">214M</div><div class="l">近4季 ACV<br>(+17% 單季)</div></div><div class="kpi pos"><div class="v">373M</div><div class="l">現金與有價證券<br>2026/9/30</div></div><div class="kpi neg"><div class="v">-26.1M</div><div class="l">Q3 營業損失<br>(opex -13% YoY)</div></div><div class="kpi warn"><div class="v">75%</div><div class="l">Q3 軟體毛利率<br>(YoY -2pp)</div></div></div>
+
+      <h3 class="sub">KEY SWING FACTORS · 三大支柱</h3>
+      <div class="pillars"><div class="pillar"><div class="ptype">GROWTH</div><div class="ptitle">成長動能</div><div class="pkey">2026 ACV 指引 222-232M，+12-17%</div><ul><li>Q3 營收 64.5M，+19%，九個月 182.0M（去年同期 168.6M）</li><li>藥物探索指引上調至 75-85M（Structure Therapeutics 里程碑）</li><li>hosted 占軟體收入 45%，雲端轉型長期提高黏著度</li></ul></div><div class="pillar"><div class="ptype">MOAT</div><div class="ptitle">護城河</div><div class="pkey">軟體毛利率 71-81%，客戶為大型藥廠</div><ul><li>物理模擬（FEP）平台，多年期合約帶來轉換成本</li><li>軟硬整合：軟體與藥物探索互相強化（管理層說法）</li><li>AI 原生對手與藥廠自建為侵蝕變數</li></ul></div><div class="pillar"><div class="ptype">RISK</div><div class="ptitle">風險</div><div class="pkey">仍虧損，Q3 淨損 37.7M</div><ul><li>軟體營收 Q3 +6%，前九個月軟體 106.3M 低於去年同期 116.9M</li><li>藥物探索指引隱含 Q4 回落</li><li>現金燒耗約每季數十百萬美元（第三方估算）</li></ul></div></div>
+
+      <div class="card">
+        <h3 class="sub">損益軌跡 （2023–2025 與 26Q3；營收單位：百萬美元）</h3>
+        <div class="tbl-wrap"><table><tr><th>項目</th><th>2023</th><th>2024</th><th>2025</th><th>26Q3</th></tr><tr><td>營收(百萬美元)</td><td>216.7</td><td>207.5</td><td>255.9</td><td>64.5</td></tr><tr><td>毛利率</td><td>軟體81%</td><td>軟體80%</td><td>軟體74%</td><td>總毛利約59%</td></tr><tr><td>營益率</td><td>N/A</td><td>N/A</td><td>N/A</td><td>-40.5%</td></tr><tr><td>EPS(USD)</td><td>N/A</td><td>約-2.6</td><td>-1.41</td><td>-0.50</td></tr><tr><td>ROE</td><td>N/A</td><td>N/A</td><td>N/A</td><td>—</td></tr></table></div>
+        <p class="note">毛利率欄 2023-2025 為軟體毛利率（官方稿未給總毛利）；2025 EPS -1.41 為彙整站數字、2024 為由淨損187.1M推估；Q3 2026 總毛利率 59% 為自行計算（38.3M/64.5M）；2025 年營收 255.9M 較 2024 的 207.5M 成長 23.3%；2025 Q4 含他項收益使淨利轉正。</p>
+        <h3 class="sub">近 5 季損益</h3>
+        <div class="tbl-wrap"><table><tr><th>季別</th><th>營收(百萬美元)</th><th>毛利率</th><th>EPS(USD)</th></tr><tr><td>25Q3</td><td>54.3</td><td>約52%</td><td>-0.45</td></tr><tr><td>25Q4</td><td>87.2</td><td>N/A</td><td>約+0.44（推估）</td></tr><tr><td>26Q1</td><td>58.6</td><td>約50%</td><td>約-0.81（推估）</td></tr><tr><td>26Q2</td><td>58.9</td><td>約55%</td><td>+0.08</td></tr><tr><td>26Q3</td><td>64.5</td><td>約59%</td><td>-0.50</td></tr></table></div>
+        <p class="note">毛利率為總毛利／營收自行計算（Q3 2026 起公司重分類 contribution revenue）；Q1 為半年數減 Q2 推算；Q2 淨利來自被投資公司公允價值收益，非本業。</p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">KEY WATCH 關鍵觀察點</h3>
+        <ul><li>Q3 2026 總營收 64.5M（+19%），軟體 38.2M 僅 +6%，藥物探索 24.2M 受里程碑帶動</li><li>ACV 單季 44.7M（+17%）低於 Q2 的 +27%，TTM ACV 214M</li><li>軟體毛利率 Q3 75%，較去年 -2pp，管理層目標回到高70%</li><li>九個月營業損失 116.5M，較去年同期 149.7M 收斂約22%；現金 373M</li><li>近 2 場指引達成率：2026 ACV 與藥物探索指引由 2 月至 11 月皆上調（2/2 超標）；軟體收入與 ACV 增速放緩；管理層可信度：中高</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">催化劑 CATALYSTS</h3>
+        <ul><li>2027 年度指引（2月）與 ACV 成長延續<span class="tag">（待驗證）</span></li><li>Structure Therapeutics 等合作里程碑後續<span class="tag">（進行中）</span></li><li>預測毒理與 AI 代理等新產品商業化<span class="tag">（醞釀中）</span></li><li>營運費用下降帶動轉盈（2028 前後）<span class="tag">（進行中）</span></li><li>hosted 授權轉型長期提高客戶黏著<span class="tag">（結構性）</span></li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">主要風險 KEY RISKS</h3>
+        <ul><li>軟體收入前九個月 106.3M 低於去年同期 116.9M（-9%）</li><li>ACV 增速由 +27%（Q2）降至 +17%（Q3）</li><li>Q3 淨損 37.7M，EPS -0.50；近4季 EPS 約 -0.79</li><li>藥物探索指引隱含 Q4 收入約減半，依賴里程碑</li><li>AI 原生競爭者與藥廠自建能力，現價 24.39 較 52 週高 34 回落 28%</li><li>被投資公司公允價值波動使淨損益起伏大（Q2 淨利 6.0M、Q3 淨損 37.7M）</li></ul>
+        <p class="note">估值提醒：EPS 為負，PE／PEG 不適用，改以 EV/Sales（EV 約1.5B、TTM 營收約269M，約5.5x）粗估；估值信心低，不追高。｜ 生命週期：成長初期至放量成長：計算藥物研發軟體滲透中，ACV 年增中低雙位數，公司尚未轉盈。</p>
+      </div>
+
+      <!-- ============ 企業價值分析（五大商業邏輯） ============ -->
+      <h2 class="section" id="enterprise">企業價值分析<span>FIVE-PILLAR BUSINESS LOGIC</span></h2>
+
+      <div class="card">
+        <h3 class="sub">1.1 經營團隊</h3>
+        <ul>
+          <li><b>資訊透明度：</b>中高：每季揭露 ACV、軟體／藥物探索收入、現金與指引，並說明 hosted 授權轉型對軟體收入認列的影響；Q3 2026 主動重分類 contribution revenue 並追溯調整。但不提供總營收或 EPS 指引，且藥物探索收入仰賴一次性里程碑，揭露較少。</li>
+          <li><b>言行一致性：</b>2026 年 ACV 指引由 218-228M（2月）上調至 222-232M（11月），藥物探索指引由 55-65M 上調至 75-85M，近期兌現度佳；Q3 ACV +17% 低於 Q2 +27%，增速放緩。戰略（軟體訂閱+自有管線+合作里程碑）一致，營運費用持續降低（Q3 -13% YoY）。</li>
+          <li><b>資本配置：</b>以本業與研發為主：現金與有價證券約 373M 美元（2026/9/30），2026 年營運費用指引低於 2025 年；未見庫藏股與股利，另持有被投資公司股權（淨損益受公允價值波動影響，如 Q2 淨利 6.0M、Q3 淨損 37.7M）。成長空間在本業強化，稀釋風險由現金緩衝。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.2 產業趨勢</h3>
+        <ul>
+          <li><b>產業生命週期：</b>成長初期至放量成長：計算化學／AI 藥物研發軟體隨藥廠採用物理模擬+機器學習滲透而成長，但軟體收入因 hosted 授權轉型呈現認列延遲，ACV 年增 12-17%（2026 指引）顯示仍屬中度成長。</li>
+          <li><b>市場規模：</b>TAM 全球電腦輔助藥物研發（CADD）市場，第三方報告規模各異（未取得單一可靠數字） ／ SAM 藥廠與生技的計算平台軟體訂閱，TTM ACV 約 214M 美元為公司目前可見規模 ／ SOM 2026 年 ACV 指引 222-232M 美元；TTM 營收約 269M 美元</li>
+          <li><b>競爭格局：</b>無單一業者涵蓋所有流程：Certara、Simulations Plus、Dassault Systemes、Recursion（偏生技自有管線）、Insilico、Isomorphic Labs、Turbine 等；Schrodinger 在物理基礎模擬與 FEP 具特色。CSIMarket 估 Q2 2026 其在 10 家同業營收占比 6.4%（僅公開同業口徑，非市占）。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.3 商業模式</h3>
+        <ul>
+          <li><b>價值主張：</b>以物理基礎計算（FEP 等）+機器學習加速藥物分子設計，降低藥廠濕實驗成本並提高命中率；另以合作與自有管線分享下游價值。</li>
+          <li><b>目標客群與通路：</b>大型藥廠、生技公司、材料科學客戶及學術機構；通路為直銷訂閱與雲端 hosted 授權。</li>
+        </ul>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>含金量指標</th><th>數值</th></tr>
+            <tr><td>營業利益率</td><td>Q3 2026 約 -40.5%（營業損失 26.1M／營收 64.5M）；前三季約 -64%（含金量 很低）</td></tr>
+            <tr><td>營業現金流／稅後淨利</td><td>為負：第三方估算 Q3 營運現金流約 -47.6M 美元（非公司申報），淨損 37.7M，現金流品質差</td></tr>
+            <tr><td>資本支出／營收</td><td>低（輕資產軟體模式，數字未取得）</td></tr>
+            <tr><td>現金循環天數</td><td>未取得（先收款訂閱模式，應收與遞延收入數字未查）</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.4 競爭優勢</h3>
+        <ul>
+          <li><b>類型：</b>專利／轉換成本／經濟規模（長年累積的物理模擬平台與客戶工作流程）</li>
+          <li><b>強度與期間：</b>軟體毛利率 71-81%、客戶多為大型藥廠且多年期合約，轉換成本中高；但 AI 原生競爭者（Isomorphic 等）與藥廠自建能力可能侵蝕，持久度中，約 5-10 年。</li>
+          <li><b>ROE 軌跡：</b>ROE 為負（持續淨損）；2025 淨損 103.3M、2024 淨損 187.1M，虧損縮小；無保留盈餘複利效果。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.5 成長動能</h3>
+        <ul>
+          <li><b>營收驅動：</b>營收 = 軟體（ACV 驅動，hosted 占軟體收入 45%）+ 藥物探索（Structure Therapeutics 等里程碑，波動大）+ contribution revenue（預測毒理補助，Q3 -60%）。Q3 軟體 38.2M（+6%）、藥物探索 24.2M。</li>
+          <li><b>毛利率改善動能：</b>規模（軟體毛利率回到高70%的目標，Q3 75%）、產品組合（藥物探索里程碑為高毛利）、營運費用管控（Q3 opex -13% YoY）；逆風為 hosted 雲端成本上升。</li>
+          <li><b>EPS 三大引擎：</b>ROE 為負、股東權益隨淨損縮減、流通股數約 75M 持續小幅增加（股權激勵），三引擎目前皆偏負；轉盈關鍵在營運費用低於營收成長。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.6 經營假設（三情境）</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>情境</th><th>未來 3 年 EPS CAGR</th><th>對應企業價值</th></tr>
+            <tr><td>悲觀</td><td>不適用（持續虧損，3年後仍為負）</td><td>軟體成長降至個位數、藥物探索里程碑落空，現金燒耗侵蝕估值，企業價值低於現價</td></tr>
+            <tr><td>高機率</td><td>不適用（虧損縮小，約2028年接近損益兩平）</td><td>ACV 年增 10-15%、opex 持平，EV/Sales 約4-6x 合理，企業價值約等於現價</td></tr>
+            <tr><td>樂觀</td><td>不適用（2028 起轉盈，EPS 約 0.5-1.0 美元，推估）</td><td>ACV 回到 20%+ 且管線里程碑兌現，企業價值明顯高於現價</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ 市場估值（PEG / PE） ============ -->
+      <h2 class="section" id="valuation">市場估值<span>PEG / PE VALUATION</span></h2>
+
+      <div class="card">
+        <h3 class="sub">2.1 估值現況</h3>
+        <ul>
+          <li>近 4 季 EPS：約 -0.79（近4季：Q4'25 約+0.44、Q1'26 約-0.81、Q2'26 +0.08、Q3'26 -0.50；Q4'25 與 Q1'26 為推算）</li>
+          <li>預估 G（未來 3–5 年 EPS CAGR）：不適用（EPS 為負，改以營收 CAGR 約 10-15% 為參考） — 依據：EPS 為負無法計算 CAGR；2026 ACV 指引 +12%-17%、TTM ACV 214M；軟體收入受 hosted 轉型延後認列。</li>
+          <li><b>靜態 PE：</b>不適用（虧損）</li>
+          <li><b>動態 PE：</b>不適用</li>
+          <li><b>PEG：</b>不適用</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.2 PEG 區間對照</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>市場情緒</th><th>PEG 區間</th><th>目前是否符合</th></tr>
+            <tr><td>貪婪興奮</td><td>1.5–2.0</td><td></td></tr><tr><td>樂觀開心</td><td>1.2–1.5</td><td></td></tr><tr class="current"><td>過渡階段</td><td>0.8–1.2</td><td>✓</td></tr><tr><td>悲觀失望</td><td>0.6–0.8</td><td></td></tr><tr><td>恐懼絕望</td><td>0.4–0.6</td><td></td></tr>
+          </table>
+        </div>
+        <p>→ <b>市場情緒判斷：</b><span class="pill">過渡階段</span></p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.3 PE 預估區間</h3>
+        <ul>
+          <li>合理 PE 區間：不適用 – 不適用</li>
+          <li>對應股價區間：14 – 34</li>
+          <li>便宜價：約 14（EV/Sales 約3x，接近現金加成長價值）　|　合理價：約 22（EV/Sales 約4.5x）　|　偏高價：約 30　|　昂貴價：34 以上（創52週高）</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.4 安全邊際三層級</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>層級</th><th>評估</th></tr>
+            <tr><td>市場估值 MOS</td><td>約 -10% 至 +10%（現價 24.39 與合理價約 22 相近，估值方法為 EV/Sales，信心低）</td></tr>
+            <tr><td>企業價值 MOS</td><td>約 +10-20%（若 ACV 成長維持，12-24 個月企業價值上看約 28-30）</td></tr>
+            <tr><td>投資組合 MOS</td><td>單一虧損型成長股，建議僅作投組衛星部位（≤2%）</td></tr>
+          </table>
+        </div>
+      </div>
+
+      
+
+      <!-- ============ 股價生命週期定位 ============ -->
+      <h2 class="section" id="lifecycle">股價生命週期定位<span>SWING LIFECYCLE STAGE</span></h2>
+
+      <div class="card">
+        <h3 class="sub">3.1 技術面快照</h3>
+        <ul>
+          <li>股價 vs 50 / 150 / 200 DMA：收盤 24.39：50DMA 27.07（-9.9%）／150DMA 20.63（+18.2%）／200DMA 18.49（+31.9%）</li>
+          <li>200 DMA 趨勢：上揚</li>
+          <li>近 6 個月波段高低點：墊高</li>
+          <li>量價型態：量增價漲／量縮價跌（10日均量為50日均量0.77倍，近期量縮）</li>
+          <li>股價乖離（季線）：-10.66%</li>
+          <li>是否出現特定型態：VCP</li>
+        </ul>
+        <p class="note"><b>TradingView 實測數據</b>（NASDAQ:SDGR｜截至 2026-12-08 收盤）</p><ul><li>距歷史新高 -79.15%</li><li>52週位置：距52週高 -28.26%／距52週低 +122.84%</li><li>均線：50DMA 27.07（-9.9%）／150DMA 20.63（+18.2%）／200DMA 18.49（+31.9%）</li><li>200DMA 斜率：+7.99%（20日，上揚）</li><li>趨勢模板通過 5/7（未通過：收盤高於50DMA、收盤距52週高點25%以內）</li><li>RSI 43.92、ADX 17.76</li><li>10日相對量 0.60</li></ul><p class="note">資料來源：TradingView；價格僅還原分割，不還原現金股利；TradingView 資料依使用者方案可能延遲；最後一根未收盤K線已由腳本剔除；currentPrice 為2026-12-08收盤價；週K 僅取近104週，歷史新高117 以參數帶入；日K／週K 均通過腳本完整性核對</p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">3.2 階段判定</h3>
+        <p>→ <b>目前處於：</b><span class="pill">4 多頭上漲</span></p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">3.3 主要風險識別</h3>
+        <ul>
+          <li>永久虧損風險：中</li>
+          <li>錯失機會風險：中</li>
+        </ul>
+      </div>
+
+      <!-- ============ VCP 型態與進出場 ============ -->
+      <h2 class="section" id="vcp">VCP 型態與進出場<span>VCP PATTERN &amp; ENTRY/EXIT</span></h2>
+      <div class="card">
+        <h3 class="sub">4.1 VCP結構檢視</h3><ul><li>檢視級別：週K</li><li>收縮次數：2T（33.09% → 14.64%，第2波仍在回檔中、尚未確認）</li><li>回檔遞減：是：14.64% 小於前波 33.09% 的一半（嚴格遞減）</li><li>最後一波是否小於5%：否：最後一波 14.64%（未確認）</li><li>凹洞量能：否：2026-11-23 週量 4.64M，為50週均量0.73倍，未低於0.5倍，亦非52週最低量</li><li>是否創新高：否：距歷史新高 117 為 -78.23%</li><li>量價型態：符合：近13週上漲量/下跌量 1.10，但整體量能尚未收縮（volume_contracting=false）</li><li>回檔深度序列：33.09% → 14.64%（第2波仍在回檔中、尚未確認）</li><li>基準價與突破狀態：基準價 28.89（2026-11-30），收盤 25.47 未站上；最後一週量為50週均量1.54倍</li><li>停損參考價：凹洞量週低 23.40／最近一波谷底 24.66／基準價-7% 26.87</li></ul><p class="note">週K資料截至 2026-11-30，由 TradingView K 線機械計算</p><h3 class="sub">4.2 可能進場點</h3><div class="tbl-wrap"><table><tr><th>進場點</th><th>條件是否成立</th><th>對應停損</th><th>建議下注</th></tr><tr><td>凹洞量能點</td><td>未成立：凹洞量未出現（量/50週均量0.73，需&lt;0.5）</td><td>凹洞量週低 23.40</td><td>約20%</td></tr><tr><td>帶量突破點</td><td>未成立：收盤 25.47 未站上基準價 28.89（2026-11-30），最後一週量為50週均量1.54倍</td><td>基準價 -7% = 26.87</td><td>約50%</td></tr><tr><td>回測成功點</td><td>未成立：尚無突破可回測</td><td>最近一波谷底 24.66</td><td>約30%</td></tr></table></div><h3 class="sub">4.3 七大供需轉折訊號</h3><ul class="checklist"><li>極限大量</li><li>超買反轉（季線乖離 &gt;50% / 80%）</li><li>產業逆風</li><li>利多不漲</li><li>利空下跌</li><li>量價背離</li><li class="checked">大量黑K</li></ul>
+      </div>
+
+      <!-- ============ 投資組合建議（凱利公式） ============ -->
+      <h2 class="section" id="portfolio">投資組合建議<span>KELLY POSITION SIZING</span></h2>
+
+      <div class="card">
+        <h3 class="sub">5.1 倉位定位</h3>
+        <ul>
+          <li><b>類型：</b>試單倉</li>
+          <li><b>建議週期：</b>18–36個月</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">5.2 下注比重（金字塔分批）</h3>
+        <ul>
+          <li>估計勝率：45%</li>
+          <li>估計賠率：約 2.0（上行至 34 約+39%，下行至 18 約-26%，粗估）</li>
+          <li>1/4 凱利公式下的最大下注比重：約 4%</li>
+          <li><b>目前建議買入：</b>試單約2%，現價約處合理價（約22）上方，不追高；若回到 20 以下（偏低）可加到3%，14-15 附近（便宜）可到5%；虧損股永久虧損風險中，不建議核心倉</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">5.3 預先設定的賣出條件</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>賣出理由</th><th>觸發條件</th></tr>
+            <tr><td>錯判買進理由</td><td>ACV 年增低於 10% 或 2027 ACV 指引低於 2026 實績</td></tr><tr><td>買進理由消失</td><td>軟體收入連續兩季年減且 opex 未下降、現金低於 300M 美元</td></tr><tr><td>市場估值過高</td><td>股價高於 30 且 EV/Sales 超過 7x 而 ACV 成長未加速</td></tr><tr><td>機會成本過高</td><td>出現已獲利且 PEG 低於 1 的標的，或本檔跌破 18（200DMA）仍無基本面改善</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ 後續觀測重點 ============ -->
+      <h2 class="section" id="watch">後續觀測重點<span>FORWARD WATCHLIST</span></h2>
+
+      <div class="card">
+        <h3 class="sub">質化催化劑</h3>
+        <ul><li>預測毒理與 AI 代理新產品商業化進度</li><li>自有管線（如對外授權）里程碑與 Structure Therapeutics 後續付款</li><li>大型藥廠多年期合約續約與擴大 ACV</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">量化催化劑</h3>
+        <ul>
+          <li>下次法說會：待公告（預計2027年2月下旬）</li>
+          <li>下次財報公布：待公告（FY2026 年報預計2027年2月下旬）</li>
+        </ul>
+        <p><b>關鍵觀測指標：</b></p>
+        <ul><li>季度 ACV 年增率（2026 指引 12-17%）</li><li>軟體毛利率（目標回到高70%，Q3 75%）</li><li>藥物探索營收與里程碑時點</li><li>營業損失與現金餘額（373M）</li><li>hosted 占軟體收入比重（Q3 45%）</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">觸發重新評估的條件</h3>
+        <ul><li>週K 收盤站上 28.89 且量大於50週均量1.4倍（確認帶量突破）</li><li>收盤跌破 23.40 或 18.5（200DMA）</li><li>2027 年 ACV 指引低於 +10% 成長</li><li>現金與有價證券低於 300M 美元</li></ul>
+      </div>
+
+      <!-- ============ 重要提醒 ============ -->
+      <h2 class="section" id="disclaimer">重要提醒<span>IMPORTANT NOTES</span></h2>
+      <div class="warn-box">
+        <p>本報告依「投資邏輯」框架建構，內容包含對企業價值、市場估值、技術面之分析判斷，<b>僅供投資邏輯思考之用，並非個別投資建議</b>。實際投資決策請依個人財務狀況、風險承受度與獨立判斷為準。</p>
+      </div>
+
+    </div>
+
+    <footer class="foot" id="sources">
+      <p style="margin-bottom:10px;"><b>資料來源：</b>Schrodinger Q3 2026 新聞稿（BioSpace／Business Wire，2026-11-04）、Schrodinger Q2 2026 新聞稿（FinancialContent／Business Wire，2026-08-05）、Schrodinger Q4 及 FY2025 新聞稿（BioSpace／Business Wire，2026-02-25）、Nasdaq／Fintel、Benzinga、Investing.com 分析師目標價摘要（非 FactSet）、CSIMarket、Future Market Insights 競爭格局資料、TradingView（日K／週K 價量，tv_technicals.py 計算）</p>
+      <p>分析框架：投資邏輯（企業價值 × 市場估值 × 波段順向 × 投資組合）　|　由 deep-analysis workflow（stock-analysis skill 完整框架）產出　|　最後更新 2026-12-09</p>
+    </footer>
+
+  </div>
+</body>
+
+</html>
