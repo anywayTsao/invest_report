@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6657 華安　投資邏輯深度分析</title>
+  <meta property="og:title" content="6657 華安　投資邏輯深度分析">
+  <meta property="og:description" content="華安：無產品營收的DFU新藥公司，股價約等於私募價30元，期中分析與授權為二元事件，策略現金為王，最多2%試單。">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="6657 華安　投資邏輯深度分析">
+  <meta name="twitter:description" content="華安：無產品營收的DFU新藥公司，股價約等於私募價30元，期中分析與授權為二元事件，策略現金為王，最多2%試單。">
+  <style>
+    /* ============================================================
+       Design system 沿用 industry-tracker 的 navy/orange 風格
+       （.claude/skills/industry-tracker/resource/report_template.html），
+       只把正文換成 deep-analysis 自己的章節內容。
+       ============================================================ */
+    :root {
+      --navy: #1F3A5F;
+      --navy-d: #15233B;
+      --orange: #E8853B;
+      --text: #1E293B;
+      --text-dim: #64748B;
+      --border: #E2E8F0;
+      --bg: #fff;
+      --paper: #fff;
+      --green: #16A34A;
+      --green-d: #15803D;
+      --green-bg: #F0FDF4;
+      --red: #DC2626;
+      --red-d: #B91C1C;
+      --red-bg: #FEF2F2;
+      --amber: #F59E0B;
+      --amber-d: #92400E;
+      --amber-bg: #FFF8E1;
+      --thead: #EDEEF1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 14px;
+      background: var(--bg);
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 24px auto;
+      background: var(--paper);
+      padding: 0 0 40px;
+    }
+
+    a {
+      color: var(--navy);
+    }
+
+    .banner {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-d) 100%);
+      color: #fff;
+      padding: 36px 44px 30px;
+    }
+
+    .banner .label {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      color: #9DB2CE;
+      font-weight: 700;
+    }
+
+    .banner h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 8px 0 10px;
+      line-height: 1.4;
+    }
+
+    .banner .sub {
+      font-size: 13px;
+      color: #C9D6E8;
+      line-height: 1.8;
+    }
+
+    .banner .badges {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 12px;
+    }
+
+    /* 錨點導覽列 */
+    nav.subnav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--paper);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      padding: 0 44px;
+    }
+
+    nav.subnav a {
+      white-space: nowrap;
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 13px 12px;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav.subnav a:hover {
+      color: var(--navy);
+      border-bottom-color: var(--orange);
+    }
+
+    nav.subnav a.home-link {
+      color: var(--navy);
+      border-right: 1px solid var(--border);
+      margin-right: 6px;
+      padding-right: 16px;
+    }
+
+    nav.subnav a.home-link:hover {
+      color: var(--orange);
+      border-bottom-color: var(--orange);
+    }
+
+    .body-wrap {
+      padding: 32px 44px 0;
+    }
+
+    .exec {
+      background: var(--amber-bg);
+      border-left: 5px solid var(--amber);
+      border-radius: 6px;
+      padding: 20px 26px;
+      margin-bottom: 20px;
+    }
+
+    .exec .exec-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-d);
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .exec p {
+      font-size: 14.5px;
+      line-height: 1.85;
+      color: #1F2937;
+    }
+
+    .exec b {
+      color: var(--amber-d);
+    }
+
+    h2.section {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      border-left: 5px solid var(--navy);
+      padding-left: 14px;
+      margin: 44px 0 18px;
+      scroll-margin-top: 54px;
+    }
+
+    h2.section span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    h3.sub {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy-d);
+      margin: 26px 0 12px;
+    }
+
+    p {
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-bottom: 14px;
+    }
+
+    ul li {
+      margin-bottom: 6px;
+      line-height: 1.7;
+    }
+
+    ul.checklist {
+      list-style: none;
+      padding-left: 2px;
+    }
+
+    ul.checklist li::before {
+      content: "⬜ ";
+      color: var(--text-dim);
+    }
+
+    ul.checklist li.checked::before {
+      content: "✅ ";
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+
+    .card h3.sub:first-child {
+      margin-top: 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 8px 0 20px;
+    }
+
+    .stat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 7px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .stat .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+
+    .stat .v {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-top: 5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 18px;
+      font-size: 12.8px;
+    }
+
+    thead th {
+      background: var(--thead);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td,
+    tr td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    tr th {
+      background: var(--thead);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.current td {
+      background: var(--amber-bg);
+      font-weight: 700;
+      color: var(--amber-d);
+    }
+
+    .tbl-wrap {
+      overflow-x: auto;
+    }
+
+    /* 建議戰略 / 情緒判斷 用色語意膠囊（pos=綠／warn=橘／neg=紅／空字串=中性navy） */
+    .pill {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 14px;
+      background: #F1F5F9;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .pill.pos {
+      background: var(--green-bg);
+      color: var(--green-d);
+      border-color: transparent;
+    }
+
+    .pill.neg {
+      background: var(--red-bg);
+      color: var(--red-d);
+      border-color: transparent;
+    }
+
+    .pill.warn {
+      background: var(--amber-bg);
+      color: var(--amber-d);
+      border-color: transparent;
+    }
+
+    span.g {
+      color: var(--green-d);
+      font-weight: 700;
+    }
+
+    span.r {
+      color: var(--red-d);
+      font-weight: 700;
+    }
+
+    span.w {
+      color: var(--amber-d);
+      font-weight: 700;
+    }
+
+    .warn-box {
+      background: var(--red-bg);
+      border: 1px solid #FECACA;
+      border-left: 4px solid var(--red);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 10px 0 18px;
+      font-size: 13px;
+      line-height: 1.75;
+      color: #7F1D1D;
+    }
+
+    .warn-box b {
+      color: var(--red-d);
+    }
+
+    /* ---- 投資重點快照（簡易分析區塊）專用樣式 ---- */
+    .snap-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .snap-hero .snap-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.5;
+    }
+
+    .snap-hero .snap-desc {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-top: 4px;
+      line-height: 1.7;
+    }
+
+    .snap-eps {
+      text-align: right;
+    }
+
+    .snap-eps .v {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .snap-eps .v.pos {
+      color: var(--green-d);
+    }
+
+    .snap-eps .v.neg {
+      color: var(--red-d);
+    }
+
+    .snap-eps .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    .snap-hist {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 8px 0 20px;
+    }
+
+    .kpi {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid #94A3B8;
+      border-radius: 7px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .kpi.pos {
+      border-top-color: var(--green);
+    }
+
+    .kpi.neg {
+      border-top-color: var(--red);
+    }
+
+    .kpi.warn {
+      border-top-color: var(--amber);
+    }
+
+    .kpi .v {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .kpi .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.5;
+      margin-top: 5px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 8px 0 20px;
+    }
+
+    .pillar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+
+    .pillar .ptype {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--orange);
+    }
+
+    .pillar .ptitle {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 4px 0;
+    }
+
+    .pillar .pkey {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .pillar ul {
+      padding-left: 18px;
+      margin-bottom: 0;
+      font-size: 12.8px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-d);
+      background: var(--amber-bg);
+      padding: 1px 8px;
+      border-radius: 10px;
+      margin-left: 6px;
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: -8px;
+    }
+
+    @media (max-width: 900px) {
+
+      .kpis,
+      .pillars {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .kpis,
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+
+      .snap-eps {
+        text-align: left;
+      }
+    }
+
+    footer.foot {
+      margin-top: 40px;
+      padding: 20px 44px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.8;
+      scroll-margin-top: 54px;
+    }
+
+    @media (max-width: 900px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .banner,
+      .body-wrap {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      nav.subnav {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      footer.foot {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      table {
+        font-size: 11.5px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .page {
+        margin: 0;
+        max-width: 100%;
+      }
+
+      nav.subnav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <div class="banner">
+      <div class="label">DEEP ANALYSIS · 深度分析</div>
+      <h1>6657 華安 — 投資邏輯深度分析</h1>
+      <div class="sub">當前股價：30.45 TWD　|　當前 PE：不適用（EPS為負）；本淨比約4.7x（每股淨值約6.5元）　|　52 週區間：24.08（2026-11-23） – 59.54（2026-01，TradingView還原後）</div>
+      <div class="badges">
+        <span class="badge">分析日期 2026-12-16</span>
+        <span class="badge">框架：五大商業邏輯＋PE/PEG＋生命週期＋VCP＋凱利</span>
+        <span class="badge">目前階段：1 空頭底部</span>
+        <span class="badge">建議戰略：現金為王</span>
+      </div>
+    </div>
+
+    <nav class="subnav">
+      <a class="home-link" href="../index.html">← 回首頁</a>
+      <a href="#summary">結論摘要</a>
+      <a href="#snapshot">投資重點快照</a>
+      <a href="#enterprise">企業價值</a>
+      <a href="#valuation">市場估值</a>
+      <a href="#lifecycle">生命週期</a>
+      <a href="#vcp">VCP進出場</a>
+      <a href="#portfolio">投資組合</a>
+      <a href="#watch">後續觀測</a>
+      <a href="#disclaimer">重要提醒</a>
+      <a href="#sources">資料來源</a>
+    </nav>
+
+    <div class="body-wrap">
+
+      <!-- ============ 結論摘要 ============ -->
+      <h2 class="section" id="summary">結論摘要<span>SUMMARY</span></h2>
+      <div class="exec">
+        <div class="exec-label">EXECUTIVE SUMMARY · 一句話總結</div>
+        <p>（資料不足：華安為尚無產品營收的新藥公司，EPS為負，PE／PEG／現金流品質不適用；未取得現金流量表與帳上現金明細；2024年EPS、近3年ROE查無；Goodinfo被擋，財報雙來源改用HiStock與MoneyDJ／Yahoo轉載之公開資訊觀測站數字；2025Q3／Q4單季EPS為依淨利率與股數推估。）華安是無產品營收、年燒約5億元的DFU新藥公司，股價30.45元約等於私募價，期中分析與授權為二元事件且時程三度延後，目前以現金為王，最多2%試單。</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="l">企業價值</div><div class="v">平庸</div></div>
+        <div class="stat"><div class="l">市場估值</div><div class="v">合理</div></div>
+        <div class="stat"><div class="l">股價階段</div><div class="v">1 空頭底部</div></div>
+        <div class="stat"><div class="l">建議倉位</div><div class="v">暫不投資；僅能以不超過2%試單倉參與事件，且不加碼攤平</div></div>
+      </div>
+
+      <div class="card">
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>維度</th><th>結論</th><th>信心度</th></tr>
+            <tr><td>企業價值</td><td>平庸</td><td>低</td></tr>
+            <tr><td>市場估值</td><td>合理（PEG ≈ 不適用）</td><td>低</td></tr>
+            <tr><td>股價階段</td><td>1 空頭底部</td><td>中</td></tr>
+            <tr><td>建議戰略</td><td><span class="pill neg">現金為王</span></td><td>—</td></tr>
+            <tr><td>建議倉位</td><td>暫不投資；僅能以不超過2%試單倉參與事件，且不加碼攤平</td><td>—</td></tr>
+          </table>
+        </div>
+        <h3 class="sub">主要風險</h3>
+        <ul><li>DFU三期期中分析（2027Q1）失敗或再延後，管線估值重置</li><li>現金依賴私募：12月再增約3億元，稀釋約11%且資金僅夠1至2年</li><li>流動性極低（日成交約45至300張），進出滑價與籌碼鬆動風險大</li></ul>
+        <h3 class="sub">主要催化劑</h3>
+        <ul><li>DFU三期期中分析結果（預計2027Q1）與後續授權</li><li>F705帕金森二期FDA補件通過（目標2026年底）並於2027Q2啟動</li><li>與國際藥廠簽署授權並取得前期款，或源華智醫2027Q2登錄興櫃</li></ul>
+      </div>
+
+      <!-- ============ 投資重點快照（原「簡易分析」報告的全部內容） ============ -->
+      <h2 class="section" id="snapshot">投資重點快照<span>SNAPSHOT · 簡易分析完整內容</span></h2>
+
+      <div class="card">
+        <div class="snap-hero">
+          <div>
+            <div class="snap-title">華安 · 糖尿病足潰瘍新藥 · DFU三期期中分析與授權為最大事件</div>
+            <div class="snap-desc">生技新藥 · 管線F703（DFU／泡泡龍EB）、F705（帕金森）、F701（落髮），營收僅檢測服務與試劑 · 導入期</div>
+          </div>
+          <div class="snap-eps">
+            <div class="v neg">-2.93</div>
+            <div class="l">2025 EPS（元）· 截至 2026-12-16</div>
+          </div>
+        </div>
+        <div class="snap-hist">2023 EPS -3.62｜26Q3 EPS -2.07｜2025 營收 0.0767億（YoY -1%）</div>
+      </div>
+
+      <div class="exec">
+        <div class="exec-label">THESIS · 核心論述</div>
+        <p>華安是以ENERGI平台開發小分子新藥的<b>純研發公司</b>，主力F703DFU已完成<span class='g'>逾70%收案</span>，2027Q1期中分析與授權是估值核心。但<span class='r'>營收僅約770萬元／年，2026前三季淨損3.67億元</span>，股價約等於私募價30元。時程已三度延後，管理層可信度偏低，成敗取決於期中分析與授權簽約。</p>
+      </div>
+
+      <div class="kpis"><div class="kpi neg"><div class="v">-4.89元</div><div class="l">近四季EPS<br>2025Q4＋2026前三季</div></div><div class="kpi warn"><div class="v">0.0185億</div><div class="l">2026Q3營收<br>近乎零</div></div><div class="kpi"><div class="v">75.5%</div><div class="l">2026Q3毛利率<br>基數極小無參考性</div></div><div class="kpi neg"><div class="v">-3.67億</div><div class="l">2026前三季稅後淨損<br>約為去年同期1.9倍(推估)</div></div><div class="kpi warn"><div class="v">30.45元</div><div class="l">股價<br>距52週高點-49%</div></div><div class="kpi warn"><div class="v">約4.7x</div><div class="l">本淨比<br>每股淨值約6.5元</div></div></div>
+
+      <h3 class="sub">KEY SWING FACTORS · 三大支柱</h3>
+      <div class="pillars"><div class="pillar"><div class="ptype">GROWTH</div><div class="ptitle">成長動能</div><div class="pkey">DFU三期收案逾70%，期中分析2027Q1</div><ul><li>F703DFU美台三期目標230人，期中分析約115人，收案完成2027Q2</li><li>F705帕金森二期待FDA補件，2027Q2啟動；EB二期2027Q3收案完成</li><li>授權為唯一近期現金來源：多家藥廠等候期中數據，尚無簽約</li></ul></div><div class="pillar"><div class="ptype">MOAT</div><div class="ptitle">護城河</div><div class="pkey">專利至2033年，但尚未臨床驗證</div><ul><li>F703稱為潛在全球唯一DFU小分子藥物，專利至2033年</li><li>EB取得FDA罕病與兒科罕病資格、EMA罕病資格</li><li>已簽土耳其、葡萄牙與中東、台灣田邊等區域授權，金額未揭露</li></ul></div><div class="pillar"><div class="ptype">RISK</div><div class="ptitle">風險</div><div class="pkey">年燒約5億元，持續增資稀釋</div><ul><li>2026Q3營業損失約1.83億元，總資產8.9億元、負債1.4億元</li><li>私募：Q3已募2.7億，12月再約3億元（1萬張、每股30元）</li><li>時程連續延後：期中分析由2026Q2、年底，延至2027Q1</li></ul></div></div>
+
+      <div class="card">
+        <h3 class="sub">損益軌跡 （2023–2025 與 26Q3；營收單位：億元）</h3>
+        <div class="tbl-wrap"><table><tr><th>項目</th><th>2023</th><th>2024</th><th>2025</th><th>26Q3</th></tr><tr><td>營收(億元)</td><td>0.0716</td><td>0.0775</td><td>0.0767</td><td>0.0185</td></tr><tr><td>毛利率</td><td>N/A</td><td>約73.4%</td><td>約76.0%</td><td>75.5%</td></tr><tr><td>營益率</td><td>N/A</td><td>約-3,293%</td><td>約-3,586%</td><td>-9,910%</td></tr><tr><td>EPS(元)</td><td>-3.62</td><td>N/A</td><td>-2.93</td><td>-2.07</td></tr><tr><td>ROE</td><td>N/A</td><td>N/A</td><td>N/A</td><td>—</td></tr></table></div>
+        <p class="note">年度毛利率與營益率由HiStock單季比率依營收加權推算；2024年EPS與ROE查無。EPS來源HiStock、MoneyDJ，Goodinfo被擋故未做雙來源比對，差異未驗證。</p>
+        <h3 class="sub">近 5 季損益</h3>
+        <div class="tbl-wrap"><table><tr><th>季別</th><th>營收(億元)</th><th>毛利率</th><th>EPS(元)</th></tr><tr><td>25Q3</td><td>0.0158</td><td>78.3%</td><td>約-0.56(推估)</td></tr><tr><td>25Q4</td><td>0.0282</td><td>71.7%</td><td>約-0.73(推估)</td></tr><tr><td>26Q1</td><td>0.0139</td><td>74.9%</td><td>-0.53</td></tr><tr><td>26Q2</td><td>0.0185</td><td>69.7%</td><td>-1.57(由累計推算)</td></tr><tr><td>26Q3</td><td>0.0185</td><td>75.5%</td><td>-2.07</td></tr></table></div>
+        <p class="note">營收單位億元，皆不足0.03億元，毛利率無實質意義；2026年單季虧損由Q1的-0.53擴大到Q3的-2.07，反映臨床試驗費用上升。</p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">KEY WATCH 關鍵觀察點</h3>
+        <ul><li>2026前三季營收509萬元、營業損失3.75億元、稅後淨損3.67億元，EPS -4.17元</li><li>2026Q3單季營業損失約1.83億元，為近8季最大，Q1僅約0.51億元</li><li>2026/11營收93.1萬元（YoY +67.7%），1至11月累計641萬元（YoY -2.2%），營收無成長趨勢</li><li>9月底總資產8.90億元、總負債1.40億元；Q3私募2.7億元，12月再規劃約3億元，稀釋約11%</li><li>近3場法說會指引達成率約1/6（僅募資達成但延後）；期中分析、EB收案、PD二期IND均延後，授權目標未達；管理層可信度：低</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">催化劑 CATALYSTS</h3>
+        <ul><li>DFU三期期中分析（約115人）預計2027Q1<span class="tag">（待驗證）</span></li><li>F705帕金森FDA補件，目標2026年底，二期2027Q2啟動<span class="tag">（醞釀中）</span></li><li>國際藥廠授權DFU或PD，需取得前期款<span class="tag">（醞釀中）</span></li><li>與台灣田邊2026/08簽署DFU共同開發合約<span class="tag">（已兌現）</span></li><li>子公司源華智醫規劃2027Q2登錄興櫃，華安2027年申請興櫃<span class="tag">（進行中）</span></li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">主要風險 KEY RISKS</h3>
+        <ul><li>2026Q3營業損失約1.83億元，年燒約5億元，資金僅夠1至2年</li><li>12月私募1萬張、每股30元約3億元，稀釋約11%，Q3已募2.7億元</li><li>DFU期中分析若未達顯著，管線估值可能重置，股價自59.5元已回落49%</li><li>時程三度延後（期中分析2026Q2、年底、2027Q1），EB與PD亦延後</li><li>日成交量僅45至296張，單日成交筆數數十筆，流動性風險極高</li><li>1,000張以上7人持股21.19%，董監持股由14%降至9.2%，籌碼鬆動</li></ul>
+        <p class="note">估值提醒：EPS為負，PE與PEG不適用；以私募價30元與每股淨值約6.5元為參考，估值由期中分析與授權事件決定，屬二元賭局，非投資建議。｜ 生命週期：導入期：臨床三期中，尚無產品銷售，營收僅檢測服務；股價處於空頭底部（階段1），200DMA下彎。</p>
+      </div>
+
+      <!-- ============ 企業價值分析（五大商業邏輯） ============ -->
+      <h2 class="section" id="enterprise">企業價值分析<span>FIVE-PILLAR BUSINESS LOGIC</span></h2>
+
+      <div class="card">
+        <h3 class="sub">1.1 經營團隊</h3>
+        <ul>
+          <li><b>資訊透明度：</b>中：法說會每年約2場，公開臨床時程、收案人數與授權進度，也坦承時程延後；但授權洽談對象與條件未揭露，現金部位與燒錢速度未見明確量化指引。</li>
+          <li><b>言行一致性：</b>低：2025/10指引DFU期中分析2026Q2，2026/06改年底，2026/10再延至2027Q1；泡泡龍二期收案由2026年延至2027Q3；帕金森二期IND由2025底至2026初延至補件中。募資2026Q2目標實際於Q3完成私募2.7億。</li>
+          <li><b>資本配置：</b>全部資源投入臨床管線（成長空間大，但為燒錢型）；靠私募持續融資：2026Q3私募2.7億元，2026/12再規劃1萬張、每股30元約3億元，約稀釋11%；無庫藏股與股利。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.2 產業趨勢</h3>
+        <ul>
+          <li><b>產業生命週期：</b>導入期（概念驗證期）：新藥開發賭臨床結果，營收近乎零，估值取決於DFU三期期中分析與授權事件。</li>
+          <li><b>市場規模：</b>TAM 糖尿病足潰瘍：2019年報導引述法人估2030年全球年商機逾百億美元（公司相關來源，僅供參考） ／ SAM 以F703DFU美國＋台灣＋授權區（土耳其、葡萄牙、中東）為主；公司稱新藥取得10%市占約10億美元（2019年推估，未驗證） ／ SOM 短期無可取得營收：2025年營收僅767萬元（檢測服務與試劑）；收入來源要靠授權金，非產品銷售</li>
+          <li><b>競爭格局：</b>DFU：FDA核准處方藥僅Regranex（專利已過期、需冷藏、有安全警示），其餘為先進敷料、皮膚替代品、生長因子、負壓、高壓氧與ON101乳膏等；華安稱F703專利保護至2033年，競爭強度中，三期結果尚未揭曉。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.3 商業模式</h3>
+        <ul>
+          <li><b>價值主張：</b>ENERGI平台開發小分子新藥：F703（DFU、泡泡龍EB）、F705（帕金森口服）、F701（落髮）；賣點是潛在首個DFU小分子藥物與可授權的管線。</li>
+          <li><b>目標客群與通路：</b>目標客群為國際藥廠（授權對象）、糖尿病足潰瘍與罕病患者；已簽DFU區域授權：土耳其TRPHARM、葡萄牙與中東Pharma Bavaria，台灣田邊製藥合作。</li>
+        </ul>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>含金量指標</th><th>數值</th></tr>
+            <tr><td>營業利益率</td><td>-9,910%（2026Q3，營收0.0185億元、營業損失約1.83億元）（含金量 很低）</td></tr>
+            <tr><td>營業現金流／稅後淨利</td><td>未取得現金流量表；虧損公司營業現金流為負，預期與淨損同向，品質指標不適用</td></tr>
+            <tr><td>資本支出／營收</td><td>不適用（營收近乎零；資金主要用於臨床研發費用）</td></tr>
+            <tr><td>現金循環天數</td><td>不適用（營收近乎零）</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.4 競爭優勢</h3>
+        <ul>
+          <li><b>類型：</b>專利（F703專利至2033年）／轉換成本（臨床數據與法規資格）</li>
+          <li><b>強度與期間：</b>僅在臨床成功並取得核准後才成立；目前護城河是潛在而非已兌現，期間受專利至2033年限制，強度中、期間中。</li>
+          <li><b>ROE 軌跡：</b>連年虧損，ROE為負；2026前三季淨損3.67億對歸屬母公司權益5.84億，約-63%（未年化）；保留盈餘為累積虧損，查無近3年完整ROE。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.5 成長動能</h3>
+        <ul>
+          <li><b>營收驅動：</b>營收來自檢測分析服務與試劑，2023至2025年每年約716萬、775萬、767萬元；未來驅動為授權金（里程碑）與DFU上市後銷售，目前模型無法以銷量乘ASP拆解。</li>
+          <li><b>毛利率改善動能：</b>毛利率70至80%但基數極小無意義；真正變數為營業費用（研發）與是否取得一次性授權金，營運槓桿須待授權收入出現。</li>
+          <li><b>EPS 三大引擎：</b>EPS＝ROE×股東權益÷股數：ROE為負、股東權益被虧損侵蝕、流通股數因私募增加（資本額8.88億元，12月再增約1,000萬股），三引擎目前皆往下。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.6 經營假設（三情境）</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>情境</th><th>未來 3 年 EPS CAGR</th><th>對應企業價值</th></tr>
+            <tr><td>悲觀</td><td>不適用（EPS為負）；未來3年年虧約-4至-6元，無授權且需持續增資</td><td>弱勢：三期期中分析不佳或授權落空，現金耗盡前需折價增資</td></tr>
+            <tr><td>高機率</td><td>不適用（EPS為負）；年虧維持約-4至-5元，靠私募融資撐到2027年數據</td><td>平庸：事件驅動，無獲利支撐，估值隨期中分析與授權傳聞波動</td></tr>
+            <tr><td>樂觀</td><td>不適用；若DFU期中分析正面且簽下授權，單年可能因前期款轉為正EPS，但屬一次性</td><td>優質潛力：成功授權可重新定價，但機率與金額尚無依據</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ 市場估值（PEG / PE） ============ -->
+      <h2 class="section" id="valuation">市場估值<span>PEG / PE VALUATION</span></h2>
+
+      <div class="card">
+        <h3 class="sub">2.1 估值現況</h3>
+        <ul>
+          <li>近 4 季 EPS：-4.89元（近4季：2025Q4約-0.73＋2026前三季-4.17，鉅亨網顯示近四季-4.89）</li>
+          <li>預估 G（未來 3–5 年 EPS CAGR）：不適用（EPS為負，無法估算EPS CAGR） — 依據：PEG只適用EPS穩定成長企業；華安為虧損新藥公司，G無法估算。改以事件與每股淨值、私募價30元作參考，估值不確定性極高。</li>
+          <li><b>靜態 PE：</b>不適用（EPS為負）</li>
+          <li><b>動態 PE：</b>不適用（未來3年預期仍虧損）</li>
+          <li><b>PEG：</b>不適用</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.2 PEG 區間對照</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>市場情緒</th><th>PEG 區間</th><th>目前是否符合</th></tr>
+            <tr><td>貪婪興奮</td><td>1.5–2.0</td><td></td></tr><tr><td>樂觀開心</td><td>1.2–1.5</td><td></td></tr><tr><td>過渡階段</td><td>0.8–1.2</td><td></td></tr><tr class="current"><td>悲觀失望</td><td>0.6–0.8</td><td>✓</td></tr><tr><td>恐懼絕望</td><td>0.4–0.6</td><td></td></tr>
+          </table>
+        </div>
+        <p>→ <b>市場情緒判斷：</b><span class="pill">悲觀失望</span></p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.3 PE 預估區間</h3>
+        <ul>
+          <li>合理 PE 區間：不適用 – 不適用</li>
+          <li>對應股價區間：20 – 42</li>
+          <li>便宜價：約20元以下（約3倍每股淨值，接近現金與低風險管線價值）　|　合理價：約30元（私募參考價，等同目前股價）　|　偏高價：約40至45元（DFU期中分析前樂觀預期；鉅亨單一分析師目標42.88元）　|　昂貴價：55元以上（接近年初高點59.5元，需授權簽約支撐）</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.4 安全邊際三層級</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>層級</th><th>評估</th></tr>
+            <tr><td>市場估值 MOS</td><td>不適用（無獲利與現金流可估企業價值）；以30元私募價為參考，目前無明顯折價</td></tr>
+            <tr><td>企業價值 MOS</td><td>不適用（未來EPS為負）；上檔取決於臨床與授權事件，無法量化</td></tr>
+            <tr><td>投資組合 MOS</td><td>單一小型生技，流動性差（日成交約100張），須與10至30檔分散，單檔上限約2%以內</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card"><h3 class="sub">2.5 FactSet 共識估值</h3><div class="tbl-wrap"><table><tr><th>指標</th><th>期間</th><th>數值</th></tr><tr><td>目標價中位數／最高／最低／平均</td><td>12個月</td><td>NT$42.88（單一分析師）</td></tr><tr><td>分析師人數</td><td>12個月</td><td>1位（上修0／下修0）</td></tr><tr><td>綜合評級分布</td><td>2026-06-19</td><td>買進0／優於大盤0／持有1／劣於大盤0／賣出0</td></tr><tr><td>前一期目標價中位數</td><td>2025-10-24</td><td>NT$57.84（持有1）</td></tr></table></div><p class="note">來源：<a href="https://www.cnyes.com/twstock/6657/research/finirating">鉅亨網個股預估頁（Factset）</a>｜資料日期：2026-06-19</p><p class="note">限制：僅1位分析師，共識代表性低；更新日距今約180天且早於Q3財報；EPS與營收預估未取得（鉅亨預估頁僅取得目標估值與評級）；備援鉅亨Factset速報查無華安。</p><p>與本報告推估的差異：單一目標價42.88元高於本報告合理價30元，但由57.84元降至42.88元且僅1人，不足以支持目前加碼；本報告以事件風險為主，採保守看法。</p></div>
+
+      <!-- ============ 股價生命週期定位 ============ -->
+      <h2 class="section" id="lifecycle">股價生命週期定位<span>SWING LIFECYCLE STAGE</span></h2>
+
+      <div class="card">
+        <h3 class="sub">3.1 技術面快照</h3>
+        <ul>
+          <li>股價 vs 50 / 150 / 200 DMA：以12/15收盤30.30計：50DMA 30.92（-2.0%）／150DMA 33.22（-8.8%）／200DMA 35.99（-15.8%），股價在三條均線之下</li>
+          <li>200 DMA 趨勢：下彎</li>
+          <li>近 6 個月波段高低點：創低</li>
+          <li>量價型態：量增價漲／量縮價跌（20日上漲量為下跌量1.23倍；10日均量為50日均量0.94倍），整體量能萎縮</li>
+          <li>股價乖離（季線）：-3.1%（季線60MA 31.28）</li>
+          <li>是否出現特定型態：無</li>
+        </ul>
+        <p class="note"><b>TradingView 實測數據</b>（TWSE:6657｜截至 2026-12-15 收盤）</p><ul><li>距歷史新高：-69.2%</li><li>52週高低位置：距52週高點 -49.1%／距52週低點 +25.8%</li><li>50DMA 30.92（-2.0%）／150DMA 33.22（-8.8%）／200DMA 35.99（-15.8%）</li><li>200DMA 斜率：-5.03%（下彎）</li><li>趨勢模板通過：0/7（未通過：收盤>150DMA與200DMA；150DMA>200DMA；200DMA上升；50DMA>150與200DMA；收盤>50DMA；收盤>52週低點130%；收盤距52週高點25%內）</li><li>RSI 51.1／ADX 14.8</li><li>10日相對量：0.79</li></ul><p class="note">資料來源：TradingView；價格僅還原分割、不還原現金股利；TradingView依方案可能為延遲報價；最後一根可能未收盤的K線已被腳本剔除，指標以12/15收盤30.30計；台股成交量單位為股；歷史高點98.34元來自TradingView High.All，與其他來源可能因還原不同</p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">3.2 階段判定</h3>
+        <p>→ <b>目前處於：</b><span class="pill">1 空頭底部</span></p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">3.3 主要風險識別</h3>
+        <ul>
+          <li>永久虧損風險：很高</li>
+          <li>錯失機會風險：中</li>
+        </ul>
+      </div>
+
+      <!-- ============ VCP 型態與進出場 ============ -->
+      <h2 class="section" id="vcp">VCP 型態與進出場<span>VCP PATTERN &amp; ENTRY/EXIT</span></h2>
+      <div class="card">
+        <p>目前處於「1 空頭底部」，非多頭底部/上漲階段，VCP 型態分析暫不適用。</p>
+      </div>
+
+      <!-- ============ 投資組合建議（凱利公式） ============ -->
+      <h2 class="section" id="portfolio">投資組合建議<span>KELLY POSITION SIZING</span></h2>
+
+      <div class="card">
+        <h3 class="sub">5.1 倉位定位</h3>
+        <ul>
+          <li><b>類型：</b>暫不投資</li>
+          <li><b>建議週期：</b>不適合長期核心持有；若試單，以事件窗口3至9個月（2027Q1期中分析前後）</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">5.2 下注比重（金字塔分批）</h3>
+        <ul>
+          <li>估計勝率：約35%</li>
+          <li>估計賠率：約2比1（上檔約+60至+100%：期中分析正面或授權；下檔約-35至-50%：期中不佳或折價增資）</li>
+          <li>1/4 凱利公式下的最大下注比重：約0.6%（凱利＝0.35-0.65/2≈2.5%，取1/4）</li>
+          <li><b>目前建議買入：</b>暫不投資；若要參與僅限試單倉不超過2%，價位在20至26元分批、30元附近不追，增資折價與期中分析前不加碼</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">5.3 預先設定的賣出條件</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>賣出理由</th><th>觸發條件</th></tr>
+            <tr><td>錯判買進理由</td><td>DFU三期期中分析未達統計顯著或樣本調整，或美國FDA要求補充試驗，則全數認錯出場</td></tr><tr><td>買進理由消失</td><td>期中分析再延後超過2027Q2，或授權洽談未在2027年內產出簽約，或收案進度停滯</td></tr><tr><td>市場估值過高</td><td>股價回到50元以上而無授權簽約或前期款數字支撐，分批賣出</td></tr><tr><td>機會成本過高</td><td>有EPS為正且PEG低於1的標的，或12月私募後仍需第2輪折價融資，轉換持股</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ 後續觀測重點 ============ -->
+      <h2 class="section" id="watch">後續觀測重點<span>FORWARD WATCHLIST</span></h2>
+
+      <div class="card">
+        <h3 class="sub">質化催化劑</h3>
+        <ul><li>期中分析提前或正面解盲，使G由虧損轉為可預測</li><li>大型藥廠簽約授權，前期款與里程碑改寫現金需求</li><li>FDA對F703EB或F705PD的特殊資格與加速審查</li><li>一次授權金使EPS轉正（一次性）</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">量化催化劑</h3>
+        <ul>
+          <li>下次法說會：待公告（過去場次約6月與10月）</li>
+          <li>下次財報公布：2026年報最晚2027-03-31；2027Q1最晚2027-05-15</li>
+        </ul>
+        <p><b>關鍵觀測指標：</b></p>
+        <ul><li>DFU三期累計收案人數（目標230人，期中分析約115人，已逾70%）</li><li>季度營業損失與帳上現金（Q3營業損失約1.83億）</li><li>私募募資進度與稀釋比率（12月約1,000萬股）</li><li>授權簽約與前期款金額</li><li>集保1,000張以上大戶持股（21.19%）與董監持股（9.2%）</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">觸發重新評估的條件</h3>
+        <ul><li>股價跌破24元（52週低點24.08元）且量增：視為空頭急跌，維持現金</li><li>站上200DMA（約36元）且量增並出現W底：重新評估空多轉折</li><li>DFU期中分析公布：正面則重估G與管線價值，負面則全數認錯</li><li>12月私募定價低於30元或再度融資：重算每股淨值與稀釋</li><li>簽署授權合約並揭露前期款：重估估值與勝率</li></ul>
+      </div>
+
+      <!-- ============ 重要提醒 ============ -->
+      <h2 class="section" id="disclaimer">重要提醒<span>IMPORTANT NOTES</span></h2>
+      <div class="warn-box">
+        <p>本報告依「投資邏輯」框架建構，內容包含對企業價值、市場估值、技術面之分析判斷，<b>僅供投資邏輯思考之用，並非個別投資建議</b>。實際投資決策請依個人財務狀況、風險承受度與獨立判斷為準。</p>
+      </div>
+
+    </div>
+
+    <footer class="foot" id="sources">
+      <p style="margin-bottom:10px;"><b>資料來源：</b>TradingView（日K價量，tv_technicals.py計算）、公開資訊觀測站（經MoneyDJ／Yahoo奇摩股市轉載：115年第三季財報、115/11/11董事會）、HiStock嗨投資（月營收、毛利率、除權息EPS）、鉅亨網個股預估頁（cnyes.com/twstock/6657/research/finirating，標示Factset）、StockFeel 華安2026Q3法說會整理（2026-10-16）、Poorstock 華安法說會彙整、富果投研平台（2025-10-23法說會整理）、自由時報、工商時報、時報資訊（2026-06與2026-08新聞）、本專案籌碼分析報告（assets/chip_analysis，2026-12-16）</p>
+      <p>分析框架：投資邏輯（企業價值 × 市場估值 × 波段順向 × 投資組合）　|　由 deep-analysis workflow（stock-analysis skill 完整框架）產出　|　最後更新 2026-12-16</p>
+    </footer>
+
+  </div>
+</body>
+
+</html>
