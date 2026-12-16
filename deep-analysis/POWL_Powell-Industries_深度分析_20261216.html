@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>POWL Powell Industries　投資邏輯深度分析</title>
+  <meta property="og:title" content="POWL Powell Industries　投資邏輯深度分析">
+  <meta property="og:description" content="Powell Industries：基本面強（FY26 EPS +22%、積壓訂單2.7B）但股價處於空頭急跌且 PEG 約1.2，建議現金為王、列入觀察名單。">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="POWL Powell Industries　投資邏輯深度分析">
+  <meta name="twitter:description" content="Powell Industries：基本面強（FY26 EPS +22%、積壓訂單2.7B）但股價處於空頭急跌且 PEG 約1.2，建議現金為王、列入觀察名單。">
+  <style>
+    /* ============================================================
+       Design system 沿用 industry-tracker 的 navy/orange 風格
+       （.claude/skills/industry-tracker/resource/report_template.html），
+       只把正文換成 deep-analysis 自己的章節內容。
+       ============================================================ */
+    :root {
+      --navy: #1F3A5F;
+      --navy-d: #15233B;
+      --orange: #E8853B;
+      --text: #1E293B;
+      --text-dim: #64748B;
+      --border: #E2E8F0;
+      --bg: #fff;
+      --paper: #fff;
+      --green: #16A34A;
+      --green-d: #15803D;
+      --green-bg: #F0FDF4;
+      --red: #DC2626;
+      --red-d: #B91C1C;
+      --red-bg: #FEF2F2;
+      --amber: #F59E0B;
+      --amber-d: #92400E;
+      --amber-bg: #FFF8E1;
+      --thead: #EDEEF1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 14px;
+      background: var(--bg);
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 24px auto;
+      background: var(--paper);
+      padding: 0 0 40px;
+    }
+
+    a {
+      color: var(--navy);
+    }
+
+    .banner {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-d) 100%);
+      color: #fff;
+      padding: 36px 44px 30px;
+    }
+
+    .banner .label {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      color: #9DB2CE;
+      font-weight: 700;
+    }
+
+    .banner h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 8px 0 10px;
+      line-height: 1.4;
+    }
+
+    .banner .sub {
+      font-size: 13px;
+      color: #C9D6E8;
+      line-height: 1.8;
+    }
+
+    .banner .badges {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 12px;
+    }
+
+    /* 錨點導覽列 */
+    nav.subnav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--paper);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      padding: 0 44px;
+    }
+
+    nav.subnav a {
+      white-space: nowrap;
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 13px 12px;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav.subnav a:hover {
+      color: var(--navy);
+      border-bottom-color: var(--orange);
+    }
+
+    nav.subnav a.home-link {
+      color: var(--navy);
+      border-right: 1px solid var(--border);
+      margin-right: 6px;
+      padding-right: 16px;
+    }
+
+    nav.subnav a.home-link:hover {
+      color: var(--orange);
+      border-bottom-color: var(--orange);
+    }
+
+    .body-wrap {
+      padding: 32px 44px 0;
+    }
+
+    .exec {
+      background: var(--amber-bg);
+      border-left: 5px solid var(--amber);
+      border-radius: 6px;
+      padding: 20px 26px;
+      margin-bottom: 20px;
+    }
+
+    .exec .exec-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-d);
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .exec p {
+      font-size: 14.5px;
+      line-height: 1.85;
+      color: #1F2937;
+    }
+
+    .exec b {
+      color: var(--amber-d);
+    }
+
+    h2.section {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      border-left: 5px solid var(--navy);
+      padding-left: 14px;
+      margin: 44px 0 18px;
+      scroll-margin-top: 54px;
+    }
+
+    h2.section span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    h3.sub {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy-d);
+      margin: 26px 0 12px;
+    }
+
+    p {
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-bottom: 14px;
+    }
+
+    ul li {
+      margin-bottom: 6px;
+      line-height: 1.7;
+    }
+
+    ul.checklist {
+      list-style: none;
+      padding-left: 2px;
+    }
+
+    ul.checklist li::before {
+      content: "⬜ ";
+      color: var(--text-dim);
+    }
+
+    ul.checklist li.checked::before {
+      content: "✅ ";
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+
+    .card h3.sub:first-child {
+      margin-top: 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 8px 0 20px;
+    }
+
+    .stat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 7px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .stat .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+
+    .stat .v {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-top: 5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 18px;
+      font-size: 12.8px;
+    }
+
+    thead th {
+      background: var(--thead);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td,
+    tr td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    tr th {
+      background: var(--thead);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.current td {
+      background: var(--amber-bg);
+      font-weight: 700;
+      color: var(--amber-d);
+    }
+
+    .tbl-wrap {
+      overflow-x: auto;
+    }
+
+    /* 建議戰略 / 情緒判斷 用色語意膠囊（pos=綠／warn=橘／neg=紅／空字串=中性navy） */
+    .pill {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 14px;
+      background: #F1F5F9;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .pill.pos {
+      background: var(--green-bg);
+      color: var(--green-d);
+      border-color: transparent;
+    }
+
+    .pill.neg {
+      background: var(--red-bg);
+      color: var(--red-d);
+      border-color: transparent;
+    }
+
+    .pill.warn {
+      background: var(--amber-bg);
+      color: var(--amber-d);
+      border-color: transparent;
+    }
+
+    span.g {
+      color: var(--green-d);
+      font-weight: 700;
+    }
+
+    span.r {
+      color: var(--red-d);
+      font-weight: 700;
+    }
+
+    span.w {
+      color: var(--amber-d);
+      font-weight: 700;
+    }
+
+    .warn-box {
+      background: var(--red-bg);
+      border: 1px solid #FECACA;
+      border-left: 4px solid var(--red);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 10px 0 18px;
+      font-size: 13px;
+      line-height: 1.75;
+      color: #7F1D1D;
+    }
+
+    .warn-box b {
+      color: var(--red-d);
+    }
+
+    /* ---- 投資重點快照（簡易分析區塊）專用樣式 ---- */
+    .snap-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .snap-hero .snap-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.5;
+    }
+
+    .snap-hero .snap-desc {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-top: 4px;
+      line-height: 1.7;
+    }
+
+    .snap-eps {
+      text-align: right;
+    }
+
+    .snap-eps .v {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .snap-eps .v.pos {
+      color: var(--green-d);
+    }
+
+    .snap-eps .v.neg {
+      color: var(--red-d);
+    }
+
+    .snap-eps .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    .snap-hist {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 8px 0 20px;
+    }
+
+    .kpi {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid #94A3B8;
+      border-radius: 7px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .kpi.pos {
+      border-top-color: var(--green);
+    }
+
+    .kpi.neg {
+      border-top-color: var(--red);
+    }
+
+    .kpi.warn {
+      border-top-color: var(--amber);
+    }
+
+    .kpi .v {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .kpi .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.5;
+      margin-top: 5px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 8px 0 20px;
+    }
+
+    .pillar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+
+    .pillar .ptype {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--orange);
+    }
+
+    .pillar .ptitle {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 4px 0;
+    }
+
+    .pillar .pkey {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .pillar ul {
+      padding-left: 18px;
+      margin-bottom: 0;
+      font-size: 12.8px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-d);
+      background: var(--amber-bg);
+      padding: 1px 8px;
+      border-radius: 10px;
+      margin-left: 6px;
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: -8px;
+    }
+
+    @media (max-width: 900px) {
+
+      .kpis,
+      .pillars {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .kpis,
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+
+      .snap-eps {
+        text-align: left;
+      }
+    }
+
+    footer.foot {
+      margin-top: 40px;
+      padding: 20px 44px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.8;
+      scroll-margin-top: 54px;
+    }
+
+    @media (max-width: 900px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .banner,
+      .body-wrap {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      nav.subnav {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      footer.foot {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      table {
+        font-size: 11.5px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .page {
+        margin: 0;
+        max-width: 100%;
+      }
+
+      nav.subnav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <div class="banner">
+      <div class="label">DEEP ANALYSIS · 深度分析</div>
+      <h1>POWL Powell Industries — 投資邏輯深度分析</h1>
+      <div class="sub">當前股價：146.06（2026-12-15 收盤，TradingView） USD　|　當前 PE：24.2x（靜態，TTM EPS 6.04）　|　52 週區間：103.67 – 328.00</div>
+      <div class="badges">
+        <span class="badge">分析日期 2026-12-16</span>
+        <span class="badge">框架：五大商業邏輯＋PE/PEG＋生命週期＋VCP＋凱利</span>
+        <span class="badge">目前階段：6 空頭急跌</span>
+        <span class="badge">建議戰略：現金為王</span>
+      </div>
+    </div>
+
+    <nav class="subnav">
+      <a class="home-link" href="../index.html">← 回首頁</a>
+      <a href="#summary">結論摘要</a>
+      <a href="#snapshot">投資重點快照</a>
+      <a href="#enterprise">企業價值</a>
+      <a href="#valuation">市場估值</a>
+      <a href="#lifecycle">生命週期</a>
+      <a href="#vcp">VCP進出場</a>
+      <a href="#portfolio">投資組合</a>
+      <a href="#watch">後續觀測</a>
+      <a href="#disclaimer">重要提醒</a>
+      <a href="#sources">資料來源</a>
+    </nav>
+
+    <div class="body-wrap">
+
+      <!-- ============ 結論摘要 ============ -->
+      <h2 class="section" id="summary">結論摘要<span>SUMMARY</span></h2>
+      <div class="exec">
+        <div class="exec-label">EXECUTIVE SUMMARY · 一句話總結</div>
+        <p>基本面強（FY26 EPS +22%、積壓訂單2.7B）但股價處於空頭急跌且 PEG 約1.2，等價格站回均線或回落至便宜價再說。</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="l">企業價值</div><div class="v">優質</div></div>
+        <div class="stat"><div class="l">市場估值</div><div class="v">合理</div></div>
+        <div class="stat"><div class="l">股價階段</div><div class="v">6 空頭急跌</div></div>
+        <div class="stat"><div class="l">建議倉位</div><div class="v">暫不投資，觀察名單（0%）</div></div>
+      </div>
+
+      <div class="card">
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>維度</th><th>結論</th><th>信心度</th></tr>
+            <tr><td>企業價值</td><td>優質</td><td>中</td></tr>
+            <tr><td>市場估值</td><td>合理（PEG ≈ 1.2（區間 1.1-1.4））</td><td>中</td></tr>
+            <tr><td>股價階段</td><td>6 空頭急跌</td><td>中</td></tr>
+            <tr><td>建議戰略</td><td><span class="pill neg">現金為王</span></td><td>—</td></tr>
+            <tr><td>建議倉位</td><td>暫不投資，觀察名單（0%）</td><td>—</td></tr>
+          </table>
+        </div>
+        <h3 class="sub">主要風險</h3>
+        <ul><li>景氣循環：油氣、石化與資料中心投資放緩，石化 FY26 營收已 -42%</li><li>積壓訂單集中於少數大型專案，交付延遲或成本超支會壓縮毛利率</li><li>大型電氣設備商競爭加劇，Q4 毛利率34.9%難以長期維持</li></ul>
+        <h3 class="sub">主要催化劑</h3>
+        <ul><li>FY27 Q1 財報（預估2027年2月）驗證訂單與毛利率</li><li>新增LNG與資料中心大單及擴產（275,000平方呎新廠）</li><li>公用事業電網投資持續，電力公用事業營收 +21%</li></ul>
+      </div>
+
+      <!-- ============ 投資重點快照（原「簡易分析」報告的全部內容） ============ -->
+      <h2 class="section" id="snapshot">投資重點快照<span>SNAPSHOT · 簡易分析完整內容</span></h2>
+
+      <div class="card">
+        <div class="snap-hero">
+          <div>
+            <div class="snap-title">Powell Industries · 客製化電力設備 · LNG、電網與資料中心訂單暴增</div>
+            <div class="snap-desc">電氣設備 · 開關櫃與電力控制室（商業與其他工業、電力公用、油氣、石化、軌道）· 北美大型專案客戶 · 放量成長期</div>
+          </div>
+          <div class="snap-eps">
+            <div class="v pos">6.04</div>
+            <div class="l">FY2026 EPS（USD）· 截至 2026-12-16</div>
+          </div>
+        </div>
+        <div class="snap-hist">FY2025 EPS 4.95｜FY26Q4 EPS 2.23｜FY2026 營收 +14%</div>
+      </div>
+
+      <div class="exec">
+        <div class="exec-label">THESIS · 核心論述</div>
+        <p>Powell 是北美客製化配電與電力控制設備商，FY26 營收1,256M（+14%）、EPS 6.04（+22%），積壓訂單2.7B（+96%）相當2.1年營收，Q4 毛利率34.9%創高。<span class='g'>基本面與可見度強</span>，但股價自328高點下跌55%、<span class='r'>均線空頭排列</span>，PEG 約1.2處於合理上緣；成敗取決於訂單轉換速度、毛利率能否守住31%以上與資料中心及LNG投資循環。管理層指引多為定性，可信度中高。</p>
+      </div>
+
+      <div class="kpis"><div class="kpi pos"><div class="v">1,256M</div><div class="l">FY26 營收<br>YoY +14%</div></div><div class="kpi pos"><div class="v">31.3%</div><div class="l">FY26 毛利率<br>Q4 34.9%</div></div><div class="kpi pos"><div class="v">21.1%</div><div class="l">FY26 營益率<br>FY25 19.7%</div></div><div class="kpi pos"><div class="v">2.7B</div><div class="l">積壓訂單<br>YoY +96%</div></div><div class="kpi"><div class="v">24.2x</div><div class="l">靜態 PE<br>動態約20.8x</div></div><div class="kpi neg"><div class="v">-55.5%</div><div class="l">距高點328<br>空頭階段</div></div></div>
+
+      <h3 class="sub">KEY SWING FACTORS · 三大支柱</h3>
+      <div class="pillars"><div class="pillar"><div class="ptype">GROWTH</div><div class="ptitle">成長動能</div><div class="pkey">FY26 新訂單2.6B（+124%），book-to-bill 2.0x</div><ul><li>Q4 營收+33%，商業與其他工業+179%，資料中心大單約85M</li><li>積壓訂單2.7B約2.1年營收，FY27 EPS 共識約7.02</li><li>FY27 資本支出15-20M，新增275,000平方呎廠房擴產</li></ul></div><div class="pillar"><div class="ptype">MOAT</div><div class="ptitle">競爭優勢</div><div class="pkey">客製化工程交付形成轉換成本，毛利率27.0%升至31.3%</div><ul><li>大型專案資歷與安全認證，客戶不輕易換供應商</li><li>營運現金流約434M，約為淨利196%，現金860.8M無債</li><li>ROE 26.4%，權益由483M增至837M</li></ul></div><div class="pillar"><div class="ptype">RISK</div><div class="ptitle">主要風險</div><div class="pkey">景氣循環與估值：石化FY26 營收-42%，股價空頭急跌</div><ul><li>油氣、石化、資料中心資本支出放緩會直接影響訂單</li><li>Q4 訂單710M低於Q3的934M，book-to-bill 由高點回落</li><li>Eaton、Schneider、ABB 等大廠在資料中心領域競爭</li></ul></div></div>
+
+      <div class="card">
+        <h3 class="sub">損益軌跡 （FY2024–FY2026 與 26Q4；營收單位：百萬美元）</h3>
+        <div class="tbl-wrap"><table><tr><th>項目</th><th>FY2024</th><th>FY2025</th><th>FY2026</th><th>26Q4</th></tr><tr><td>營收(百萬美元)</td><td>1012.4</td><td>1104.3</td><td>1256.2</td><td>396.7</td></tr><tr><td>毛利率</td><td>27.0%</td><td>29.4%</td><td>31.3%</td><td>34.9%</td></tr><tr><td>營益率</td><td>17.7%</td><td>19.7%</td><td>21.1%</td><td>25.4%</td></tr><tr><td>EPS(USD)</td><td>4.10</td><td>4.95</td><td>6.04</td><td>2.23</td></tr><tr><td>ROE</td><td>31.0%</td><td>28.2%</td><td>26.4%</td><td>—</td></tr></table></div>
+        <p class="note">EPS 已依2026-04-02三拆一調整（FY24 原12.29、FY25 原14.86）；ROE 為自算（淨利/期末權益）；SEC 8-K 為準，未做雙來源差異檢查。</p>
+        <h3 class="sub">近 5 季損益</h3>
+        <div class="tbl-wrap"><table><tr><th>季別</th><th>營收(百萬美元)</th><th>毛利率</th><th>EPS(USD)</th></tr><tr><td>25Q4</td><td>298.0</td><td>31.4%</td><td>1.41</td></tr><tr><td>26Q1</td><td>251.2</td><td>28.4%</td><td>1.13</td></tr><tr><td>26Q2</td><td>297.0</td><td>29.6%</td><td>1.25</td></tr><tr><td>26Q3</td><td>312.0</td><td>30.6%</td><td>1.42</td></tr><tr><td>26Q4</td><td>396.7</td><td>34.9%</td><td>2.23</td></tr></table></div>
+        <p class="note">Q1 EPS 由原3.40依三拆一調整為1.13；Q2、Q3 營收取自第三方彙整，Q4 取自 SEC 8-K，四季 EPS 合計約6.03，與年度6.04差異來自四捨五入。</p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">KEY WATCH 關鍵觀察點</h3>
+        <ul><li>Q4 營收396.7M（+33%）、毛利率34.9%（+350bp）、EPS 2.23 對共識約1.52，大幅優於預期</li><li>FY26 新訂單2.6B（+124%），Q4 訂單710M低於Q3的934M，book-to-bill 1.8x</li><li>積壓訂單2.7B（+96%），約2.1年營收，其中Q4含LNG約250M與資料中心約85M大單</li><li>FY26 OCF 約433.7M約為淨利196%，現金860.8M，資本支出僅18.5M</li><li>近 N 場法說會指引達成率：財報指引資料不足，達成率待補；管理層可信度：中高（毛利率與訂單趨勢與先前說法一致）</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">催化劑 CATALYSTS</h3>
+        <ul><li>FY27 Q1 財報（預估2027年2月）驗證毛利率與book-to-bill<span class="tag">（待驗證）</span></li><li>2.7B 積壓訂單轉換為營收<span class="tag">（進行中）</span></li><li>新增資料中心與LNG大單<span class="tag">（醞釀中）</span></li><li>275,000平方呎新廠擴產<span class="tag">（進行中）</span></li><li>北美電網與公用事業投資<span class="tag">（結構性）</span></li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">主要風險 KEY RISKS</h3>
+        <ul><li>景氣循環：FY26 石化營收-42%、輕軌-11%，終端市場高度分散但循環性強</li><li>Q4 毛利率34.9%為高點，FY26 全年31.3%，回落至28%會使EPS下修</li><li>積壓訂單集中，單一大型專案延遲或成本超支影響大</li><li>2026-12 股價大跌，距328高點-55.5%，趨勢模板僅通過1/7</li><li>競爭加劇：大型電氣商擴大資料中心配電產品線</li><li>估值：靜態PE 24.2x，PEG約1.2，若G僅10%則PEG約2.4</li></ul>
+        <p class="note">估值提醒：估值為合理價位（PEG約1.2）之上緣，非投資建議，請自行判斷。｜ 生命週期：產業為放量成長期（電網、LNG、資料中心三重需求）；股價為階段6空頭急跌</p>
+      </div>
+
+      <!-- ============ 企業價值分析（五大商業邏輯） ============ -->
+      <h2 class="section" id="enterprise">企業價值分析<span>FIVE-PILLAR BUSINESS LOGIC</span></h2>
+
+      <div class="card">
+        <h3 class="sub">1.1 經營團隊</h3>
+        <ul>
+          <li><b>資訊透明度：</b>財報新聞稿固定揭露訂單、出貨、積壓訂單與各終端市場 YoY；Q4 主動點出 LNG 約2.5億與資料中心約0.85億兩張大單；但不提供 FY27 數字指引，營運現金流未列於新聞稿（需看 10-K）。</li>
+          <li><b>言行一致性：</b>近 4 季毛利率由 28.4% 升至 34.9%，EPS 年增 22%，CFO 先前談的訂價穩定與供應鏈效率已兌現；FY27 無量化指引，近 8 季指引達成率資料不足，僅能評為中高。</li>
+          <li><b>資本配置：</b>專注本業：FY26 資本支出 18.5M 僅占營收 1.5%，FY27 預計 15-20M 並租用 275,000 平方呎新廠擴產；現金 860.8M 無債，股利約 13.1M/年，無大額庫藏股或併購，成長空間取決於擴產與訂單轉換。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.2 產業趨勢</h3>
+        <ul>
+          <li><b>產業生命週期：</b>放量成長期：北美電網投資、美國 LNG 出口與 AI 資料中心帶動客製化配電設備需求，積壓訂單 2.7B（較去年 +96%），但 石化 -42%、輕軌 -11% 顯示終端市場高度景氣循環。</li>
+          <li><b>市場規模：</b>TAM 北美客製化中低壓配電設備（開關櫃、電力控制室）；未查得可靠第三方市場規模，不硬估 ／ SAM 公司主攻的石油天然氣、公用事業、商業與其他工業（含資料中心）客製化專案，未查得可信總額 ／ SOM FY26 營收 1,256M；積壓訂單 2.7B 約相當 2.1 年營收，可見度高</li>
+          <li><b>競爭格局：</b>對手含 Eaton、Schneider、ABB、Siemens、Vertiv 等大型電氣設備商與區域性競爭者；Powell 主打工程客製與大型專案交付，競爭強度中高，資料中心領域與大廠重疊增加。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.3 商業模式</h3>
+        <ul>
+          <li><b>價值主張：</b>為高風險、重資本專案客戶提供客製化、可靠度高、可準時交付的配電與控制整合系統，降低客戶停機與專案風險。</li>
+          <li><b>目標客群與通路：</b>LNG/油氣業者、電力公用事業、資料中心與大型工業客戶、石化與軌道交通；以直接銷售與專案投標為主。</li>
+        </ul>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>含金量指標</th><th>數值</th></tr>
+            <tr><td>營業利益率</td><td>21.1%（FY26：營益 265.0M / 營收 1,256.2M）；Q4 單季 25.4%（含金量 中）</td></tr>
+            <tr><td>營業現金流／稅後淨利</td><td>約196%（FY26 OCF 約433.7M / 淨利221.0M，來源 Quartr 摘要，未經 10-K 核對）</td></tr>
+            <tr><td>資本支出／營收</td><td>約1.5%（FY26 18.5M / 1,256.2M），FY27 預計15-20M</td></tr>
+            <tr><td>現金循環天數</td><td>N/A：未取得存貨與應收明細；流動負債由446M增至796M，顯示合約負債與預收款增加（先錢後貨特性）</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.4 競爭優勢</h3>
+        <ul>
+          <li><b>類型：</b>轉換成本 / 經濟規模（客製化專案交付與資歷認證）</li>
+          <li><b>強度與期間：</b>客製化工程、安全認證與交付紀錄形成中等強度護城河，但非專利或網絡效應型；毛利率由27.0%升至31.3%顯示有訂價權，大廠加入競爭時優勢持續期間約3-5年。</li>
+          <li><b>ROE 軌跡：</b>期末權益基礎自算：FY24 31.0%、FY25 28.2%、FY26 26.4%；權益由483M增至837M，ROE 因權益累積而稀釋，保留盈餘率約94%（股利13.1M/淨利221M）。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.5 成長動能</h3>
+        <ul>
+          <li><b>營收驅動：</b>營收由出貨量與專案組合決定：FY26 商業與其他工業 +65%（含資料中心）、電力公用 +21%、油氣 +10%，石化 -42%、輕軌 -11%；Q4 營收 +33%，訂單1.8倍於出貨。</li>
+          <li><b>毛利率改善動能：</b>訂價權與專案組合優化（大型LNG與資料中心專案）、規模經濟與供應鏈效率；FY26 毛利率31.3%，Q4 達34.9%，CFO 稱FY26毛利率水準FY27可持續。</li>
+          <li><b>EPS 三大引擎：</b>EPS = ROE × 權益 / 股數：權益增至837M、淨利成長22%，流通股數約36.4M 基本持平，EPS 主要來自淨利成長而非股數減少。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.6 經營假設（三情境）</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>情境</th><th>未來 3 年 EPS CAGR</th><th>對應企業價值</th></tr>
+            <tr><td>悲觀</td><td>約 +5%</td><td>訂單放緩、毛利率回落至28%、資料中心與LNG投資節奏延後，企業價值僅小幅成長，屬平庸。</td></tr>
+            <tr><td>高機率</td><td>約 +18%</td><td>積壓訂單2.7B陸續轉換、毛利率維持約31%，FY27 EPS 約7.0-7.5，企業價值優質。</td></tr>
+            <tr><td>樂觀</td><td>約 +28%</td><td>擴產到位且資料中心占比提高，毛利率向33%以上推進，企業價值頂尖。</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ 市場估值（PEG / PE） ============ -->
+      <h2 class="section" id="valuation">市場估值<span>PEG / PE VALUATION</span></h2>
+
+      <div class="card">
+        <h3 class="sub">2.1 估值現況</h3>
+        <ul>
+          <li>近 4 季 EPS：6.04（FY2026 = 近4季合計，分割後；單季1.13/1.25/1.42/2.23）</li>
+          <li>預估 G（未來 3–5 年 EPS CAGR）：約 20%（未來3年 EPS CAGR） — 依據：積壓訂單2.7B約2.1年營收，FY27 EPS 共識約7.02（+16%）；Q4 毛利率34.9%若部分持續則上調；但油氣、石化與資料中心專案屬景氣循環，G 取偏保守的 18-22%。</li>
+          <li><b>靜態 PE：</b>24.2x（146.06 / 6.04）</li>
+          <li><b>動態 PE：</b>約 20.8x（146.06 / FY27 共識 EPS 7.02）</li>
+          <li><b>PEG：</b>1.2（區間 1.1-1.4）</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.2 PEG 區間對照</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>市場情緒</th><th>PEG 區間</th><th>目前是否符合</th></tr>
+            <tr><td>貪婪興奮</td><td>1.5–2.0</td><td></td></tr><tr><td>樂觀開心</td><td>1.2–1.5</td><td></td></tr><tr class="current"><td>過渡階段</td><td>0.8–1.2</td><td>✓</td></tr><tr><td>悲觀失望</td><td>0.6–0.8</td><td></td></tr><tr><td>恐懼絕望</td><td>0.4–0.6</td><td></td></tr>
+          </table>
+        </div>
+        <p>→ <b>市場情緒判斷：</b><span class="pill">過渡階段</span></p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.3 PE 預估區間</h3>
+        <ul>
+          <li>合理 PE 區間：18x – 28x</li>
+          <li>對應股價區間：約 126（18x FY27E EPS 7.0） – 約 196（28x FY27E EPS 7.0）</li>
+          <li>便宜價：≤ 105（PEG 約0.7，約15x FY27E）　|　合理價：約 145-165（21-24x FY27E）　|　偏高價：約 195（約28x，PEG 約1.5）　|　昂貴價：≥ 230</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.4 安全邊際三層級</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>層級</th><th>評估</th></tr>
+            <tr><td>市場估值 MOS</td><td>約 +9（合理價中點約155減現價146，+6%），邊際薄</td></tr>
+            <tr><td>企業價值 MOS</td><td>約 +54（FY29E EPS 約10 x 20x = 約200減146，+37%）</td></tr>
+            <tr><td>投資組合 MOS</td><td>單一電力設備標的，與AI資料中心、LNG主題相關度高，應與其他產業分散，單檔不超過2-3%</td></tr>
+          </table>
+        </div>
+      </div>
+
+      
+
+      <!-- ============ 股價生命週期定位 ============ -->
+      <h2 class="section" id="lifecycle">股價生命週期定位<span>SWING LIFECYCLE STAGE</span></h2>
+
+      <div class="card">
+        <h3 class="sub">3.1 技術面快照</h3>
+        <ul>
+          <li>股價 vs 50 / 150 / 200 DMA：收盤146.06低於50DMA 161.1（-9.3%）、150DMA 208.8（-30.0%）、200DMA 211.3（-30.9%），均線空頭排列</li>
+          <li>200 DMA 趨勢：下彎</li>
+          <li>近 6 個月波段高低點：盤整</li>
+          <li>量價型態：量價背離（近20日上漲日量/下跌日量0.88，10日均量為50日均量0.85倍）</li>
+          <li>股價乖離（季線）：-12.1%（相對60MA）</li>
+          <li>是否出現特定型態：無（高點322-328後下跌，反彈高點降低，12月再度長黑）</li>
+        </ul>
+        <p class="note"><b>TradingView 實測數據</b>（NASDAQ:POWL｜截至 2026-12-15 收盤）</p><ul><li>距歷史新高：-55.5%</li><li>52週高低位置：距52週高點 -55.5%／距52週低點 +40.9%</li><li>均線：50DMA 161.1（-9.3%）／150DMA 208.8（-30.0%）／200DMA 211.3（-30.9%）</li><li>200DMA 斜率：-1.0%（近20日），下彎</li><li>趨勢模板通過：1/7（未通過：股價高於150DMA與200DMA、150DMA高於200DMA、200DMA上升、50DMA高於150DMA與200DMA、股價高於50DMA、股價在52週高點25%以內）</li><li>RSI 45.3／ADX 17.4</li><li>10日相對量：0.17</li></ul><p class="note">資料來源：TradingView；價格僅還原分割，不還原股利；資料依TradingView方案可能延遲；最後一根未收盤K線已剔除，收盤價取2026-12-15；K線已通過完整性核對；未執行週K VCP計算（階段非3或4）</p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">3.2 階段判定</h3>
+        <p>→ <b>目前處於：</b><span class="pill">6 空頭急跌</span></p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">3.3 主要風險識別</h3>
+        <ul>
+          <li>永久虧損風險：中</li>
+          <li>錯失機會風險：中</li>
+        </ul>
+      </div>
+
+      <!-- ============ VCP 型態與進出場 ============ -->
+      <h2 class="section" id="vcp">VCP 型態與進出場<span>VCP PATTERN &amp; ENTRY/EXIT</span></h2>
+      <div class="card">
+        <p>目前處於「6 空頭急跌」，非多頭底部/上漲階段，VCP 型態分析暫不適用。</p>
+      </div>
+
+      <!-- ============ 投資組合建議（凱利公式） ============ -->
+      <h2 class="section" id="portfolio">投資組合建議<span>KELLY POSITION SIZING</span></h2>
+
+      <div class="card">
+        <h3 class="sub">5.1 倉位定位</h3>
+        <ul>
+          <li><b>類型：</b>暫不投資</li>
+          <li><b>建議週期：</b>不適合（目前階段）；若站回200DMA後進入逆向長期，適用18-36個月</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">5.2 下注比重（金字塔分批）</h3>
+        <ul>
+          <li>估計勝率：約 40%</li>
+          <li>估計賠率：約 2.0（目標約195對停損約125）</li>
+          <li>1/4 凱利公式下的最大下注比重：約 2.5%（40% - 60%/2.0 = 10%，取1/4）</li>
+          <li><b>目前建議買入：</b>暫不建倉；若跌至便宜價105以下再以試單倉2%分批，站回150DMA且量增再重新評估；合理價145-165僅小量2%</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">5.3 預先設定的賣出條件</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>賣出理由</th><th>觸發條件</th></tr>
+            <tr><td>錯判買進理由</td><td>資料中心與LNG訂單無法轉換為營收，連續2季book-to-bill低於1.0</td></tr><tr><td>買進理由消失</td><td>毛利率跌破28%或積壓訂單連續2季下降</td></tr><tr><td>市場估值過高</td><td>股價高於195且PEG大於1.5，或靜態PE超過30x</td></tr><tr><td>機會成本過高</td><td>出現PEG明顯更低且處於多頭底部階段的同產業標的</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ 後續觀測重點 ============ -->
+      <h2 class="section" id="watch">後續觀測重點<span>FORWARD WATCHLIST</span></h2>
+
+      <div class="card">
+        <h3 class="sub">質化催化劑</h3>
+        <ul><li>資料中心占訂單比重提高（Q4單筆約85M）</li><li>新廠擴產完成帶動出貨產能</li><li>美國LNG出口專案進入建設高峰</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">量化催化劑</h3>
+        <ul>
+          <li>下次法說會：待公告（預估2027年2月上旬，FY2027 Q1）</li>
+          <li>下次財報公布：待公告（預估2027年2月上旬，FY2027 Q1 / 10-Q）</li>
+        </ul>
+        <p><b>關鍵觀測指標：</b></p>
+        <ul><li>季度 book-to-bill 是否維持1.0以上</li><li>積壓訂單（現2.7B）及資料中心占比</li><li>毛利率是否維持31%以上</li><li>營運現金流與合約負債變化</li><li>終端市場營收（商業與其他工業、電力公用、油氣）</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">觸發重新評估的條件</h3>
+        <ul><li>收盤站回50DMA 161.1並放量，且150DMA開始走平</li><li>股價回落至105以下（PEG約0.7，列為便宜價）</li><li>FY27 Q1 毛利率維持31%以上且book-to-bill大於1</li><li>股價跌破121（11月5日低點）則階段6延續，維持現金</li><li>FY27 EPS 共識上修至7.5以上</li></ul>
+      </div>
+
+      <!-- ============ 重要提醒 ============ -->
+      <h2 class="section" id="disclaimer">重要提醒<span>IMPORTANT NOTES</span></h2>
+      <div class="warn-box">
+        <p>本報告依「投資邏輯」框架建構，內容包含對企業價值、市場估值、技術面之分析判斷，<b>僅供投資邏輯思考之用，並非個別投資建議</b>。實際投資決策請依個人財務狀況、風險承受度與獨立判斷為準。</p>
+      </div>
+
+    </div>
+
+    <footer class="foot" id="sources">
+      <p style="margin-bottom:10px;"><b>資料來源：</b>Powell Industries FY2026 Q4 新聞稿（SEC 8-K Ex.99.1，sec.gov）、Powell Industries FY2025 Q4 新聞稿（SEC 8-K，sec.gov）、TradingView（日K價量，tv_technicals.py 計算）、Chartmill POWL 預估頁（chartmill.com）、Quartr 與 Nasdaq 法說會摘要、Earnings Whispers、Benzinga、Investing.com、WallStreetZen（價位與目標價參考）</p>
+      <p>分析框架：投資邏輯（企業價值 × 市場估值 × 波段順向 × 投資組合）　|　由 deep-analysis workflow（stock-analysis skill 完整框架）產出　|　最後更新 2026-12-16</p>
+    </footer>
+
+  </div>
+</body>
+
+</html>

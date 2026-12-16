@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GEV GE Vernova　投資邏輯深度分析</title>
+  <meta property="og:title" content="GEV GE Vernova　投資邏輯深度分析">
+  <meta property="og:description" content="GE Vernova：企業價值優質但技術面處於空頭急跌，股價接近合理價且GAAP EPS失真，建議現金為王，等待200DMA止跌與Q4財報驗證backlog後再評估。">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="GEV GE Vernova　投資邏輯深度分析">
+  <meta name="twitter:description" content="GE Vernova：企業價值優質但技術面處於空頭急跌，股價接近合理價且GAAP EPS失真，建議現金為王，等待200DMA止跌與Q4財報驗證backlog後再評估。">
+  <style>
+    /* ============================================================
+       Design system 沿用 industry-tracker 的 navy/orange 風格
+       （.claude/skills/industry-tracker/resource/report_template.html），
+       只把正文換成 deep-analysis 自己的章節內容。
+       ============================================================ */
+    :root {
+      --navy: #1F3A5F;
+      --navy-d: #15233B;
+      --orange: #E8853B;
+      --text: #1E293B;
+      --text-dim: #64748B;
+      --border: #E2E8F0;
+      --bg: #fff;
+      --paper: #fff;
+      --green: #16A34A;
+      --green-d: #15803D;
+      --green-bg: #F0FDF4;
+      --red: #DC2626;
+      --red-d: #B91C1C;
+      --red-bg: #FEF2F2;
+      --amber: #F59E0B;
+      --amber-d: #92400E;
+      --amber-bg: #FFF8E1;
+      --thead: #EDEEF1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 14px;
+      background: var(--bg);
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 24px auto;
+      background: var(--paper);
+      padding: 0 0 40px;
+    }
+
+    a {
+      color: var(--navy);
+    }
+
+    .banner {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-d) 100%);
+      color: #fff;
+      padding: 36px 44px 30px;
+    }
+
+    .banner .label {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      color: #9DB2CE;
+      font-weight: 700;
+    }
+
+    .banner h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 8px 0 10px;
+      line-height: 1.4;
+    }
+
+    .banner .sub {
+      font-size: 13px;
+      color: #C9D6E8;
+      line-height: 1.8;
+    }
+
+    .banner .badges {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 12px;
+    }
+
+    /* 錨點導覽列 */
+    nav.subnav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--paper);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      padding: 0 44px;
+    }
+
+    nav.subnav a {
+      white-space: nowrap;
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 13px 12px;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav.subnav a:hover {
+      color: var(--navy);
+      border-bottom-color: var(--orange);
+    }
+
+    nav.subnav a.home-link {
+      color: var(--navy);
+      border-right: 1px solid var(--border);
+      margin-right: 6px;
+      padding-right: 16px;
+    }
+
+    nav.subnav a.home-link:hover {
+      color: var(--orange);
+      border-bottom-color: var(--orange);
+    }
+
+    .body-wrap {
+      padding: 32px 44px 0;
+    }
+
+    .exec {
+      background: var(--amber-bg);
+      border-left: 5px solid var(--amber);
+      border-radius: 6px;
+      padding: 20px 26px;
+      margin-bottom: 20px;
+    }
+
+    .exec .exec-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-d);
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .exec p {
+      font-size: 14.5px;
+      line-height: 1.85;
+      color: #1F2937;
+    }
+
+    .exec b {
+      color: var(--amber-d);
+    }
+
+    h2.section {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      border-left: 5px solid var(--navy);
+      padding-left: 14px;
+      margin: 44px 0 18px;
+      scroll-margin-top: 54px;
+    }
+
+    h2.section span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    h3.sub {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy-d);
+      margin: 26px 0 12px;
+    }
+
+    p {
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-bottom: 14px;
+    }
+
+    ul li {
+      margin-bottom: 6px;
+      line-height: 1.7;
+    }
+
+    ul.checklist {
+      list-style: none;
+      padding-left: 2px;
+    }
+
+    ul.checklist li::before {
+      content: "⬜ ";
+      color: var(--text-dim);
+    }
+
+    ul.checklist li.checked::before {
+      content: "✅ ";
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+
+    .card h3.sub:first-child {
+      margin-top: 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 8px 0 20px;
+    }
+
+    .stat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 7px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .stat .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+
+    .stat .v {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-top: 5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 18px;
+      font-size: 12.8px;
+    }
+
+    thead th {
+      background: var(--thead);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td,
+    tr td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    tr th {
+      background: var(--thead);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.current td {
+      background: var(--amber-bg);
+      font-weight: 700;
+      color: var(--amber-d);
+    }
+
+    .tbl-wrap {
+      overflow-x: auto;
+    }
+
+    /* 建議戰略 / 情緒判斷 用色語意膠囊（pos=綠／warn=橘／neg=紅／空字串=中性navy） */
+    .pill {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 14px;
+      background: #F1F5F9;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .pill.pos {
+      background: var(--green-bg);
+      color: var(--green-d);
+      border-color: transparent;
+    }
+
+    .pill.neg {
+      background: var(--red-bg);
+      color: var(--red-d);
+      border-color: transparent;
+    }
+
+    .pill.warn {
+      background: var(--amber-bg);
+      color: var(--amber-d);
+      border-color: transparent;
+    }
+
+    span.g {
+      color: var(--green-d);
+      font-weight: 700;
+    }
+
+    span.r {
+      color: var(--red-d);
+      font-weight: 700;
+    }
+
+    span.w {
+      color: var(--amber-d);
+      font-weight: 700;
+    }
+
+    .warn-box {
+      background: var(--red-bg);
+      border: 1px solid #FECACA;
+      border-left: 4px solid var(--red);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 10px 0 18px;
+      font-size: 13px;
+      line-height: 1.75;
+      color: #7F1D1D;
+    }
+
+    .warn-box b {
+      color: var(--red-d);
+    }
+
+    /* ---- 投資重點快照（簡易分析區塊）專用樣式 ---- */
+    .snap-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .snap-hero .snap-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.5;
+    }
+
+    .snap-hero .snap-desc {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-top: 4px;
+      line-height: 1.7;
+    }
+
+    .snap-eps {
+      text-align: right;
+    }
+
+    .snap-eps .v {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .snap-eps .v.pos {
+      color: var(--green-d);
+    }
+
+    .snap-eps .v.neg {
+      color: var(--red-d);
+    }
+
+    .snap-eps .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    .snap-hist {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 8px 0 20px;
+    }
+
+    .kpi {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid #94A3B8;
+      border-radius: 7px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .kpi.pos {
+      border-top-color: var(--green);
+    }
+
+    .kpi.neg {
+      border-top-color: var(--red);
+    }
+
+    .kpi.warn {
+      border-top-color: var(--amber);
+    }
+
+    .kpi .v {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .kpi .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.5;
+      margin-top: 5px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 8px 0 20px;
+    }
+
+    .pillar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+
+    .pillar .ptype {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--orange);
+    }
+
+    .pillar .ptitle {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 4px 0;
+    }
+
+    .pillar .pkey {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .pillar ul {
+      padding-left: 18px;
+      margin-bottom: 0;
+      font-size: 12.8px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-d);
+      background: var(--amber-bg);
+      padding: 1px 8px;
+      border-radius: 10px;
+      margin-left: 6px;
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: -8px;
+    }
+
+    @media (max-width: 900px) {
+
+      .kpis,
+      .pillars {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .kpis,
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+
+      .snap-eps {
+        text-align: left;
+      }
+    }
+
+    footer.foot {
+      margin-top: 40px;
+      padding: 20px 44px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.8;
+      scroll-margin-top: 54px;
+    }
+
+    @media (max-width: 900px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .banner,
+      .body-wrap {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      nav.subnav {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      footer.foot {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      table {
+        font-size: 11.5px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .page {
+        margin: 0;
+        max-width: 100%;
+      }
+
+      nav.subnav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <div class="banner">
+      <div class="label">DEEP ANALYSIS · 深度分析</div>
+      <h1>GEV GE Vernova — 投資邏輯深度分析</h1>
+      <div class="sub">當前股價：706.16 USD　|　當前 PE：GAAP TTM約18.6x(含一次性收益失真)，正常化TTM約60x　|　52 週區間：613.09 – 1195.94</div>
+      <div class="badges">
+        <span class="badge">分析日期 2026-12-16</span>
+        <span class="badge">框架：五大商業邏輯＋PE/PEG＋生命週期＋VCP＋凱利</span>
+        <span class="badge">目前階段：6 空頭急跌</span>
+        <span class="badge">建議戰略：現金為王</span>
+      </div>
+    </div>
+
+    <nav class="subnav">
+      <a class="home-link" href="../index.html">← 回首頁</a>
+      <a href="#summary">結論摘要</a>
+      <a href="#snapshot">投資重點快照</a>
+      <a href="#enterprise">企業價值</a>
+      <a href="#valuation">市場估值</a>
+      <a href="#lifecycle">生命週期</a>
+      <a href="#vcp">VCP進出場</a>
+      <a href="#portfolio">投資組合</a>
+      <a href="#watch">後續觀測</a>
+      <a href="#disclaimer">重要提醒</a>
+      <a href="#sources">資料來源</a>
+    </nav>
+
+    <div class="body-wrap">
+
+      <!-- ============ 結論摘要 ============ -->
+      <h2 class="section" id="summary">結論摘要<span>SUMMARY</span></h2>
+      <div class="exec">
+        <div class="exec-label">EXECUTIVE SUMMARY · 一句話總結</div>
+        <p>（資料不足：FactSet共識查無明確標示來源；FY2023-2024毛利率營益率與ROE、股東權益未取得；正常化EPS與2027E為自行推估，Q1 2026一次性收益拆分未逐項核對）企業價值優質但技術面處於空頭急跌，股價接近合理價且GAAP EPS失真，建議現金為王，等待200DMA止跌與Q4財報驗證backlog後再評估。</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="l">企業價值</div><div class="v">優質</div></div>
+        <div class="stat"><div class="l">市場估值</div><div class="v">合理</div></div>
+        <div class="stat"><div class="l">股價階段</div><div class="v">6 空頭急跌</div></div>
+        <div class="stat"><div class="l">建議倉位</div><div class="v">暫不投資，待轉入階段2後試單倉2%</div></div>
+      </div>
+
+      <div class="card">
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>維度</th><th>結論</th><th>信心度</th></tr>
+            <tr><td>企業價值</td><td>優質</td><td>中</td></tr>
+            <tr><td>市場估值</td><td>合理（PEG ≈ 0.8-1.5）</td><td>低</td></tr>
+            <tr><td>股價階段</td><td>6 空頭急跌</td><td>中</td></tr>
+            <tr><td>建議戰略</td><td><span class="pill neg">現金為王</span></td><td>—</td></tr>
+            <tr><td>建議倉位</td><td>暫不投資，待轉入階段2後試單倉2%</td><td>—</td></tr>
+          </table>
+        </div>
+        <h3 class="sub">主要風險</h3>
+        <ul><li>燃氣渦輪供給擴張造成中長期供過於求與訂價權下滑</li><li>Power訂單與FCF見頂，2027成長不如預期</li><li>正常化EPS基期不確定，高估值依賴2028年獲利兌現</li></ul>
+        <h3 class="sub">主要催化劑</h3>
+        <ul><li>Q4財報與2027指引(預估2027-01-27)確認backlog超過$200B</li><li>買回授權擴至$20B，支撐EPS</li><li>電網與資料中心需求帶動Electrification訂單回升</li></ul>
+      </div>
+
+      <!-- ============ 投資重點快照（原「簡易分析」報告的全部內容） ============ -->
+      <h2 class="section" id="snapshot">投資重點快照<span>SNAPSHOT · 簡易分析完整內容</span></h2>
+
+      <div class="card">
+        <div class="snap-hero">
+          <div>
+            <div class="snap-title">GE Vernova · 燃氣渦輪與電網設備 · AI電力需求帶動的訂單與backlog爆發</div>
+            <div class="snap-desc">電力設備 · Power(燃氣/核能/水力)、Electrification(電網/Prolec GE)、Wind(陸海風機) · 電力公用事業/IPP/資料中心 · 放量成長期</div>
+          </div>
+          <div class="snap-eps">
+            <div class="v pos">17.69</div>
+            <div class="l">2025 EPS（USD）· 截至 2026-12-16</div>
+          </div>
+        </div>
+        <div class="snap-hist">2024 EPS 5.58｜26Q3 EPS 4.81｜2025 營收 +9%</div>
+      </div>
+
+      <div class="exec">
+        <div class="exec-label">THESIS · 核心論述</div>
+        <p>GE Vernova是全球燃氣渦輪與電網設備龍頭，<b>26Q3訂單$29.3B(+96%有機)、backlog $197B</b>，2026指引營收$46.5-47.5B、FCF $16-17B。<span class='g'>供不應求與訂價權使Power EBITDA率升至21.4%</span>，但<span class='r'>12月初Redburn與JPMorgan降評，市場擔心燃氣渦輪產能過剩與訂單見頂，股價自高點-41%</span>。EPS含Prolec GE重估收益等一次性項目，GAAP數字嚴重失真，成敗關鍵在2027-28年實質獲利能否由約$12躍升至約$38。</p>
+      </div>
+
+      <div class="kpis"><div class="kpi pos"><div class="v">$197B</div><div class="l">26Q3 總backlog<br>預期Q4超過$200B</div></div><div class="kpi pos"><div class="v">+96%</div><div class="l">26Q3 訂單有機成長<br>Power +178%</div></div><div class="kpi pos"><div class="v">15.4%</div><div class="l">26Q3 調整後EBITDA率<br>去年同期8.1%</div></div><div class="kpi pos"><div class="v">$16-17B</div><div class="l">2026 FCF指引<br>前次$11.5-12.5B</div></div><div class="kpi neg"><div class="v">-41%</div><div class="l">距歷史高點1195.94<br>收盤706.16</div></div><div class="kpi neg"><div class="v">0/7</div><div class="l">趨勢模板通過數<br>200DMA下彎</div></div></div>
+
+      <h3 class="sub">KEY SWING FACTORS · 三大支柱</h3>
+      <div class="pillars"><div class="pillar"><div class="ptype">GROWTH</div><div class="ptitle">成長動能</div><div class="pkey">Gas equipment backlog加slot reservation達122GW，年底目標至少130GW</div><ul><li>Power 26Q3營收$6.07B(+25%)，EBITDA率21.4%(去年13.4%)</li><li>Electrification backlog $42.2B(+60%)，26Q3營收$3.86B，Prolec GE合併</li><li>2026營收指引上調至$46.5-47.5B，2028目標營收$56B(1月指引)</li></ul></div><div class="pillar"><div class="ptype">MOAT</div><div class="ptitle">護城河</div><div class="pkey">燃氣渦輪全球僅少數供應商，交期與安裝基數形成規模與轉換成本</div><ul><li>服務backlog $93B，安裝基數帶來長週期高黏著收入</li><li>全球重型燃氣渦輪產能緊張，slot reservation需預付保證金</li><li>Electrification擴張(Prolec GE、Trench $9.0B收購預計2027底完成)</li></ul></div><div class="pillar"><div class="ptype">RISK</div><div class="ptitle">風險</div><div class="pkey">燃氣渦輪產能擴張至30GW/年，市場擔憂2030年代供過於求</div><ul><li>Redburn 12/4降評至中立，目標價由$1,200砍至$590</li><li>JPMorgan 12/7降評，理由為Power訂單與FCF見頂</li><li>Wind 2026預估EBITDA虧損$400-500M，26Q3 slot reservation由63GW降至58GW</li></ul></div></div>
+
+      <div class="card">
+        <h3 class="sub">損益軌跡 （2023–2025 與 26Q3；營收單位：十億美元）</h3>
+        <div class="tbl-wrap"><table><tr><th>項目</th><th>2023</th><th>2024</th><th>2025</th><th>26Q3</th></tr><tr><td>營收(十億美元)</td><td>33.2</td><td>34.9</td><td>38.1</td><td>12.6</td></tr><tr><td>毛利率</td><td>N/A</td><td>N/A</td><td>20.1%</td><td>N/A</td></tr><tr><td>營益率</td><td>N/A</td><td>N/A</td><td>5.6%</td><td>8.2%(TTM)</td></tr><tr><td>EPS(USD)</td><td>-1.60</td><td>5.58</td><td>17.69</td><td>4.81</td></tr><tr><td>ROE</td><td>N/A</td><td>N/A</td><td>N/A</td><td>—</td></tr></table></div>
+        <p class="note">2025 EPS含約$2.9B美國稅務估值備抵釋出利益；2026前三季EPS $24.81含Prolec GE重估收益$3.99B稅前與Proficy出售收益$0.33B。2025調整後EBITDA率8.4%(新聞稿)，與call摘要11.4%出入待確認。2026Q3毛利率與ROE未取得。</p>
+        <h3 class="sub">近 5 季損益</h3>
+        <div class="tbl-wrap"><table><tr><th>季別</th><th>營收(十億美元)</th><th>毛利率</th><th>EPS(USD)</th></tr><tr><td>25Q3</td><td>9.97</td><td>N/A(EBITDA率8.1%)</td><td>1.64</td></tr><tr><td>25Q4</td><td>10.96</td><td>N/A</td><td>13.28(推算,含稅務利益)</td></tr><tr><td>26Q1</td><td>9.34</td><td>N/A(EBITDA率9.6%)</td><td>17.44(含Prolec重估)</td></tr><tr><td>26Q2</td><td>11.10</td><td>N/A(EBITDA率11.3%)</td><td>2.47</td></tr><tr><td>26Q3</td><td>12.64</td><td>N/A(EBITDA率15.4%)</td><td>4.81</td></tr></table></div>
+        <p class="note">25Q4 EPS由全年17.69減前三季4.41推算；25Q4調整後EPS為2.79(低於預期3.18)。26Q2與26Q3為較乾淨的營運EPS。</p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">KEY WATCH 關鍵觀察點</h3>
+        <ul><li>26Q3營收$12.64B(+27%、有機+18%)，調整後EBITDA $1.94B、率15.4%，較去年同期8.1%大幅擴張</li><li>26Q3訂單$29.3B(+96%有機)，Power訂單$21.8B(+178%)，但Electrification訂單-9%有機</li><li>2026指引三項上調：營收$46.5-47.5B、EBITDA率13.5-14.5%、FCF $16-17B；FCF前三季已$15.3B</li><li>股價自2026高點下跌，12/4 Redburn降評目標$590，12/7 JPMorgan降評目標$950，12/14 Citi升評目標$988</li><li>近3場指引達成率：26Q1至Q3連續三次上調2026指引(營收/EBITDA率/FCF)，均超標；25Q4調整後EPS $2.79未達預期$3.18；管理層可信度：中高(執行力強，但Wind持續虧損)</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">催化劑 CATALYSTS</h3>
+        <ul><li>Q4目標簽下15-20GW燃氣合約，年底backlog超過$200B、燃氣設備至少130GW<span class="tag">（待驗證）</span></li><li>2027年1月底公布26Q4財報與2027指引(日期預估)<span class="tag">（待驗證）</span></li><li>資料中心與AI用電需求帶動燃氣與電網設備長期訂單<span class="tag">（結構性）</span></li><li>股票買回授權由$10B增至$20B，剩餘$10.1B<span class="tag">（進行中）</span></li><li>Prolec GE合併與Trench $9.0B收購擴大電網產品線<span class="tag">（醞釀中）</span></li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">主要風險 KEY RISKS</h3>
+        <ul><li>燃氣渦輪產能由約20GW/年擴至30GW/年(2030)，Redburn預期供過於求延續至2030年代</li><li>Power訂單與FCF可能見頂(JPMorgan 12/7觀點)，26Q3 slot reservation由63GW降至58GW</li><li>Wind 2026預估EBITDA虧損$400-500M，前九個月已虧$585M</li><li>GAAP EPS含巨額一次性收益，2026年GAAP EPS約30並非可持續獲利水準</li><li>估值需要2028年EPS約$37.66(Redburn估計)兌現，約21倍(以785元計)</li><li>股價低於50/150/200DMA，200DMA下彎，趨勢模板0/7，技術面為空頭格局</li></ul>
+        <p class="note">估值提醒：GAAP本益比被一次性收益壓低而失真，需以正常化EPS評價；估值對2028年EPS兌現度極度敏感。｜ 生命週期：產業為放量成長期(電力設備供不應求)；股價屬空頭急跌階段，現金為王</p>
+      </div>
+
+      <!-- ============ 企業價值分析（五大商業邏輯） ============ -->
+      <h2 class="section" id="enterprise">企業價值分析<span>FIVE-PILLAR BUSINESS LOGIC</span></h2>
+
+      <div class="card">
+        <h3 class="sub">1.1 經營團隊</h3>
+        <ul>
+          <li><b>資訊透明度：</b>季報揭露backlog、訂單、slot reservation、分部EBITDA與GW數，並主動揭露Wind虧損與一次性損益項目，透明度高</li>
+          <li><b>言行一致性：</b>2026連續三季上調指引(營收、EBITDA率、FCF)，Wind虧損目標與預期一致；25Q4調整後EPS $2.79低於預期$3.18為單季失手，整體兌現度高</li>
+          <li><b>資本配置：</b>本業擴產(2025-2028資本支出$6B、研發$5B)、併購(Prolec GE、Trench $9.0B)、買回(累計$9.9B、授權增至$20B)與股利每季$0.50並行，成長空間大</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.2 產業趨勢</h3>
+        <ul>
+          <li><b>產業生命週期：</b>放量成長期：電網與燃氣設備供不應求，backlog $197B；但燃氣產能擴張使中長期供需存疑</li>
+          <li><b>市場規模：</b>TAM 全球電力設備(發電、輸配電)，AI資料中心用電推升；具體TAM數字未查證 ／ SAM 燃氣渦輪、電網設備(變壓器、開關設備)與服務，約為backlog $197B的數倍(未查證) ／ SOM 以backlog $197B與2026營收指引$46.5-47.5B為近期可取得規模</li>
+          <li><b>競爭格局：</b>燃氣渦輪為GE Vernova、Siemens Energy、三菱重工三強寡占；Siemens Energy 12/4被升評；電網設備競爭者含Hitachi Energy、Siemens Energy；Caterpillar與Bloom Energy分食分散式供電</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.3 商業模式</h3>
+        <ul>
+          <li><b>價值主張：</b>提供電力基礎建設的關鍵設備(燃氣渦輪、變壓器、電網軟體)與長期服務，解決資料中心與電網的供電缺口</li>
+          <li><b>目標客群與通路：</b>電力公用事業、獨立發電商、資料中心與工業用戶，以直接銷售與長期服務合約為主</li>
+        </ul>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>含金量指標</th><th>數值</th></tr>
+            <tr><td>營業利益率</td><td>8.2%(TTM，至2026Q3)（含金量 很低）</td></tr>
+            <tr><td>營業現金流／稅後淨利</td><td>26Q3約470%(OCF $6.06B/淨利$1.29B)；前九個月約250%</td></tr>
+            <tr><td>資本支出／營收</td><td>2025-2028年資本支出$6B，約為年營收的4%</td></tr>
+            <tr><td>現金循環天數</td><td>未取得；backlog大且預收款大，合約負債高，FCF 9M 2026達$15.3B</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.4 競爭優勢</h3>
+        <ul>
+          <li><b>類型：</b>經濟規模、轉換成本、特許(安裝基數與服務)</li>
+          <li><b>強度與期間：</b>燃氣渦輪寡占與服務backlog $93B使優勢可持續約10年以上；風險在於產能擴張使訂價權消退</li>
+          <li><b>ROE 軌跡：</b>近3-5年ROE資料未取得；2025淨利含$2.9B稅務利益，2026含Prolec重估收益，ROE失真</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.5 成長動能</h3>
+        <ul>
+          <li><b>營收驅動：</b>Power(燃氣量×ASP與服務)、Electrification(Prolec GE、電網需求)、Wind(陸海風機)；26Q3營收Power $6.07B、Electrification $3.86B、Wind $2.74B</li>
+          <li><b>毛利率改善動能：</b>訂價權(slot reservation預付)、規模經濟、服務比重、Electrification稼動率提升；Wind虧損收斂亦貢獻</li>
+          <li><b>EPS 三大引擎：</b>ROE因營運改善與一次性收益而波動；股東權益因保留盈餘成長；流通股數持續下降(買回15.6M股累計，約268.9M股)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.6 經營假設（三情境）</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>情境</th><th>未來 3 年 EPS CAGR</th><th>對應企業價值</th></tr>
+            <tr><td>悲觀</td><td>約15%</td><td>燃氣訂單見頂、訂價權下滑，EPS由正常化約12升至約18，企業價值僅達優質下緣</td></tr>
+            <tr><td>高機率</td><td>約40%</td><td>backlog轉營收，EBITDA率朝2028年目標20%前進，2028 EPS約30-38，企業價值優質</td></tr>
+            <tr><td>樂觀</td><td>約55%</td><td>燃氣、電網雙引擎超預期且買回加速，2028 EPS超過40，企業價值頂尖</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ 市場估值（PEG / PE） ============ -->
+      <h2 class="section" id="valuation">市場估值<span>PEG / PE VALUATION</span></h2>
+
+      <div class="card">
+        <h3 class="sub">2.1 估值現況</h3>
+        <ul>
+          <li>近 4 季 EPS：GAAP約38.0(含一次性收益)；正常化約12(自行推估)</li>
+          <li>預估 G（未來 3–5 年 EPS CAGR）：約40%(3年EPS CAGR，自正常化基期) — 依據：以正常化TTM EPS約12為基期，Redburn 2028 EPS約37.66為上緣，保守折扣後取約40%；基期推估不確定性高</li>
+          <li><b>靜態 PE：</b>GAAP約18.6x；正常化約60x</li>
+          <li><b>動態 PE：</b>約19x(以2028E EPS 37.66)；約32x(以2027E約22，自行推估)</li>
+          <li><b>PEG：</b>0.8-1.5</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.2 PEG 區間對照</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>市場情緒</th><th>PEG 區間</th><th>目前是否符合</th></tr>
+            <tr><td>貪婪興奮</td><td>1.5–2.0</td><td></td></tr><tr><td>樂觀開心</td><td>1.2–1.5</td><td></td></tr><tr class="current"><td>過渡階段</td><td>0.8–1.2</td><td>✓</td></tr><tr><td>悲觀失望</td><td>0.6–0.8</td><td></td></tr><tr><td>恐懼絕望</td><td>0.4–0.6</td><td></td></tr>
+          </table>
+        </div>
+        <p>→ <b>市場情緒判斷：</b><span class="pill">過渡階段</span></p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.3 PE 預估區間</h3>
+        <ul>
+          <li>合理 PE 區間：25x – 40x</li>
+          <li>對應股價區間：550 – 880</li>
+          <li>便宜價：550　|　合理價：700　|　偏高價：880　|　昂貴價：1050</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.4 安全邊際三層級</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>層級</th><th>評估</th></tr>
+            <tr><td>市場估值 MOS</td><td>約0%至-10%(現價706，接近合理價700，無明顯安全邊際)</td></tr>
+            <tr><td>企業價值 MOS</td><td>約+25%至+60%(若2028 EPS 30-38，以25-30x評價，未來企業價值約$900-1,100，需兌現)</td></tr>
+            <tr><td>投資組合 MOS</td><td>單一標的，建議與其他電力與設備股分散，單檔不超過組合3%</td></tr>
+          </table>
+        </div>
+      </div>
+
+      
+
+      <!-- ============ 股價生命週期定位 ============ -->
+      <h2 class="section" id="lifecycle">股價生命週期定位<span>SWING LIFECYCLE STAGE</span></h2>
+
+      <div class="card">
+        <h3 class="sub">3.1 技術面快照</h3>
+        <ul>
+          <li>股價 vs 50 / 150 / 200 DMA：股價706.16 vs 50DMA 829.97(-14.9%)／150DMA 942.54(-25.1%)／200DMA 945.0(-25.3%)</li>
+          <li>200 DMA 趨勢：下彎</li>
+          <li>近 6 個月波段高低點：創低</li>
+          <li>量價型態：量價背離，近10日均量為50日均量0.96倍</li>
+          <li>股價乖離（季線）：-17.15%</li>
+          <li>是否出現特定型態：無</li>
+        </ul>
+        <p class="note"><b>TradingView 實測數據</b>（NYSE:GEV｜截至 2026-12-15 收盤）</p><ul><li>距歷史新高：-41.0%</li><li>52週高低位置：距52週高點 -41.0%、高於52週低點 +15.2%</li><li>均線：50DMA 829.97（-14.9%）／150DMA 942.54（-25.1%）／200DMA 945.0（-25.3%）</li><li>200DMA斜率：-0.73%（下彎）</li><li>趨勢模板通過：0/7（未通過：股價高於150與200DMA、150DMA高於200DMA、200DMA上揚、50DMA高於150與200DMA、股價高於50DMA、股價高於52週低點30%、股價在52週高點25%內）</li><li>RSI 47.8、ADX 22.8</li><li>10日相對量：0.30</li></ul><p class="note">資料來源：TradingView；價格僅還原分割、不還原現金股利；TradingView依方案可能為延遲報價；最後一根未收盤K線已剔除，收盤價為2026-12-15；因生命週期判定為階段6，未執行VCP週K計算</p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">3.2 階段判定</h3>
+        <p>→ <b>目前處於：</b><span class="pill">6 空頭急跌</span></p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">3.3 主要風險識別</h3>
+        <ul>
+          <li>永久虧損風險：中</li>
+          <li>錯失機會風險：中</li>
+        </ul>
+      </div>
+
+      <!-- ============ VCP 型態與進出場 ============ -->
+      <h2 class="section" id="vcp">VCP 型態與進出場<span>VCP PATTERN &amp; ENTRY/EXIT</span></h2>
+      <div class="card">
+        <p>目前處於「6 空頭急跌」，非多頭底部/上漲階段，VCP 型態分析暫不適用。</p>
+      </div>
+
+      <!-- ============ 投資組合建議（凱利公式） ============ -->
+      <h2 class="section" id="portfolio">投資組合建議<span>KELLY POSITION SIZING</span></h2>
+
+      <div class="card">
+        <h3 class="sub">5.1 倉位定位</h3>
+        <ul>
+          <li><b>類型：</b>暫不投資</li>
+          <li><b>建議週期：</b>不適合(現階段)；若進場建議18-36個月</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">5.2 下注比重（金字塔分批）</h3>
+        <ul>
+          <li>估計勝率：約40%</li>
+          <li>估計賠率：約2</li>
+          <li>1/4 凱利公式下的最大下注比重：約2.5%</li>
+          <li><b>目前建議買入：</b>暫不買進；股價706接近合理價700，若跌至偏低價(約600)可試單3%，便宜價(約550)再加至5%，且需先確認200DMA止跌</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">5.3 預先設定的賣出條件</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>賣出理由</th><th>觸發條件</th></tr>
+            <tr><td>錯判買進理由</td><td>2027年1月財報backlog未達$200B或燃氣設備未達130GW，且2027指引低於市場預期</td></tr><tr><td>買進理由消失</td><td>連續兩季Power訂單年減，或slot reservation持續下降且EBITDA率低於18%</td></tr><tr><td>市場估值過高</td><td>股價高於約1050(約30x 2027E且PEG超過1.5)時分批賣出</td></tr><tr><td>機會成本過高</td><td>出現PEG低於0.8且階段轉入多頭底部的同業標的時分批換股</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ 後續觀測重點 ============ -->
+      <h2 class="section" id="watch">後續觀測重點<span>FORWARD WATCHLIST</span></h2>
+
+      <div class="card">
+        <h3 class="sub">質化催化劑</h3>
+        <ul><li>Q4簽下15-20GW燃氣合約，印證需求未見頂</li><li>Siemens Energy或同業公布產能與訂價動向</li><li>2028目標(營收$56B、EBITDA率20%)是否被維持或上調</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">量化催化劑</h3>
+        <ul>
+          <li>下次法說會：2027-01-27(預估，待公告)</li>
+          <li>下次財報公布：2027-01-27(預估，待公告)</li>
+        </ul>
+        <p><b>關鍵觀測指標：</b></p>
+        <ul><li>Gas Power backlog加slot reservation(GW)是否達130GW</li><li>Power EBITDA率是否維持19-21%</li><li>Electrification訂單是否由-9%轉正</li><li>年度FCF是否達$16-17B</li><li>正常化EPS是否由約12走向2027E約22</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">觸發重新評估的條件</h3>
+        <ul><li>股價站上150DMA(約942)且200DMA翻揚</li><li>股價跌破前低671.79且量增，確認空頭延續</li><li>Q4財報backlog低於$200B或2027指引低於共識</li><li>股價回落至600以下(偏低價)且基本面指引未下修</li></ul>
+      </div>
+
+      <!-- ============ 重要提醒 ============ -->
+      <h2 class="section" id="disclaimer">重要提醒<span>IMPORTANT NOTES</span></h2>
+      <div class="warn-box">
+        <p>本報告依「投資邏輯」框架建構，內容包含對企業價值、市場估值、技術面之分析判斷，<b>僅供投資邏輯思考之用，並非個別投資建議</b>。實際投資決策請依個人財務狀況、風險承受度與獨立判斷為準。</p>
+      </div>
+
+    </div>
+
+    <footer class="foot" id="sources">
+      <p style="margin-bottom:10px;"><b>資料來源：</b>GE Vernova 2026Q3新聞稿 SEC 8-K（sec.gov）、GE Vernova 2026Q1與Q2新聞稿 SEC 8-K（sec.gov）、GE Vernova 2025Q4與全年財報新聞稿（gevernova.com）、GE Vernova FY2024 10-K / 4Q2024 財報（sec.gov）、TIKR：Redburn降評文章（tikr.com）、Trefis / Motley Fool / StockTwits：2026-12 股價與券商評等報導、StockAnalysis：GEV財務與統計（stockanalysis.com）、TradingView（日K／週K 價量，tv_technicals.py 計算）</p>
+      <p>分析框架：投資邏輯（企業價值 × 市場估值 × 波段順向 × 投資組合）　|　由 deep-analysis workflow（stock-analysis skill 完整框架）產出　|　最後更新 2026-12-16</p>
+    </footer>
+
+  </div>
+</body>
+
+</html>
