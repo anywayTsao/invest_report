@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>9933 中鼎　投資邏輯深度分析</title>
+  <meta property="og:title" content="9933 中鼎　投資邏輯深度分析">
+  <meta property="og:description" content="中鼎：在建工程5,011億元創高、2026Q3毛利率13.4%，現價約8倍PE屬合理，宜試單等回測。">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="9933 中鼎　投資邏輯深度分析">
+  <meta name="twitter:description" content="中鼎：在建工程5,011億元創高、2026Q3毛利率13.4%，現價約8倍PE屬合理，宜試單等回測。">
+  <style>
+    /* ============================================================
+       Design system 沿用 industry-tracker 的 navy/orange 風格
+       （.claude/skills/industry-tracker/resource/report_template.html），
+       只把正文換成 deep-analysis 自己的章節內容。
+       ============================================================ */
+    :root {
+      --navy: #1F3A5F;
+      --navy-d: #15233B;
+      --orange: #E8853B;
+      --text: #1E293B;
+      --text-dim: #64748B;
+      --border: #E2E8F0;
+      --bg: #fff;
+      --paper: #fff;
+      --green: #16A34A;
+      --green-d: #15803D;
+      --green-bg: #F0FDF4;
+      --red: #DC2626;
+      --red-d: #B91C1C;
+      --red-bg: #FEF2F2;
+      --amber: #F59E0B;
+      --amber-d: #92400E;
+      --amber-bg: #FFF8E1;
+      --thead: #EDEEF1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 14px;
+      background: var(--bg);
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 24px auto;
+      background: var(--paper);
+      padding: 0 0 40px;
+    }
+
+    a {
+      color: var(--navy);
+    }
+
+    .banner {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-d) 100%);
+      color: #fff;
+      padding: 36px 44px 30px;
+    }
+
+    .banner .label {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      color: #9DB2CE;
+      font-weight: 700;
+    }
+
+    .banner h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 8px 0 10px;
+      line-height: 1.4;
+    }
+
+    .banner .sub {
+      font-size: 13px;
+      color: #C9D6E8;
+      line-height: 1.8;
+    }
+
+    .banner .badges {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 12px;
+    }
+
+    /* 錨點導覽列 */
+    nav.subnav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--paper);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      padding: 0 44px;
+    }
+
+    nav.subnav a {
+      white-space: nowrap;
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 13px 12px;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav.subnav a:hover {
+      color: var(--navy);
+      border-bottom-color: var(--orange);
+    }
+
+    nav.subnav a.home-link {
+      color: var(--navy);
+      border-right: 1px solid var(--border);
+      margin-right: 6px;
+      padding-right: 16px;
+    }
+
+    nav.subnav a.home-link:hover {
+      color: var(--orange);
+      border-bottom-color: var(--orange);
+    }
+
+    .body-wrap {
+      padding: 32px 44px 0;
+    }
+
+    .exec {
+      background: var(--amber-bg);
+      border-left: 5px solid var(--amber);
+      border-radius: 6px;
+      padding: 20px 26px;
+      margin-bottom: 20px;
+    }
+
+    .exec .exec-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-d);
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .exec p {
+      font-size: 14.5px;
+      line-height: 1.85;
+      color: #1F2937;
+    }
+
+    .exec b {
+      color: var(--amber-d);
+    }
+
+    h2.section {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      border-left: 5px solid var(--navy);
+      padding-left: 14px;
+      margin: 44px 0 18px;
+      scroll-margin-top: 54px;
+    }
+
+    h2.section span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    h3.sub {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy-d);
+      margin: 26px 0 12px;
+    }
+
+    p {
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-bottom: 14px;
+    }
+
+    ul li {
+      margin-bottom: 6px;
+      line-height: 1.7;
+    }
+
+    ul.checklist {
+      list-style: none;
+      padding-left: 2px;
+    }
+
+    ul.checklist li::before {
+      content: "⬜ ";
+      color: var(--text-dim);
+    }
+
+    ul.checklist li.checked::before {
+      content: "✅ ";
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+
+    .card h3.sub:first-child {
+      margin-top: 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 8px 0 20px;
+    }
+
+    .stat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 7px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .stat .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+
+    .stat .v {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-top: 5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 18px;
+      font-size: 12.8px;
+    }
+
+    thead th {
+      background: var(--thead);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td,
+    tr td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    tr th {
+      background: var(--thead);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.current td {
+      background: var(--amber-bg);
+      font-weight: 700;
+      color: var(--amber-d);
+    }
+
+    .tbl-wrap {
+      overflow-x: auto;
+    }
+
+    /* 建議戰略 / 情緒判斷 用色語意膠囊（pos=綠／warn=橘／neg=紅／空字串=中性navy） */
+    .pill {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 14px;
+      background: #F1F5F9;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .pill.pos {
+      background: var(--green-bg);
+      color: var(--green-d);
+      border-color: transparent;
+    }
+
+    .pill.neg {
+      background: var(--red-bg);
+      color: var(--red-d);
+      border-color: transparent;
+    }
+
+    .pill.warn {
+      background: var(--amber-bg);
+      color: var(--amber-d);
+      border-color: transparent;
+    }
+
+    span.g {
+      color: var(--green-d);
+      font-weight: 700;
+    }
+
+    span.r {
+      color: var(--red-d);
+      font-weight: 700;
+    }
+
+    span.w {
+      color: var(--amber-d);
+      font-weight: 700;
+    }
+
+    .warn-box {
+      background: var(--red-bg);
+      border: 1px solid #FECACA;
+      border-left: 4px solid var(--red);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 10px 0 18px;
+      font-size: 13px;
+      line-height: 1.75;
+      color: #7F1D1D;
+    }
+
+    .warn-box b {
+      color: var(--red-d);
+    }
+
+    /* ---- 投資重點快照（簡易分析區塊）專用樣式 ---- */
+    .snap-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .snap-hero .snap-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.5;
+    }
+
+    .snap-hero .snap-desc {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-top: 4px;
+      line-height: 1.7;
+    }
+
+    .snap-eps {
+      text-align: right;
+    }
+
+    .snap-eps .v {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .snap-eps .v.pos {
+      color: var(--green-d);
+    }
+
+    .snap-eps .v.neg {
+      color: var(--red-d);
+    }
+
+    .snap-eps .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    .snap-hist {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 8px 0 20px;
+    }
+
+    .kpi {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid #94A3B8;
+      border-radius: 7px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .kpi.pos {
+      border-top-color: var(--green);
+    }
+
+    .kpi.neg {
+      border-top-color: var(--red);
+    }
+
+    .kpi.warn {
+      border-top-color: var(--amber);
+    }
+
+    .kpi .v {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .kpi .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.5;
+      margin-top: 5px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 8px 0 20px;
+    }
+
+    .pillar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+
+    .pillar .ptype {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--orange);
+    }
+
+    .pillar .ptitle {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 4px 0;
+    }
+
+    .pillar .pkey {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .pillar ul {
+      padding-left: 18px;
+      margin-bottom: 0;
+      font-size: 12.8px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-d);
+      background: var(--amber-bg);
+      padding: 1px 8px;
+      border-radius: 10px;
+      margin-left: 6px;
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: -8px;
+    }
+
+    @media (max-width: 900px) {
+
+      .kpis,
+      .pillars {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .kpis,
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+
+      .snap-eps {
+        text-align: left;
+      }
+    }
+
+    footer.foot {
+      margin-top: 40px;
+      padding: 20px 44px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.8;
+      scroll-margin-top: 54px;
+    }
+
+    @media (max-width: 900px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .banner,
+      .body-wrap {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      nav.subnav {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      footer.foot {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      table {
+        font-size: 11.5px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .page {
+        margin: 0;
+        max-width: 100%;
+      }
+
+      nav.subnav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <div class="banner">
+      <div class="label">DEEP ANALYSIS · 深度分析</div>
+      <h1>9933 中鼎 — 投資邏輯深度分析</h1>
+      <div class="sub">當前股價：55.10 TWD　|　當前 PE：約8.0倍（近4季EPS 6.92，鉅亨）　|　52 週區間：29.25 – 64.20</div>
+      <div class="badges">
+        <span class="badge">分析日期 2026-12-18</span>
+        <span class="badge">框架：五大商業邏輯＋PE/PEG＋生命週期＋VCP＋凱利</span>
+        <span class="badge">目前階段：4 多頭上漲</span>
+        <span class="badge">建議戰略：分批進場</span>
+      </div>
+    </div>
+
+    <nav class="subnav">
+      <a class="home-link" href="../index.html">← 回首頁</a>
+      <a href="#summary">結論摘要</a>
+      <a href="#snapshot">投資重點快照</a>
+      <a href="#enterprise">企業價值</a>
+      <a href="#valuation">市場估值</a>
+      <a href="#lifecycle">生命週期</a>
+      <a href="#vcp">VCP進出場</a>
+      <a href="#portfolio">投資組合</a>
+      <a href="#watch">後續觀測</a>
+      <a href="#disclaimer">重要提醒</a>
+      <a href="#sources">資料來源</a>
+    </nav>
+
+    <div class="body-wrap">
+
+      <!-- ============ 結論摘要 ============ -->
+      <h2 class="section" id="summary">結論摘要<span>SUMMARY</span></h2>
+      <div class="exec">
+        <div class="exec-label">EXECUTIVE SUMMARY · 一句話總結</div>
+        <p>（資料不足：TradingView 未授權，技術面無逐根K線計算，50/150/200DMA、季線乖離、VCP 週K數字皆未取得；法說會逐字稿下載失敗（AlphaMemo API 回401），指引達成率改以第三方摘要判斷；2023年財報、2023-2025年ROE、現金流與資本支出未取得；2025年EPS各來源有1.91與2.05之別，採1.91。）中鼎手握5,011億元創高在建工程且毛利率倍增，但營收尚未放量、2027毛利率共識降至12%，現價約8倍PE屬合理偏中性，宜試單等回測。</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="l">企業價值</div><div class="v">優質</div></div>
+        <div class="stat"><div class="l">市場估值</div><div class="v">合理</div></div>
+        <div class="stat"><div class="l">股價階段</div><div class="v">4 多頭上漲</div></div>
+        <div class="stat"><div class="l">建議倉位</div><div class="v">試單倉 3%至5%</div></div>
+      </div>
+
+      <div class="card">
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>維度</th><th>結論</th><th>信心度</th></tr>
+            <tr><td>企業價值</td><td>優質</td><td>中</td></tr>
+            <tr><td>市場估值</td><td>合理（PEG ≈ 約1.0）</td><td>中</td></tr>
+            <tr><td>股價階段</td><td>4 多頭上漲</td><td>低</td></tr>
+            <tr><td>建議戰略</td><td><span class="pill pos">分批進場</span></td><td>—</td></tr>
+            <tr><td>建議倉位</td><td>試單倉 3%至5%</td><td>—</td></tr>
+          </table>
+        </div>
+        <h3 class="sub">主要風險</h3>
+        <ul><li>毛利率受舊案一次性利多推升，2027年共識回落至12%</li><li>大型專案成本超支或海外業主信用事件（2025年曾提列約30億元減損）</li><li>訂單轉營收落後，2026前三季營收年減12%</li></ul>
+        <h3 class="sub">主要催化劑</h3>
+        <ul><li>高科技與電力案進入施工，月營收攀升（11月營收81.5億元年增20.8%）</li><li>2026年度財報與2027年指引（預計2027年3月）</li><li>核能重啟、燃氣電廠與中東煉化案取得新簽約</li></ul>
+      </div>
+
+      <!-- ============ 投資重點快照（原「簡易分析」報告的全部內容） ============ -->
+      <h2 class="section" id="snapshot">投資重點快照<span>SNAPSHOT · 簡易分析完整內容</span></h2>
+
+      <div class="card">
+        <div class="snap-hero">
+          <div>
+            <div class="snap-title">中鼎 · 統包工程EPC龍頭 · 在建工程5,011億元與毛利率倍增</div>
+            <div class="snap-desc">工程服務 · 能源電力／石化／高科技廠房／環保水資源統包（電力占在建28%、高科技20%） · 台灣與海外大型業主 · 景氣循環上行</div>
+          </div>
+          <div class="snap-eps">
+            <div class="v pos">1.91</div>
+            <div class="l">2025 EPS（元）· 截至 2026-12-18</div>
+          </div>
+        </div>
+        <div class="snap-hist">2024 EPS 2.21｜2026Q3 EPS 2.17｜2025 營收 -23%</div>
+      </div>
+
+      <div class="exec">
+        <div class="exec-label">THESIS · 核心論述</div>
+        <p><b>中鼎是台灣最大統包工程商</b>，受惠AI資料中心與能源基建，<span class='g'>在建工程達5,011億元創高、2026Q3毛利率13.4%（去年同季9.3%）</span>。核心張力在於<span class='r'>營收前三季年減12%，毛利率有舊案一次性成分，2027年共識降至12%</span>；成敗取決於新案放量速度能否抵銷毛利率回落。管理層揭露透明，但營收成長指引未完全兌現。</p>
+      </div>
+
+      <div class="kpis"><div class="kpi pos"><div class="v">5,011億</div><div class="l">在建工程<br>2026年10月底，歷史新高</div></div><div class="kpi pos"><div class="v">1,178億</div><div class="l">新簽約額<br>2026年1至10月，高科技49%</div></div><div class="kpi pos"><div class="v">13.4%</div><div class="l">毛利率<br>2026Q3，年增4.1pp</div></div><div class="kpi pos"><div class="v">11.3%</div><div class="l">營業利益率<br>2026Q3</div></div><div class="kpi"><div class="v">8.0x</div><div class="l">本益比<br>近4季EPS約6.9</div></div><div class="kpi warn"><div class="v">-12%</div><div class="l">營收年增<br>2026前三季595.7億</div></div></div>
+
+      <h3 class="sub">KEY SWING FACTORS · 三大支柱</h3>
+      <div class="pillars"><div class="pillar"><div class="ptype">GROWTH</div><div class="ptitle">成長動能</div><div class="pkey">在建工程5,011億元，約為2025年營收5.5倍</div><ul><li>2026年10月底新簽約1,178億元，高科技占49%</li><li>月營收回升：11月81.5億元年增20.8%</li><li>未來12個月潛在商機約1.22兆元</li></ul></div><div class="pillar"><div class="ptype">MOAT</div><div class="ptitle">競爭優勢</div><div class="pkey">台灣燃氣電廠與LNG接收站市占第一（公司自述）</div><ul><li>全球EPC執行經驗與台商海外設廠綁定</li><li>報價加入物價調整條款並避險銅價匯率</li><li>集團含新鼎預鑄產能擴充，向高科技廠房延伸</li></ul></div><div class="pillar"><div class="ptype">RISK</div><div class="ptitle">主要風險</div><div class="pkey">毛利率2027年共識回落至12%</div><ul><li>2025年曾提列約30億元信用減損</li><li>營收認列落後訂單，前三季年減12%</li><li>鋼筋混凝土等無法避險，成本超支風險</li></ul></div></div>
+
+      <div class="card">
+        <h3 class="sub">損益軌跡 （2023–2025 與 26Q3；營收單位：億元）</h3>
+        <div class="tbl-wrap"><table><tr><th>項目</th><th>2023</th><th>2024</th><th>2025</th><th>26Q3</th></tr><tr><td>營收(億元)</td><td>約1,035（由2024年+15.6%推算）</td><td>1,197</td><td>918</td><td>218.5</td></tr><tr><td>毛利率</td><td>N/A</td><td>5.5%</td><td>10.2%</td><td>13.4%</td></tr><tr><td>營益率</td><td>N/A</td><td>3.6%</td><td>4.4%</td><td>11.3%</td></tr><tr><td>EPS(元)</td><td>N/A</td><td>2.21</td><td>1.91</td><td>2.17</td></tr><tr><td>ROE</td><td>N/A</td><td>N/A</td><td>N/A</td><td>—</td></tr></table></div>
+        <p class="note">2025年EPS各來源有出入：富果1.91、HiStock 2.05，採1.91；2024年EPS 2.21取自HiStock，未經官方核對；2025年含約30億元預期信用減損；近4季ROE約27.3%（財報狗）；2023年財報未取得。</p>
+        <h3 class="sub">近 5 季損益</h3>
+        <div class="tbl-wrap"><table><tr><th>季別</th><th>營收(億元)</th><th>毛利率</th><th>EPS(元)</th></tr><tr><td>25Q3</td><td>212.1</td><td>9.3%</td><td>約0.85（由2026Q3年增155%推算）</td></tr><tr><td>25Q4</td><td>241.9</td><td>12.7%</td><td>2.14</td></tr><tr><td>26Q1</td><td>172.0</td><td>13.1%</td><td>N/A</td></tr><tr><td>26Q2</td><td>205.2</td><td>13.7%</td><td>N/A</td></tr><tr><td>26Q3</td><td>218.5</td><td>13.4%</td><td>2.17</td></tr></table></div>
+        <p class="note">26Q1與Q2合計EPS約2.69元（前三季4.86減Q3 2.17），單季未取得；25Q4 EPS中央社為2.14、HiStock為2.26，採2.14。</p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">KEY WATCH 關鍵觀察點</h3>
+        <ul><li>2026Q3毛利率13.41%，連4季雙位數，營益率11.3%，營業利益年增63%</li><li>前三季營收595.7億元年減12%，但10月底在建工程5,011億元與新簽約1,178億元皆創高</li><li>2027年毛利率法人共識約12%，較目前13.4%回落約1.4pp，EPS增長需靠營收放量</li><li>現價55.1約8倍PE，FactSet目標價65（僅1位分析師，2026-11-16升為買進）</li><li>近2項可核對指引達成率1/2（毛利率維持雙位數達標；Q3營收雙位數成長未達，年增3%）；管理層可信度：中（法說逐字稿未取得，據第三方摘要）</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">催化劑 CATALYSTS</h3>
+        <ul><li>高科技與電力案由設計期轉入施工，月營收攀升<span class="tag">（進行中）</span></li><li>AI資料中心與半導體廠房案帶動新簽約，占比近五成<span class="tag">（結構性）</span></li><li>2026年度財報與2027年指引，預計2027年3月<span class="tag">（待驗證）</span></li><li>核能重啟與中東煉化、燃氣案取得新單<span class="tag">（醞釀中）</span></li><li>美國生質柴油案提前還款，債權回收優於預期<span class="tag">（醞釀中）</span></li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">主要風險 KEY RISKS</h3>
+        <ul><li>毛利率2027年共識回落至12%，較13.4%約低1.4pp</li><li>2025年提列約30億元美國案預期信用減損，同類事件可能重演</li><li>營收前三季年減12%，訂單轉營收有落後與延遲風險</li><li>鋼筋混凝土管線無期貨可避險，通膨使成本超支</li><li>單一分析師覆蓋（FactSet僅1位），市場關注與流動性有限</li><li>股價自12月高點64.2回檔約14%，12月11日曾單日大跌約8%</li></ul>
+        <p class="note">估值提醒：現價約8倍PE屬合理區，但EPS含舊案一次性利多，若毛利率回落至12%，合理價下修至約50，不宜追高。｜ 生命週期：產業屬成熟期的景氣循環上行：AI與能源基建拉高案量；股價則處多頭上漲中的高檔回檔階段（信心低，技術資料不足）。</p>
+      </div>
+
+      <!-- ============ 企業價值分析（五大商業邏輯） ============ -->
+      <h2 class="section" id="enterprise">企業價值分析<span>FIVE-PILLAR BUSINESS LOGIC</span></h2>
+
+      <div class="card">
+        <h3 class="sub">1.1 經營團隊</h3>
+        <ul>
+          <li><b>資訊透明度：</b>每月公布新簽約與在建工程（2026年10月底新簽1,178億、在建5,011億），並列出未來12個月約1.22兆元潛在商機分布，揭露度高；對毛利率改善來源（舊案出清、報價加入物價調整條款）有說明，但未提供營收與資本支出量化指引。</li>
+          <li><b>言行一致性：</b>毛利率連4季維持雙位數（2026Q3 13.41%）兌現了降低低毛利舊案的承諾；8月法說會據第三方摘要預期Q3與Q4營收雙位數成長，實際Q3營收年增僅3%、季增約6.5%，此項未達（第三方摘要，未核對原稿）。2025年曾提列約30億元預期信用減損（美國案），顯示風險管理曾失手。</li>
+          <li><b>資本配置：</b>資金優先用於本業垫資與BOT投資（如新加坡水務），並承接美國生質柴油案債權；2025-2026年向台達電、台聚、大亞等集團辦理私募增資；現金股利近一年約0.76元，殖利率約1.4%，股利政策仍受長期資金需求制約，成長空間靠訂單而非配息。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.2 產業趨勢</h3>
+        <ul>
+          <li><b>產業生命週期：</b>成熟期中的景氣循環上行：AI資料中心、半導體廠房、天然氣與電力基建推升工程案量，在建工程5,011億元創高，但EPC本質為專案制、毛利薄、營收認列落後訂單6至18個月。</li>
+          <li><b>市場規模：</b>TAM 全球EPC市場規模未取得可靠來源（資料缺口，不推估） ／ SAM 公司自述未來12個月潛在商機約1.22兆元：台灣約5,330億、中東約4,560億、東南亞與印度約2,000億、美墨約270億（2026年11月法說，第三方摘要） ／ SOM 在建工程5,011億元，2026年前10月新簽約1,178億元（高科技占49%）</li>
+          <li><b>競爭格局：</b>台灣統包工程以中鼎為最大龍頭，自述在燃氣電廠與LNG接收站市占第一；海外與歐美日韓大型EPC商競標，中東案與美國案競爭強度高；本土對手如大陸工程等規模較小，未取得市占率數字。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.3 商業模式</h3>
+        <ul>
+          <li><b>價值主張：</b>提供設計採購施工一條龍的統包服務，涵蓋能源電力、石化煉油、高科技廠房、環保水資源，以全球執行經驗與台廠海外設廠需求結合，並以報價物價條款與避險轉嫁成本風險。</li>
+          <li><b>目標客群與通路：</b>台灣及海外大型能源、石化、半導體與高科技製造業主，含台商赴美墨波蘭印度設廠，以及中東國家石油公司，採投標與長期客戶關係取得訂單。</li>
+        </ul>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>含金量指標</th><th>數值</th></tr>
+            <tr><td>營業利益率</td><td>11.3%（2026Q3）（含金量 中）</td></tr>
+            <tr><td>營業現金流／稅後淨利</td><td>未取得（工程業受專案預收與墊款時點影響大）</td></tr>
+            <tr><td>資本支出／營收</td><td>未取得（法說未揭露資本支出指引）</td></tr>
+            <tr><td>現金循環天數</td><td>未取得</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.4 競爭優勢</h3>
+        <ul>
+          <li><b>類型：</b>經濟規模 / 轉換成本 / 特許（部分）</li>
+          <li><b>強度與期間：</b>護城河以執行紀錄、台灣燃氣電廠與LNG領先地位及客戶關係為主，屬中度；EPC屬競標制，毛利難長期維持，2027年毛利率共識12%低於目前13.4%，優勢可持續數年但非高牆。</li>
+          <li><b>ROE 軌跡：</b>近4季ROE約27.3%（財報狗），但2025年因提列信用減損與低毛利舊案拖累獲利大幅下滑，ROE波動大；2023至2025年ROE未取得。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.5 成長動能</h3>
+        <ul>
+          <li><b>營收驅動：</b>營收等於在建工程認列進度，非價量模型；高科技與電力為主要新案來源（在建中電力28%、高科技20%），2026前三季營收595.7億元年減12%，因舊大案完工，新案處設計期尚未放量。</li>
+          <li><b>毛利率改善動能：</b>舊低毛利案結清、新案報價加入物價調整與預留費用、銅價匯率於得標後避險、產品組合轉向高科技與電力；毛利率由2024年5.5%升至2026Q3 13.4%，部分屬一次性。</li>
+          <li><b>EPS 三大引擎：</b>EPS主要靠毛利率提升與認列放量，非股本縮減；2025年起私募增資使股本擴增（現約9.7億股）；2026前三季EPS 4.86元，2025全年1.91元。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.6 經營假設（三情境）</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>情境</th><th>未來 3 年 EPS CAGR</th><th>對應企業價值</th></tr>
+            <tr><td>悲觀</td><td>-5%</td><td>毛利率回落至10%、營收不增，EPS由約7元降至6元左右，企業價值平庸。</td></tr>
+            <tr><td>高機率</td><td>8%</td><td>在建工程放量使營收恢復成長，毛利率回落至12%，EPS緩升至約8至9元，企業價值優質偏下。</td></tr>
+            <tr><td>樂觀</td><td>15%</td><td>高科技與電力案帶動營收雙位數成長且毛利率守13%，EPS達10元以上，企業價值優質。</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ 市場估值（PEG / PE） ============ -->
+      <h2 class="section" id="valuation">市場估值<span>PEG / PE VALUATION</span></h2>
+
+      <div class="card">
+        <h3 class="sub">2.1 估值現況</h3>
+        <ul>
+          <li>近 4 季 EPS：約6.9元（鉅亨6.92／財報狗6.69；2026前三季4.86＋2025Q4約2.14）</li>
+          <li>預估 G（未來 3–5 年 EPS CAGR）：約8% — 依據：以2026年約7元EPS為基期，營收隨5,011億元在建工程回升、毛利率由13.4%回落至2027年共識12%，兩者互抵；EPS基期含舊案利多，採保守8%。</li>
+          <li><b>靜態 PE：</b>約28.8倍（股價55.1／2025全年EPS 1.91，基期被減損壓低，參考性低）</li>
+          <li><b>動態 PE：</b>約7.9倍（2026E EPS約7.0元）</li>
+          <li><b>PEG：</b>約1.0</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.2 PEG 區間對照</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>市場情緒</th><th>PEG 區間</th><th>目前是否符合</th></tr>
+            <tr><td>貪婪興奮</td><td>1.5–2.0</td><td></td></tr><tr><td>樂觀開心</td><td>1.2–1.5</td><td></td></tr><tr class="current"><td>過渡階段</td><td>0.8–1.2</td><td>✓</td></tr><tr><td>悲觀失望</td><td>0.6–0.8</td><td></td></tr><tr><td>恐懼絕望</td><td>0.4–0.6</td><td></td></tr>
+          </table>
+        </div>
+        <p>→ <b>市場情緒判斷：</b><span class="pill">過渡階段</span></p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.3 PE 預估區間</h3>
+        <ul>
+          <li>合理 PE 區間：7倍 – 10倍</li>
+          <li>對應股價區間：49 – 70</li>
+          <li>便宜價：43（PE約6倍）　|　合理價：56（PE約8倍）　|　偏高價：70（PE約10倍）　|　昂貴價：84（PE約12倍）</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.4 安全邊際三層級</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>層級</th><th>評估</th></tr>
+            <tr><td>市場估值 MOS</td><td>約-2%（合理價56對現價55.1，幾乎無安全邊際）</td></tr>
+            <tr><td>企業價值 MOS</td><td>約+25%（三年後EPS約8.8×PE9=79，對現價55.1，未折現）</td></tr>
+            <tr><td>投資組合 MOS</td><td>試單倉，約3%至5%</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card"><h3 class="sub">2.5 FactSet 共識估值</h3><div class="tbl-wrap"><table><tr><th>指標</th><th>期間</th><th>數值</th></tr><tr><td>目標價（中位數／最高／最低／平均）</td><td>12個月</td><td>NT$65／65／65／65（僅1位分析師）</td></tr><tr><td>綜合評級分布</td><td>2026-11-16</td><td>買進1／優於大盤0／持有0／劣於大盤0／賣出0</td></tr><tr><td>目標價中位數變化</td><td>2025-08至2026-11</td><td>34.93→34.93→43（2026-09-30）→65</td></tr><tr><td>評級變化</td><td>2026-09-30至2026-11-16</td><td>持有升為買進</td></tr></table></div><p class="note">來源：<a href="https://www.cnyes.com/twstock/9933/research/finirating">鉅亨網個股預估頁（FactSet）</a>｜資料日期：2026-11-16</p><p class="note">限制：僅1位分析師，代表性有限；鉅亨預估頁僅取得目標估值與評級，EPS／營收預估未取得；頁面當時股價55。</p><p>與本報告推估的差異：FactSet單一分析師目標價65高於本報告合理價56，低於PE上緣價70，隱含PE約9.3倍，與本報告樂觀端接近。</p></div>
+
+      <!-- ============ 股價生命週期定位 ============ -->
+      <h2 class="section" id="lifecycle">股價生命週期定位<span>SWING LIFECYCLE STAGE</span></h2>
+
+      <div class="card">
+        <h3 class="sub">3.1 技術面快照</h3>
+        <ul>
+          <li>股價 vs 50 / 150 / 200 DMA：未取得50/150/200DMA（TradingView未授權）；股價較52週低點29.25約+88%、較52週高點64.20約-14%</li>
+          <li>200 DMA 趨勢：上揚</li>
+          <li>近 6 個月波段高低點：墊高</li>
+          <li>量價型態：12月中旬自高點回落，逐根量價資料未取得</li>
+          <li>股價乖離（季線）：未取得（僅知股價自52週高回檔約14%）</li>
+          <li>是否出現特定型態：無</li>
+        </ul>
+        
+      </div>
+
+      <div class="card">
+        <h3 class="sub">3.2 階段判定</h3>
+        <p>→ <b>目前處於：</b><span class="pill">4 多頭上漲</span></p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">3.3 主要風險識別</h3>
+        <ul>
+          <li>永久虧損風險：中</li>
+          <li>錯失機會風險：中</li>
+        </ul>
+      </div>
+
+      <!-- ============ VCP 型態與進出場 ============ -->
+      <h2 class="section" id="vcp">VCP 型態與進出場<span>VCP PATTERN &amp; ENTRY/EXIT</span></h2>
+      <div class="card">
+        <h3 class="sub">4.1 VCP結構檢視</h3><ul><li>VCP 級別：週K（資料不足，無法機械計算）</li><li>收縮次數：資料不足，無法機械計算</li><li>回檔幅度遞減：資料不足，無法機械計算</li><li>最後一次回檔小於5%：資料不足，無法機械計算</li><li>凹洞量／口袋支點：資料不足，無法機械計算</li><li>是否創新高：2026年12月上旬曾觸52週高64.20，是否為歷史新高未取得；現價較高點低約14%</li><li>量價型態：資料不足，無法機械計算</li></ul><h3 class="sub">4.2 可能進場點</h3><div class="tbl-wrap"><table><tr><th>進場點</th><th>條件是否成立</th><th>對應停損</th><th>建議下注</th></tr><tr><td>凹洞量能點</td><td>資料不足，無法判定（無週K量能）</td><td>跌破進場價7%至8%，待週K資料補齊後再用凹洞量當週最低點</td><td>約20%</td></tr><tr><td>帶量突破點</td><td>未成立：現價55.1低於近期高點64.20，尚未站回</td><td>跌破突破價7%</td><td>約50%</td></tr><tr><td>回測成功點</td><td>待觀察：自64.20回檔約14%，若量縮不破前波整理區可視為回測</td><td>跌破近期低點或進場價7%</td><td>約30%</td></tr></table></div><h3 class="sub">4.3 七大供需轉折訊號</h3><ul class="checklist"><li>極限大量</li><li>超買反轉（季線乖離 >50% / 80%）</li><li>產業逆風</li><li>利多不漲</li><li>利空下跌</li><li>量價背離</li><li>大量黑K</li></ul>
+      </div>
+
+      <!-- ============ 投資組合建議（凱利公式） ============ -->
+      <h2 class="section" id="portfolio">投資組合建議<span>KELLY POSITION SIZING</span></h2>
+
+      <div class="card">
+        <h3 class="sub">5.1 倉位定位</h3>
+        <ul>
+          <li><b>類型：</b>試單倉</li>
+          <li><b>建議週期：</b>12至24個月</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">5.2 下注比重（金字塔分批）</h3>
+        <ul>
+          <li>估計勝率：55%</li>
+          <li>估計賠率：約1.5比1（目標價65至70對停損約50）</li>
+          <li>1/4 凱利公式下的最大下注比重：約6%</li>
+          <li><b>目前建議買入：</b>現價55.1約為合理價，非便宜價；建議試單3%至5%，回測49附近（PE約7倍）再加碼，不追高。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">5.3 預先設定的賣出條件</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>賣出理由</th><th>觸發條件</th></tr>
+            <tr><td>錯判買進理由</td><td>連續兩季毛利率跌破10%，或新簽約額連兩月年減超過30%</td></tr><tr><td>買進理由消失</td><td>在建工程由5,011億元高點下滑，或新增大型專案信用減損</td></tr><tr><td>市場估值過高</td><td>PE高於12倍（股價約84）或PEG超過1.5</td></tr><tr><td>機會成本過高</td><td>出現同等成長但PEG低於0.8的標的，且本檔EPS年增率轉為負</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ 後續觀測重點 ============ -->
+      <h2 class="section" id="watch">後續觀測重點<span>FORWARD WATCHLIST</span></h2>
+
+      <div class="card">
+        <h3 class="sub">質化催化劑</h3>
+        <ul><li>台廠赴美墨波蘭印度設廠帶動海外統包案</li><li>新鼎預鑄產能由約1.1萬擴至9.5萬立方米</li><li>美國生質柴油案償債提前，債權回收優於預期</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">量化催化劑</h3>
+        <ul>
+          <li>下次法說會：待公告（歷年約3月中旬，預計2027年3月）</li>
+          <li>下次財報公布：待公告（2026年度財報，預計2027年3月）</li>
+        </ul>
+        <p><b>關鍵觀測指標：</b></p>
+        <ul><li>月營收年增率（11月+20.8%）</li><li>新簽約額與在建工程餘額</li><li>季毛利率是否守住12%以上</li><li>高科技與電力占比</li><li>備抵損失與專案認列</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">觸發重新評估的條件</h3>
+        <ul><li>股價跌破49（PE約7倍）且基本面未惡化，加碼評估</li><li>站上64.20且帶量，重新評估VCP突破</li><li>季毛利率低於10%或營收連兩季年減</li><li>取得TradingView週K後重算VCP與進出場</li></ul>
+      </div>
+
+      <!-- ============ 重要提醒 ============ -->
+      <h2 class="section" id="disclaimer">重要提醒<span>IMPORTANT NOTES</span></h2>
+      <div class="warn-box">
+        <p>本報告依「投資邏輯」框架建構，內容包含對企業價值、市場估值、技術面之分析判斷，<b>僅供投資邏輯思考之用，並非個別投資建議</b>。實際投資決策請依個人財務狀況、風險承受度與獨立判斷為準。</p>
+      </div>
+
+    </div>
+
+    <footer class="foot" id="sources">
+      <p style="margin-bottom:10px;"><b>資料來源：</b>鉅亨網個股預估頁（FactSet）cnyes.com、鉅亨網個股頁 cnyes.com/twstock/bargain/9933.htm、財報狗 statementdog.com、玩股網 wantgoo.com 損益表、HiStock histock.tw、富果研究 blog.fugle.tw（2026年3月、11月法說摘要）、UAnalyze uanalyze.com.tw、聯合報 udn.com 2026年5月法說報導、工商時報 wantrich.chinatimes.com</p>
+      <p>分析框架：投資邏輯（企業價值 × 市場估值 × 波段順向 × 投資組合）　|　由 deep-analysis workflow（stock-analysis skill 完整框架）產出　|　最後更新 2026-12-18</p>
+    </footer>
+
+  </div>
+</body>
+
+</html>
