@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AMD Advanced Micro Devices　投資邏輯深度分析</title>
+  <meta property="og:title" content="AMD Advanced Micro Devices　投資邏輯深度分析">
+  <meta property="og:description" content="Advanced Micro Devices：基本面強勁（Q3 2026 資料中心年增97%），但動態 PE 約62x 且處頭部整理，建議不追價，550以上分批降低。">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="AMD Advanced Micro Devices　投資邏輯深度分析">
+  <meta name="twitter:description" content="Advanced Micro Devices：基本面強勁（Q3 2026 資料中心年增97%），但動態 PE 約62x 且處頭部整理，建議不追價，550以上分批降低。">
+  <style>
+    /* ============================================================
+       Design system 沿用 industry-tracker 的 navy/orange 風格
+       （.claude/skills/industry-tracker/resource/report_template.html），
+       只把正文換成 deep-analysis 自己的章節內容。
+       ============================================================ */
+    :root {
+      --navy: #1F3A5F;
+      --navy-d: #15233B;
+      --orange: #E8853B;
+      --text: #1E293B;
+      --text-dim: #64748B;
+      --border: #E2E8F0;
+      --bg: #fff;
+      --paper: #fff;
+      --green: #16A34A;
+      --green-d: #15803D;
+      --green-bg: #F0FDF4;
+      --red: #DC2626;
+      --red-d: #B91C1C;
+      --red-bg: #FEF2F2;
+      --amber: #F59E0B;
+      --amber-d: #92400E;
+      --amber-bg: #FFF8E1;
+      --thead: #EDEEF1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 14px;
+      background: var(--bg);
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 24px auto;
+      background: var(--paper);
+      padding: 0 0 40px;
+    }
+
+    a {
+      color: var(--navy);
+    }
+
+    .banner {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-d) 100%);
+      color: #fff;
+      padding: 36px 44px 30px;
+    }
+
+    .banner .label {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      color: #9DB2CE;
+      font-weight: 700;
+    }
+
+    .banner h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 8px 0 10px;
+      line-height: 1.4;
+    }
+
+    .banner .sub {
+      font-size: 13px;
+      color: #C9D6E8;
+      line-height: 1.8;
+    }
+
+    .banner .badges {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 12px;
+    }
+
+    /* 錨點導覽列 */
+    nav.subnav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--paper);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      padding: 0 44px;
+    }
+
+    nav.subnav a {
+      white-space: nowrap;
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 13px 12px;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav.subnav a:hover {
+      color: var(--navy);
+      border-bottom-color: var(--orange);
+    }
+
+    nav.subnav a.home-link {
+      color: var(--navy);
+      border-right: 1px solid var(--border);
+      margin-right: 6px;
+      padding-right: 16px;
+    }
+
+    nav.subnav a.home-link:hover {
+      color: var(--orange);
+      border-bottom-color: var(--orange);
+    }
+
+    .body-wrap {
+      padding: 32px 44px 0;
+    }
+
+    .exec {
+      background: var(--amber-bg);
+      border-left: 5px solid var(--amber);
+      border-radius: 6px;
+      padding: 20px 26px;
+      margin-bottom: 20px;
+    }
+
+    .exec .exec-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-d);
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .exec p {
+      font-size: 14.5px;
+      line-height: 1.85;
+      color: #1F2937;
+    }
+
+    .exec b {
+      color: var(--amber-d);
+    }
+
+    h2.section {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      border-left: 5px solid var(--navy);
+      padding-left: 14px;
+      margin: 44px 0 18px;
+      scroll-margin-top: 54px;
+    }
+
+    h2.section span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    h3.sub {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy-d);
+      margin: 26px 0 12px;
+    }
+
+    p {
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-bottom: 14px;
+    }
+
+    ul li {
+      margin-bottom: 6px;
+      line-height: 1.7;
+    }
+
+    ul.checklist {
+      list-style: none;
+      padding-left: 2px;
+    }
+
+    ul.checklist li::before {
+      content: "⬜ ";
+      color: var(--text-dim);
+    }
+
+    ul.checklist li.checked::before {
+      content: "✅ ";
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+
+    .card h3.sub:first-child {
+      margin-top: 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 8px 0 20px;
+    }
+
+    .stat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 7px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .stat .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+
+    .stat .v {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-top: 5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 18px;
+      font-size: 12.8px;
+    }
+
+    thead th {
+      background: var(--thead);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td,
+    tr td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    tr th {
+      background: var(--thead);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.current td {
+      background: var(--amber-bg);
+      font-weight: 700;
+      color: var(--amber-d);
+    }
+
+    .tbl-wrap {
+      overflow-x: auto;
+    }
+
+    /* 建議戰略 / 情緒判斷 用色語意膠囊（pos=綠／warn=橘／neg=紅／空字串=中性navy） */
+    .pill {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 14px;
+      background: #F1F5F9;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .pill.pos {
+      background: var(--green-bg);
+      color: var(--green-d);
+      border-color: transparent;
+    }
+
+    .pill.neg {
+      background: var(--red-bg);
+      color: var(--red-d);
+      border-color: transparent;
+    }
+
+    .pill.warn {
+      background: var(--amber-bg);
+      color: var(--amber-d);
+      border-color: transparent;
+    }
+
+    span.g {
+      color: var(--green-d);
+      font-weight: 700;
+    }
+
+    span.r {
+      color: var(--red-d);
+      font-weight: 700;
+    }
+
+    span.w {
+      color: var(--amber-d);
+      font-weight: 700;
+    }
+
+    .warn-box {
+      background: var(--red-bg);
+      border: 1px solid #FECACA;
+      border-left: 4px solid var(--red);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 10px 0 18px;
+      font-size: 13px;
+      line-height: 1.75;
+      color: #7F1D1D;
+    }
+
+    .warn-box b {
+      color: var(--red-d);
+    }
+
+    /* ---- 投資重點快照（簡易分析區塊）專用樣式 ---- */
+    .snap-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .snap-hero .snap-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.5;
+    }
+
+    .snap-hero .snap-desc {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-top: 4px;
+      line-height: 1.7;
+    }
+
+    .snap-eps {
+      text-align: right;
+    }
+
+    .snap-eps .v {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .snap-eps .v.pos {
+      color: var(--green-d);
+    }
+
+    .snap-eps .v.neg {
+      color: var(--red-d);
+    }
+
+    .snap-eps .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    .snap-hist {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 8px 0 20px;
+    }
+
+    .kpi {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid #94A3B8;
+      border-radius: 7px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .kpi.pos {
+      border-top-color: var(--green);
+    }
+
+    .kpi.neg {
+      border-top-color: var(--red);
+    }
+
+    .kpi.warn {
+      border-top-color: var(--amber);
+    }
+
+    .kpi .v {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .kpi .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.5;
+      margin-top: 5px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 8px 0 20px;
+    }
+
+    .pillar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+
+    .pillar .ptype {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--orange);
+    }
+
+    .pillar .ptitle {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 4px 0;
+    }
+
+    .pillar .pkey {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .pillar ul {
+      padding-left: 18px;
+      margin-bottom: 0;
+      font-size: 12.8px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-d);
+      background: var(--amber-bg);
+      padding: 1px 8px;
+      border-radius: 10px;
+      margin-left: 6px;
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: -8px;
+    }
+
+    @media (max-width: 900px) {
+
+      .kpis,
+      .pillars {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .kpis,
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+
+      .snap-eps {
+        text-align: left;
+      }
+    }
+
+    footer.foot {
+      margin-top: 40px;
+      padding: 20px 44px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.8;
+      scroll-margin-top: 54px;
+    }
+
+    @media (max-width: 900px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .banner,
+      .body-wrap {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      nav.subnav {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      footer.foot {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      table {
+        font-size: 11.5px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .page {
+        margin: 0;
+        max-width: 100%;
+      }
+
+      nav.subnav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <div class="banner">
+      <div class="label">DEEP ANALYSIS · 深度分析</div>
+      <h1>AMD Advanced Micro Devices — 投資邏輯深度分析</h1>
+      <div class="sub">當前股價：504.69 USD　|　當前 PE：約76x（TTM non-GAAP EPS 6.65）　|　52 週區間：188.22 – 658.52</div>
+      <div class="badges">
+        <span class="badge">分析日期 2026-12-19</span>
+        <span class="badge">框架：五大商業邏輯＋PE/PEG＋生命週期＋VCP＋凱利</span>
+        <span class="badge">目前階段：5 多頭出貨</span>
+        <span class="badge">建議戰略：分批出場</span>
+      </div>
+    </div>
+
+    <nav class="subnav">
+      <a class="home-link" href="../index.html">← 回首頁</a>
+      <a href="#summary">結論摘要</a>
+      <a href="#snapshot">投資重點快照</a>
+      <a href="#enterprise">企業價值</a>
+      <a href="#valuation">市場估值</a>
+      <a href="#lifecycle">生命週期</a>
+      <a href="#vcp">VCP進出場</a>
+      <a href="#portfolio">投資組合</a>
+      <a href="#watch">後續觀測</a>
+      <a href="#disclaimer">重要提醒</a>
+      <a href="#sources">資料來源</a>
+    </nav>
+
+    <div class="body-wrap">
+
+      <!-- ============ 結論摘要 ============ -->
+      <h2 class="section" id="summary">結論摘要<span>SUMMARY</span></h2>
+      <div class="exec">
+        <div class="exec-label">EXECUTIVE SUMMARY · 一句話總結</div>
+        <p>AMD 基本面強勁（Q3 2026 營收13.4B、資料中心年增97%、Q4 指引17B），但股價約62x 動態 PE 且自高點658回落後處頭部整理，建議不追價，550以上分批降低，450以下再評估。</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="l">企業價值</div><div class="v">優質</div></div>
+        <div class="stat"><div class="l">市場估值</div><div class="v">偏高</div></div>
+        <div class="stat"><div class="l">股價階段</div><div class="v">5 多頭出貨</div></div>
+        <div class="stat"><div class="l">建議倉位</div><div class="v">暫不投資（已持有者分批降低）</div></div>
+      </div>
+
+      <div class="card">
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>維度</th><th>結論</th><th>信心度</th></tr>
+            <tr><td>企業價值</td><td>優質</td><td>中</td></tr>
+            <tr><td>市場估值</td><td>偏高（PEG ≈ 1.5-1.9）</td><td>低</td></tr>
+            <tr><td>股價階段</td><td>5 多頭出貨</td><td>低</td></tr>
+            <tr><td>建議戰略</td><td><span class="pill warn">分批出場</span></td><td>—</td></tr>
+            <tr><td>建議倉位</td><td>暫不投資（已持有者分批降低）</td><td>—</td></tr>
+          </table>
+        </div>
+        <h3 class="sub">主要風險</h3>
+        <ul><li>動態 PE 約62x，估值已反映 FY2027 EPS 翻倍的預期，任何低於共識的季度都可能重挫（高點658到11月低點約370，跌幅約44%）</li><li>Nvidia 主導 AI GPU 與 CUDA 生態，AMD 受客戶集中（OpenAI 6GW 協議等）與 MI450 執行風險影響</li><li>HBM、先進封裝與記憶體供給限制及毛利率稀釋（Q4 指引約55%，低於 Q3 的56%）</li></ul>
+        <h3 class="sub">主要催化劑</h3>
+        <ul><li>MI450/Helios 於2026下半年起量，Q4 2026 營收指引約170億美元（±3%）</li><li>2027 年 OpenAI 首個 1GW 部署與 Meta、Anthropic 等多吉瓦級客戶放量</li><li>EPYC Venice 伺服器 CPU 持續取得份額，Q4 財報（約2027年2月初）驗證資料中心成長</li></ul>
+      </div>
+
+      <!-- ============ 投資重點快照（原「簡易分析」報告的全部內容） ============ -->
+      <h2 class="section" id="snapshot">投資重點快照<span>SNAPSHOT · 簡易分析完整內容</span></h2>
+
+      <div class="card">
+        <div class="snap-hero">
+          <div>
+            <div class="snap-title">AMD · AI 加速器與伺服器 CPU · MI450/Helios 放量與估值張力</div>
+            <div class="snap-desc">半導體 · 資料中心64%／客戶端與遊戲28%／嵌入式8%（Q3 2026） · Microsoft/Meta/OpenAI/Oracle · 成長初期至放量</div>
+          </div>
+          <div class="snap-eps">
+            <div class="v pos">4.17</div>
+            <div class="l">FY2025（non-GAAP） EPS（USD）· 截至 2026-12-19</div>
+          </div>
+        </div>
+        <div class="snap-hist">2023 EPS 2.65｜Q3 2026 EPS 2.09｜FY2025 營收年增34%</div>
+      </div>
+
+      <div class="exec">
+        <div class="exec-label">THESIS · 核心論述</div>
+        <p>AMD 是 Nvidia 之外最大的 AI GPU 與伺服器 CPU 供應商，Q3 2026 營收<b>13.4B（年增45%）</b>、資料中心<b>年增97%</b>，Q4 指引<b>17B</b>。核心張力：<span class='g'>EPS 共識 FY2026 8.1 到 FY2027 17.6</span>，但股價約<span class='r'>62x 動態 PE</span>並由658回落。成敗關鍵在 MI450 起量與毛利率。管理層近4場營收指引皆達標，可信度高。</p>
+      </div>
+
+      <div class="kpis"><div class="kpi pos"><div class="v">13.4B</div><div class="l">Q3 2026 營收<br>年增45%</div></div><div class="kpi pos"><div class="v">56%</div><div class="l">Q3 non-GAAP<br>毛利率</div></div><div class="kpi pos"><div class="v">+97%</div><div class="l">資料中心營收<br>年增（8.5B）</div></div><div class="kpi neg"><div class="v">76x</div><div class="l">靜態 PE<br>TTM EPS 6.65</div></div><div class="kpi warn"><div class="v">-23%</div><div class="l">距歷史高點658<br>（504.69）</div></div><div class="kpi pos"><div class="v">17B</div><div class="l">Q4 2026 營收指引<br>±3%</div></div></div>
+
+      <h3 class="sub">KEY SWING FACTORS · 三大支柱</h3>
+      <div class="pillars"><div class="pillar"><div class="ptype">GROWTH</div><div class="ptitle">成長動能</div><div class="pkey">資料中心 Q3 年增97%，Q4 指引約17B</div><ul><li>MI450/Helios 出貨，OpenAI 6GW 協議首個 1GW 2026下半年起</li><li>EPYC 伺服器 CPU 持續搶佔份額</li><li>共識 FY2027 營收約95.9B（年增約84%）</li></ul></div><div class="pillar"><div class="ptype">MOAT</div><div class="ptitle">護城河</div><div class="pkey">CPU 設計與 Chiplet 封裝領先，AI 生態仍落後 CUDA</div><ul><li>x86 EPYC 份額提升</li><li>開放生態 ROCm/UALink 降低轉換成本</li><li>機櫃級方案與記憶體容量為差異化</li></ul></div><div class="pillar"><div class="ptype">RISK</div><div class="ptitle">風險</div><div class="pkey">估值高且自658高點回落約44%至370</div><ul><li>動態 PE 約62x，預期透支</li><li>客戶集中與 Nvidia 競爭</li><li>HBM/封裝供給與毛利率稀釋</li></ul></div></div>
+
+      <div class="card">
+        <h3 class="sub">損益軌跡 （2023–2025 與 26Q3；營收單位：十億美元）</h3>
+        <div class="tbl-wrap"><table><tr><th>項目</th><th>2023</th><th>2024</th><th>2025</th><th>26Q3</th></tr><tr><td>營收(十億美元)</td><td>22.7</td><td>25.8</td><td>34.6</td><td>13.4</td></tr><tr><td>毛利率</td><td>50%</td><td>53%</td><td>52%</td><td>56%</td></tr><tr><td>營益率</td><td>22%</td><td>24%</td><td>23%</td><td>21%（GAAP）</td></tr><tr><td>EPS(USD)</td><td>2.65</td><td>3.31</td><td>4.17</td><td>2.09</td></tr><tr><td>ROE</td><td>3%</td><td>4%</td><td>7%</td><td>—</td></tr></table></div>
+        <p class="note">EPS 為 non-GAAP；FY2023/2024 數字與 ROE 取自歷史記憶、ROE 為 GAAP 概估，未逐一查證；FY2025 GAAP EPS 2.65；Q3 2026 non-GAAP 營益率未取得</p>
+        <h3 class="sub">近 5 季損益</h3>
+        <div class="tbl-wrap"><table><tr><th>季別</th><th>營收(十億美元)</th><th>毛利率</th><th>EPS(USD)</th></tr><tr><td>25Q3</td><td>9.2</td><td>54%</td><td>1.20</td></tr><tr><td>25Q4</td><td>10.3</td><td>57%</td><td>1.53</td></tr><tr><td>26Q1</td><td>10.3</td><td>55%</td><td>1.37</td></tr><tr><td>26Q2</td><td>11.5</td><td>56%</td><td>1.66</td></tr><tr><td>26Q3</td><td>13.4</td><td>56%</td><td>2.09</td></tr></table></div>
+        <p class="note">毛利率與 EPS 為 non-GAAP；25Q4 毛利率含存貨準備迴轉與 MI308 中國銷售，扣除後約55%</p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">KEY WATCH 關鍵觀察點</h3>
+        <ul><li>資料中心營收由 Q2 2026 的6.7B 增至 Q3 的8.5B（季增約27%），為成長主引擎</li><li>non-GAAP 毛利率由 FY2025 的52% 升至56%，Q4 指引約55%</li><li>FY2026 共識 EPS 約8.09，FY2027 約17.6（24/7 Wall St，非 FactSet）</li><li>客戶端與遊戲 Q3 年減8%（遊戲降40%），拖累整體組合</li><li>近 4 場法說會營收指引達成率 4/4（Q3 2025、Q4 2025、Q1 2026、Q3 2026 皆超標）；管理層可信度：高</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">催化劑 CATALYSTS</h3>
+        <ul><li>MI450/Helios 機櫃出貨起量<span class="tag">（進行中）</span></li><li>OpenAI 6GW 協議首個 1GW 部署<span class="tag">（進行中）</span></li><li>EPYC Venice 伺服器 CPU 世代<span class="tag">（醞釀中）</span></li><li>Q4 2026 財報驗證17B 指引<span class="tag">（待驗證）</span></li><li>AI 加速器長期營收目標與 EPS 超過20美元目標<span class="tag">（結構性）</span></li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">主要風險 KEY RISKS</h3>
+        <ul><li>動態 PE 約62x，若 FY2027 EPS 未達17.6 將重挫</li><li>股價自658回落至370（-44%），目前仍處頭部整理</li><li>Nvidia 主導，AMD 份額成長受 CUDA 生態限制</li><li>資本支出上升（Q2 2026 高於預期壓抑股價）</li><li>毛利率 Q4 指引約55%，低於 Q3 的56%</li><li>客戶端與遊戲 Q3 年減8%，遊戲降40%</li></ul>
+        <p class="note">估值提醒：TTM PE 76x、動態 PE 62x、PEG 約1.5-1.9，估值偏高，合理價約450。｜ 生命週期：產業處放量成長期；股價處多頭出貨階段（信心低），非建倉區。</p>
+      </div>
+
+      <!-- ============ 企業價值分析（五大商業邏輯） ============ -->
+      <h2 class="section" id="enterprise">企業價值分析<span>FIVE-PILLAR BUSINESS LOGIC</span></h2>
+
+      <div class="card">
+        <h3 class="sub">1.1 經營團隊</h3>
+        <ul>
+          <li><b>資訊透明度：</b>財報新聞稿與電話會議固定揭露資料中心/客戶端/遊戲/嵌入式分部營收與次季營收與毛利率指引；Q4 2025 主動說明毛利率含存貨準備迴轉與 MI308 中國銷售（扣除後約55%），對負面項目與資本支出上升也有說明。</li>
+          <li><b>言行一致性：</b>近4場可驗證營收指引皆達標或超標：Q3 2025 指引約8.7B（共識）實績9.2B；Q4 2025 指引9.6B 實績10.3B；Q1 2026 指引9.8B 實績10.3B；Q3 2026 指引13.0B 實績13.4B。Q2 2026 指引未逐項查證。OpenAI 6GW 合作與 MI450 2026下半年出貨時程如期啟動。</li>
+          <li><b>資本配置：</b>資金優先投入研發與 AI 機櫃級平台（Helios/MI450）、供應鏈與資本支出（Q2 2026 資本支出高於預期曾壓抑股價）；以股票/權證綁定 OpenAI 等客戶；庫藏股與股利非重點，利於成長但稀釋風險上升。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.2 產業趨勢</h3>
+        <ul>
+          <li><b>產業生命週期：</b>成長初期至放量成長：AI 加速器與資料中心 CPU 受雲端與 AI 實驗室資本支出推動，AMD 資料中心營收 Q3 2026 年增97%至85億美元，但供給（先進封裝、HBM）與客戶集中度為變數。</li>
+          <li><b>市場規模：</b>TAM AI 加速器與資料中心 TAM 管理層曾指引2030年達約1兆美元（公司說法，待驗證） ／ SAM AMD 可觸及 Instinct GPU、EPYC 伺服器 CPU、機櫃級 AI 系統，SAM 約為 AI 加速器與伺服器 CPU 市場的一部分，數千億美元級（概估） ／ SOM 以 Q4 2026 指引約170億美元季營收年化約680億，資料中心年化約400億以上，相對 Nvidia 為第二來源</li>
+          <li><b>競爭格局：</b>AI GPU 由 Nvidia 主導（市佔遠高於 AMD），AMD 為第二供應商，另有 Broadcom/Marvell 客製 ASIC 與雲端自研晶片；伺服器 CPU 對 Intel 持續取得份額；競爭強度很高。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.3 商業模式</h3>
+        <ul>
+          <li><b>價值主張：</b>提供開放生態（ROCm、UALink、Helios 開放機架）、記憶體容量優勢與較低總持有成本的 Nvidia 替代方案，並以 CPU+GPU+網路的完整機櫃方案切入。</li>
+          <li><b>目標客群與通路：</b>大型雲端（Microsoft、Meta、Oracle）、AI 實驗室（OpenAI、Anthropic）、企業與政府；PC 品牌 OEM、遊戲主機（Sony/Microsoft）。</li>
+        </ul>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>含金量指標</th><th>數值</th></tr>
+            <tr><td>營業利益率</td><td>GAAP 約21%（Q3 2026 營業利益2.8B/營收13.4B）；non-GAAP 毛利率56%（含金量 高）</td></tr>
+            <tr><td>營業現金流／稅後淨利</td><td>未逐季查證，近年約1.0-1.3x（待驗證）</td></tr>
+            <tr><td>資本支出／營收</td><td>約3-5%（概估，Q2 2026 資本支出高於預期，待驗證）</td></tr>
+            <tr><td>現金循環天數</td><td>未查證（存貨天數因新品備貨偏高，市場曾質疑存貨累積）</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.4 競爭優勢</h3>
+        <ul>
+          <li><b>類型：</b>經濟規模 / 轉換成本（軟體生態與客戶共同設計）/ 專利</li>
+          <li><b>強度與期間：</b>x86 CPU 設計能力與 Chiplet 封裝領先，伺服器 CPU 份額持續提升；AI GPU 護城河弱於 Nvidia（CUDA 生態），需靠 ROCm 與機櫃級方案累積，期間約3-5年。</li>
+          <li><b>ROE 軌跡：</b>GAAP ROE 偏低（約3-7%，因併購 Xilinx 商譽與攤銷），隨獲利放大回升；保留盈餘率高，無股利，流通股數因股權報酬與認股權證緩增。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.5 成長動能</h3>
+        <ul>
+          <li><b>營收驅動：</b>資料中心（Instinct GPU x EPYC CPU）Q3 2026 占約64%，年增97%；客戶端與遊戲37億美元年減8%（遊戲降40%）；嵌入式11億美元年增29%。量由 MI450/Helios 放量帶動，ASP 隨機櫃級方案提升。</li>
+          <li><b>毛利率改善動能：</b>產品組合轉向高毛利資料中心、MI450 規模效應與稼動率；non-GAAP 毛利率由 FY2025 的52% 升至 Q3 2026 的56%，Q4 指引約55%，受 HBM/封裝成本與機櫃級低毛利硬體稀釋壓力。</li>
+          <li><b>EPS 三大引擎：</b>EPS 主要由營收成長（Q3 2026 年增45%）與營業槓桿驅動，ROE 因權益基數大而偏低；股數緩增（股權報酬與 OpenAI 權證）為小幅稀釋。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.6 經營假設（三情境）</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>情境</th><th>未來 3 年 EPS CAGR</th><th>對應企業價值</th></tr>
+            <tr><td>悲觀</td><td>約20-25%（AI 需求放緩、MI450 延遲、毛利受壓）</td><td>企業價值平庸：成長仍高但無法支撐目前約62x 動態本益比</td></tr>
+            <tr><td>高機率</td><td>約40-45%（FY2026 8.09 到 FY2029 約 24-26 元）</td><td>企業價值優質：接近共識與公司 EPS 超過20美元的長期目標</td></tr>
+            <tr><td>樂觀</td><td>約55-60%（2028 EPS 達28元以上如 Cantor）</td><td>企業價值頂尖：AI 份額擴大至兩位數且毛利率維持55%以上</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ 市場估值（PEG / PE） ============ -->
+      <h2 class="section" id="valuation">市場估值<span>PEG / PE VALUATION</span></h2>
+
+      <div class="card">
+        <h3 class="sub">2.1 估值現況</h3>
+        <ul>
+          <li>近 4 季 EPS：6.65（non-GAAP，Q4 2025 1.53 + Q1 1.37 + Q2 1.66 + Q3 2.09）</li>
+          <li>預估 G（未來 3–5 年 EPS CAGR）：約40-45% — 依據：共識 EPS 由 FY2026 約8.09 到 FY2027 約17.6（24/7 Wall St，非 FactSet），2028 約23；以 FY2029 約25 元推估3年 CAGR 約45%，保守取40%。</li>
+          <li><b>靜態 PE：</b>約76x（504.69/6.65）</li>
+          <li><b>動態 PE：</b>約62x（FY2026 共識 8.09）；FY2027 共識約29x</li>
+          <li><b>PEG：</b>1.5-1.9</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.2 PEG 區間對照</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>市場情緒</th><th>PEG 區間</th><th>目前是否符合</th></tr>
+            <tr><td>貪婪興奮</td><td>1.5–2.0</td><td></td></tr><tr class="current"><td>樂觀開心</td><td>1.2–1.5</td><td>✓</td></tr><tr><td>過渡階段</td><td>0.8–1.2</td><td></td></tr><tr><td>悲觀失望</td><td>0.6–0.8</td><td></td></tr><tr><td>恐懼絕望</td><td>0.4–0.6</td><td></td></tr>
+          </table>
+        </div>
+        <p>→ <b>市場情緒判斷：</b><span class="pill">樂觀開心</span></p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.3 PE 預估區間</h3>
+        <ul>
+          <li>合理 PE 區間：30x – 50x</li>
+          <li>對應股價區間：360 – 600</li>
+          <li>便宜價：300　|　合理價：450　|　偏高價：560　|　昂貴價：650</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.4 安全邊際三層級</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>層級</th><th>評估</th></tr>
+            <tr><td>市場估值 MOS</td><td>負（現價高於合理價約450，約-10%）</td></tr>
+            <tr><td>企業價值 MOS</td><td>約正：FY2027 EPS 17.6 x 30-35x 約530-620，3年後價值明顯高於現價但不確定性高</td></tr>
+            <tr><td>投資組合 MOS</td><td>單檔 AI 高貝塔股，建議不超過投組2%並與其他產業分散</td></tr>
+          </table>
+        </div>
+      </div>
+
+      
+
+      <!-- ============ 股價生命週期定位 ============ -->
+      <h2 class="section" id="lifecycle">股價生命週期定位<span>SWING LIFECYCLE STAGE</span></h2>
+
+      <div class="card">
+        <h3 class="sub">3.1 技術面快照</h3>
+        <ul>
+          <li>股價 vs 50 / 150 / 200 DMA：股價504.69；50DMA 493.87（+2.2%）／150DMA 510.0（-1.0%）／200DMA 452.31（+11.6%）</li>
+          <li>200 DMA 趨勢：上揚</li>
+          <li>近 6 個月波段高低點：創低</li>
+          <li>量價型態：量價中性（10日均量為50日均量0.73倍）</li>
+          <li>股價乖離（季線）：-2.16%</li>
+          <li>是否出現特定型態：無</li>
+        </ul>
+        <p class="note"><b>TradingView 實測數據</b>（NASDAQ:AMD｜截至 2026-12-18 收盤）</p><ul><li>距歷史新高：-23.4%</li><li>52週高低位置：低於52週高點 -23.4%／高於52週低點 +168.1%</li><li>50DMA 493.87（+2.2%）／150DMA 510.0（-1.0%）／200DMA 452.31（+11.6%）</li><li>200DMA 斜率：+5.5%（上揚）</li><li>趨勢模板通過 5/7（未通過：股價高於150與200DMA、50DMA高於150與200DMA）</li><li>RSI 56.5／ADX 17.3</li><li>10日相對量：0.47</li></ul><p class="note">資料來源：TradingView；價格僅還原分割、不還原股利；TradingView 依方案可能延遲；最後一根未收盤K線已由腳本處理；6個月創低日2026-11-25（低點370.4，已反彈+36%）</p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">3.2 階段判定</h3>
+        <p>→ <b>目前處於：</b><span class="pill">5 多頭出貨</span></p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">3.3 主要風險識別</h3>
+        <ul>
+          <li>永久虧損風險：高</li>
+          <li>錯失機會風險：中</li>
+        </ul>
+      </div>
+
+      <!-- ============ VCP 型態與進出場 ============ -->
+      <h2 class="section" id="vcp">VCP 型態與進出場<span>VCP PATTERN &amp; ENTRY/EXIT</span></h2>
+      <div class="card">
+        <p>目前處於「5 多頭出貨」，非多頭底部/上漲階段，VCP 型態分析暫不適用。</p>
+      </div>
+
+      <!-- ============ 投資組合建議（凱利公式） ============ -->
+      <h2 class="section" id="portfolio">投資組合建議<span>KELLY POSITION SIZING</span></h2>
+
+      <div class="card">
+        <h3 class="sub">5.1 倉位定位</h3>
+        <ul>
+          <li><b>類型：</b>暫不投資</li>
+          <li><b>建議週期：</b>不適合（等待股價回到合理價450附近或重新站上150DMA）</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">5.2 下注比重（金字塔分批）</h3>
+        <ul>
+          <li>估計勝率：50%</li>
+          <li>估計賠率：約1.1（上看650約+29%，下看370約-27%）</li>
+          <li>1/4 凱利公式下的最大下注比重：約1%</li>
+          <li><b>目前建議買入：</b>目前價格偏高且處多頭出貨階段，不新增；已持有者在550以上分批降低，回到合理價450以下再以2%試單，偏低價360以下加至3-5%。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">5.3 預先設定的賣出條件</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>賣出理由</th><th>觸發條件</th></tr>
+            <tr><td>錯判買進理由</td><td>MI450/Helios 出貨延遲或 Q4 2026 實績低於指引下緣16.5B，資料中心年增低於60%。</td></tr><tr><td>買進理由消失</td><td>OpenAI 或 Meta 等主要客戶下修採購或轉單，non-GAAP 毛利率連兩季低於53%。</td></tr><tr><td>市場估值過高</td><td>動態 PE 高於60x 且 PEG 高於1.5（目前即接近），或股價接近650而 EPS 預估未同步上修。</td></tr><tr><td>機會成本過高</td><td>出現 PEG 低於1.0 且股價站上150DMA的其他 AI 供應鏈標的時，降低 AMD 比重。</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ 後續觀測重點 ============ -->
+      <h2 class="section" id="watch">後續觀測重點<span>FORWARD WATCHLIST</span></h2>
+
+      <div class="card">
+        <h3 class="sub">質化催化劑</h3>
+        <ul><li>新增大型客戶多吉瓦級協議</li><li>ROCm 與 UALink 生態成熟降低客戶轉換成本</li><li>出口管制鬆綁（MI308 中國銷售目前不在指引內）</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">量化催化劑</h3>
+        <ul>
+          <li>下次法說會：待公告（預期2027年2月初）</li>
+          <li>下次財報公布：待公告（預期2027年2月初，Q4 與 FY2026）</li>
+        </ul>
+        <p><b>關鍵觀測指標：</b></p>
+        <ul><li>資料中心營收年增率是否維持60%以上（Q3 2026 為97%）</li><li>non-GAAP 毛利率是否維持55%以上</li><li>FY2026 EPS 是否達共識約8.1元、FY2027 是否達約17.6元</li><li>資本支出與存貨天數趨勢</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">觸發重新評估的條件</h3>
+        <ul><li>股價跌破200DMA約452且 Q4 指引下修，視為成長假設錯誤</li><li>股價回到450以下且基本面不變，重新評估試單</li><li>重新站上150DMA約510並帶量突破560，轉為多頭底部再評估</li><li>Q4 2026 營收低於16.5B 或毛利率低於53%</li></ul>
+      </div>
+
+      <!-- ============ 重要提醒 ============ -->
+      <h2 class="section" id="disclaimer">重要提醒<span>IMPORTANT NOTES</span></h2>
+      <div class="warn-box">
+        <p>本報告依「投資邏輯」框架建構，內容包含對企業價值、市場估值、技術面之分析判斷，<b>僅供投資邏輯思考之用，並非個別投資建議</b>。實際投資決策請依個人財務狀況、風險承受度與獨立判斷為準。</p>
+      </div>
+
+    </div>
+
+    <footer class="foot" id="sources">
+      <p style="margin-bottom:10px;"><b>資料來源：</b>AMD 新聞稿與 SEC 8-K（Q3 2026、Q2 2026、Q1 2026、Q4/FY2025）、Morningstar/GlobeNewswire、Zacks、Investing.com、Barchart、24/7 Wall St（共識 EPS 與目標價，非 FactSet）、TIKR、S&P Global Market Intelligence、TradingView（日K 價量，tv_technicals.py 計算；未做週K VCP）</p>
+      <p>分析框架：投資邏輯（企業價值 × 市場估值 × 波段順向 × 投資組合）　|　由 deep-analysis workflow（stock-analysis skill 完整框架）產出　|　最後更新 2026-12-19</p>
+    </footer>
+
+  </div>
+</body>
+
+</html>
