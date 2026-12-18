@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LSCC Lattice Semiconductor　投資邏輯深度分析</title>
+  <meta property="og:title" content="LSCC Lattice Semiconductor　投資邏輯深度分析">
+  <meta property="og:description" content="Lattice Semiconductor：Q3營收年增118%但股價翻倍已透支，PEG約1.4-2.1，建議續抱不追高，待拉回125-150再評估。">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="LSCC Lattice Semiconductor　投資邏輯深度分析">
+  <meta name="twitter:description" content="Lattice Semiconductor：Q3營收年增118%但股價翻倍已透支，PEG約1.4-2.1，建議續抱不追高，待拉回125-150再評估。">
+  <style>
+    /* ============================================================
+       Design system 沿用 industry-tracker 的 navy/orange 風格
+       （.claude/skills/industry-tracker/resource/report_template.html），
+       只把正文換成 deep-analysis 自己的章節內容。
+       ============================================================ */
+    :root {
+      --navy: #1F3A5F;
+      --navy-d: #15233B;
+      --orange: #E8853B;
+      --text: #1E293B;
+      --text-dim: #64748B;
+      --border: #E2E8F0;
+      --bg: #fff;
+      --paper: #fff;
+      --green: #16A34A;
+      --green-d: #15803D;
+      --green-bg: #F0FDF4;
+      --red: #DC2626;
+      --red-d: #B91C1C;
+      --red-bg: #FEF2F2;
+      --amber: #F59E0B;
+      --amber-d: #92400E;
+      --amber-bg: #FFF8E1;
+      --thead: #EDEEF1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 14px;
+      background: var(--bg);
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 24px auto;
+      background: var(--paper);
+      padding: 0 0 40px;
+    }
+
+    a {
+      color: var(--navy);
+    }
+
+    .banner {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-d) 100%);
+      color: #fff;
+      padding: 36px 44px 30px;
+    }
+
+    .banner .label {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      color: #9DB2CE;
+      font-weight: 700;
+    }
+
+    .banner h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 8px 0 10px;
+      line-height: 1.4;
+    }
+
+    .banner .sub {
+      font-size: 13px;
+      color: #C9D6E8;
+      line-height: 1.8;
+    }
+
+    .banner .badges {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 12px;
+    }
+
+    /* 錨點導覽列 */
+    nav.subnav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--paper);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      padding: 0 44px;
+    }
+
+    nav.subnav a {
+      white-space: nowrap;
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 13px 12px;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav.subnav a:hover {
+      color: var(--navy);
+      border-bottom-color: var(--orange);
+    }
+
+    nav.subnav a.home-link {
+      color: var(--navy);
+      border-right: 1px solid var(--border);
+      margin-right: 6px;
+      padding-right: 16px;
+    }
+
+    nav.subnav a.home-link:hover {
+      color: var(--orange);
+      border-bottom-color: var(--orange);
+    }
+
+    .body-wrap {
+      padding: 32px 44px 0;
+    }
+
+    .exec {
+      background: var(--amber-bg);
+      border-left: 5px solid var(--amber);
+      border-radius: 6px;
+      padding: 20px 26px;
+      margin-bottom: 20px;
+    }
+
+    .exec .exec-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-d);
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .exec p {
+      font-size: 14.5px;
+      line-height: 1.85;
+      color: #1F2937;
+    }
+
+    .exec b {
+      color: var(--amber-d);
+    }
+
+    h2.section {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      border-left: 5px solid var(--navy);
+      padding-left: 14px;
+      margin: 44px 0 18px;
+      scroll-margin-top: 54px;
+    }
+
+    h2.section span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    h3.sub {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy-d);
+      margin: 26px 0 12px;
+    }
+
+    p {
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-bottom: 14px;
+    }
+
+    ul li {
+      margin-bottom: 6px;
+      line-height: 1.7;
+    }
+
+    ul.checklist {
+      list-style: none;
+      padding-left: 2px;
+    }
+
+    ul.checklist li::before {
+      content: "⬜ ";
+      color: var(--text-dim);
+    }
+
+    ul.checklist li.checked::before {
+      content: "✅ ";
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+
+    .card h3.sub:first-child {
+      margin-top: 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 8px 0 20px;
+    }
+
+    .stat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 7px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .stat .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+
+    .stat .v {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-top: 5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 18px;
+      font-size: 12.8px;
+    }
+
+    thead th {
+      background: var(--thead);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td,
+    tr td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    tr th {
+      background: var(--thead);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.current td {
+      background: var(--amber-bg);
+      font-weight: 700;
+      color: var(--amber-d);
+    }
+
+    .tbl-wrap {
+      overflow-x: auto;
+    }
+
+    /* 建議戰略 / 情緒判斷 用色語意膠囊（pos=綠／warn=橘／neg=紅／空字串=中性navy） */
+    .pill {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 14px;
+      background: #F1F5F9;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .pill.pos {
+      background: var(--green-bg);
+      color: var(--green-d);
+      border-color: transparent;
+    }
+
+    .pill.neg {
+      background: var(--red-bg);
+      color: var(--red-d);
+      border-color: transparent;
+    }
+
+    .pill.warn {
+      background: var(--amber-bg);
+      color: var(--amber-d);
+      border-color: transparent;
+    }
+
+    span.g {
+      color: var(--green-d);
+      font-weight: 700;
+    }
+
+    span.r {
+      color: var(--red-d);
+      font-weight: 700;
+    }
+
+    span.w {
+      color: var(--amber-d);
+      font-weight: 700;
+    }
+
+    .warn-box {
+      background: var(--red-bg);
+      border: 1px solid #FECACA;
+      border-left: 4px solid var(--red);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 10px 0 18px;
+      font-size: 13px;
+      line-height: 1.75;
+      color: #7F1D1D;
+    }
+
+    .warn-box b {
+      color: var(--red-d);
+    }
+
+    /* ---- 投資重點快照（簡易分析區塊）專用樣式 ---- */
+    .snap-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .snap-hero .snap-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.5;
+    }
+
+    .snap-hero .snap-desc {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-top: 4px;
+      line-height: 1.7;
+    }
+
+    .snap-eps {
+      text-align: right;
+    }
+
+    .snap-eps .v {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .snap-eps .v.pos {
+      color: var(--green-d);
+    }
+
+    .snap-eps .v.neg {
+      color: var(--red-d);
+    }
+
+    .snap-eps .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    .snap-hist {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 8px 0 20px;
+    }
+
+    .kpi {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid #94A3B8;
+      border-radius: 7px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .kpi.pos {
+      border-top-color: var(--green);
+    }
+
+    .kpi.neg {
+      border-top-color: var(--red);
+    }
+
+    .kpi.warn {
+      border-top-color: var(--amber);
+    }
+
+    .kpi .v {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .kpi .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.5;
+      margin-top: 5px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 8px 0 20px;
+    }
+
+    .pillar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+
+    .pillar .ptype {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--orange);
+    }
+
+    .pillar .ptitle {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 4px 0;
+    }
+
+    .pillar .pkey {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .pillar ul {
+      padding-left: 18px;
+      margin-bottom: 0;
+      font-size: 12.8px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-d);
+      background: var(--amber-bg);
+      padding: 1px 8px;
+      border-radius: 10px;
+      margin-left: 6px;
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: -8px;
+    }
+
+    @media (max-width: 900px) {
+
+      .kpis,
+      .pillars {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .kpis,
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+
+      .snap-eps {
+        text-align: left;
+      }
+    }
+
+    footer.foot {
+      margin-top: 40px;
+      padding: 20px 44px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.8;
+      scroll-margin-top: 54px;
+    }
+
+    @media (max-width: 900px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .banner,
+      .body-wrap {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      nav.subnav {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      footer.foot {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      table {
+        font-size: 11.5px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .page {
+        margin: 0;
+        max-width: 100%;
+      }
+
+      nav.subnav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <div class="banner">
+      <div class="label">DEEP ANALYSIS · 深度分析</div>
+      <h1>LSCC Lattice Semiconductor — 投資邏輯深度分析</h1>
+      <div class="sub">當前股價：181.36（2026-12-17 收盤；盤後約176.16） USD　|　當前 PE：非GAAP TTM約92x；FY26E約72x；FY27E約40x（GAAP TTM約580x）　|　52 週區間：約70-75（未精確查得；10/30低點約90.7） – 181.36（12/17收盤創高；前高155.27於2026-06）</div>
+      <div class="badges">
+        <span class="badge">分析日期 2026-12-18</span>
+        <span class="badge">框架：五大商業邏輯＋PE/PEG＋生命週期＋VCP＋凱利</span>
+        <span class="badge">目前階段：4 多頭上漲</span>
+        <span class="badge">建議戰略：繼續持有</span>
+      </div>
+    </div>
+
+    <nav class="subnav">
+      <a class="home-link" href="../index.html">← 回首頁</a>
+      <a href="#summary">結論摘要</a>
+      <a href="#snapshot">投資重點快照</a>
+      <a href="#enterprise">企業價值</a>
+      <a href="#valuation">市場估值</a>
+      <a href="#lifecycle">生命週期</a>
+      <a href="#vcp">VCP進出場</a>
+      <a href="#portfolio">投資組合</a>
+      <a href="#watch">後續觀測</a>
+      <a href="#disclaimer">重要提醒</a>
+      <a href="#sources">資料來源</a>
+    </nav>
+
+    <div class="body-wrap">
+
+      <!-- ============ 結論摘要 ============ -->
+      <h2 class="section" id="summary">結論摘要<span>SUMMARY</span></h2>
+      <div class="exec">
+        <div class="exec-label">EXECUTIVE SUMMARY · 一句話總結</div>
+        <p>基本面爆發（Q3營收+118%、非GAAP EPS 0.72）是真，但股價兩個月翻倍至181美元（FY26E 72x、PEG約1.4-2.1）已透支，續抱不追，等拉回125-150再評估。</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="l">企業價值</div><div class="v">優質</div></div>
+        <div class="stat"><div class="l">市場估值</div><div class="v">昂貴</div></div>
+        <div class="stat"><div class="l">股價階段</div><div class="v">4 多頭上漲</div></div>
+        <div class="stat"><div class="l">建議倉位</div><div class="v">暫不新增；已持有續抱，不追高</div></div>
+      </div>
+
+      <div class="card">
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>維度</th><th>結論</th><th>信心度</th></tr>
+            <tr><td>企業價值</td><td>優質</td><td>中</td></tr>
+            <tr><td>市場估值</td><td>昂貴（PEG ≈ 1.4-2.1）</td><td>中</td></tr>
+            <tr><td>股價階段</td><td>4 多頭上漲</td><td>低</td></tr>
+            <tr><td>建議戰略</td><td><span class="pill ">繼續持有</span></td><td>—</td></tr>
+            <tr><td>建議倉位</td><td>暫不新增；已持有續抱，不追高</td><td>—</td></tr>
+          </table>
+        </div>
+        <h3 class="sub">主要風險</h3>
+        <ul><li>估值透支：PEG貪婪區、季線乖離約+54%、RSI約78</li><li>AI需求可能含雙重下單與庫存回補，2027下半年公司自述保守，成長將趨緩</li><li>AMI併購8.7億美元債務加整合風險，GAAP獲利僅非GAAP的約1/9</li></ul>
+        <h3 class="sub">主要催化劑</h3>
+        <ul><li>Q4'26指引營收3.25-3.45億、EPS 0.82-0.86，若超標有望上修2027展望</li><li>2027營收至少+60%至約16億美元的展望兌現</li><li>AMI與Lattice聯合方案及後量子加密（NSA指引）帶動安全需求</li></ul>
+      </div>
+
+      <!-- ============ 投資重點快照（原「簡易分析」報告的全部內容） ============ -->
+      <h2 class="section" id="snapshot">投資重點快照<span>SNAPSHOT · 簡易分析完整內容</span></h2>
+
+      <div class="card">
+        <div class="snap-hero">
+          <div>
+            <div class="snap-title">Lattice Semiconductor · 低功耗FPGA與AI伺服器控制 · 2026爆發成長但估值透支</div>
+            <div class="snap-desc">半導體 · FPGA（運算與通訊59%、工業與嵌入式27%、AMI 13%，Q3'26）· AI伺服器/通訊/工業客戶 · 放量成長</div>
+          </div>
+          <div class="snap-eps">
+            <div class="v pos">1.05</div>
+            <div class="l">2025（非GAAP；GAAP 0.02） EPS（USD）· 截至 2026-12-18</div>
+          </div>
+        </div>
+        <div class="snap-hist">2025 非GAAP EPS 1.05｜26Q3 非GAAP EPS 0.72｜2025 營收 +2.7%</div>
+      </div>
+
+      <div class="exec">
+        <div class="exec-label">THESIS · 核心論述</div>
+        <p>Lattice是<b>低功耗FPGA利基領導者</b>，2026受AI伺服器與AMI併購帶動，<span class='g'>Q3營收291.0M（+118%）、非GAAP營益率41.1%</span>，Q4指引約+130%。核心張力在於<span class='r'>股價兩個月翻倍至181美元，PEG約1.4-2.1、GAAP獲利僅0.08</span>。成敗關鍵是2027年營收能否兌現+60%且無庫存回補扭曲；管理層近4季指引皆達標，可信度高。</p>
+      </div>
+
+      <div class="kpis"><div class="kpi pos"><div class="v">291.0M</div><div class="l">Q3'26營收<br>年增118%</div></div><div class="kpi pos"><div class="v">70.9%</div><div class="l">非GAAP毛利率<br>Q4指引72%</div></div><div class="kpi warn"><div class="v">41.1%</div><div class="l">非GAAP營益率<br>GAAP僅8.2%</div></div><div class="kpi warn"><div class="v">0.72</div><div class="l">Q3非GAAP EPS<br>GAAP 0.08</div></div><div class="kpi neg"><div class="v">72x</div><div class="l">FY26E動態PE<br>PEG約1.4-2.1</div></div><div class="kpi warn"><div class="v">869M</div><div class="l">長期負債<br>AMI收購融資</div></div></div>
+
+      <h3 class="sub">KEY SWING FACTORS · 三大支柱</h3>
+      <div class="pillars"><div class="pillar"><div class="ptype">GROWTH</div><div class="ptitle">成長動能</div><div class="pkey">Q4'26指引營收約335M，年增約130%</div><ul><li>2027展望：營收至少+60%至約16億美元，五年CAGR逾30%</li><li>FPGA有機增長約90%年增，工業與嵌入式Q4加速至約+70%</li><li>AMI貢獻Q3營收39.1M，與Lattice共同銷售</li></ul></div><div class="pillar"><div class="ptype">MOAT</div><div class="ptitle">護城河</div><div class="pkey">非GAAP毛利率70.9%，營益率41.1%</div><ul><li>design-in後轉換成本高，低功耗小尺寸利基</li><li>軟體堆疊加AMI韌體提高黏著度</li><li>FCF率Q3 26.7%，OCF 95.0M</li></ul></div><div class="pillar"><div class="ptype">RISK</div><div class="ptitle">風險</div><div class="pkey">估值透支加AI需求持續性待驗證</div><ul><li>Altera、AMD競爭，Altera推AI輔助設計工具</li><li>庫存與應收增加，供應商漲價與加急費</li><li>負債8.7億美元，GAAP與非GAAP落差大</li></ul></div></div>
+
+      <div class="card">
+        <h3 class="sub">損益軌跡 （2023–2025 與 26Q3；營收單位：百萬美元）</h3>
+        <div class="tbl-wrap"><table><tr><th>項目</th><th>2023</th><th>2024</th><th>2025</th><th>26Q3</th></tr><tr><td>營收(百萬美元)</td><td>515.3</td><td>509.4</td><td>523.3</td><td>291.0</td></tr><tr><td>毛利率</td><td>N/A</td><td>67.4%</td><td>69.3%</td><td>70.9%</td></tr><tr><td>營益率</td><td>N/A</td><td>N/A</td><td>28.5%</td><td>41.1%</td></tr><tr><td>EPS(USD)</td><td>N/A</td><td>N/A</td><td>1.05</td><td>0.72</td></tr><tr><td>ROE</td><td>約21%</td><td>約8%</td><td>約0.4%</td><td>—</td></tr></table></div>
+        <p class="note">毛利率、營益率、EPS皆為非GAAP；GAAP：FY25毛利68.2%、EPS 0.02，Q3'26毛利67.4%、營益率8.2%、EPS 0.08。FY23-24部分欄位未核對填N/A，ROE為GAAP約估。</p>
+        <h3 class="sub">近 5 季損益</h3>
+        <div class="tbl-wrap"><table><tr><th>季別</th><th>營收(百萬美元)</th><th>毛利率</th><th>EPS(USD)</th></tr><tr><td>25Q3</td><td>133.3</td><td>69.5%</td><td>0.28</td></tr><tr><td>25Q4</td><td>145.8</td><td>69.4%</td><td>0.32</td></tr><tr><td>26Q1</td><td>170.9</td><td>70.0%</td><td>0.41</td></tr><tr><td>26Q2</td><td>201.1</td><td>71.7%</td><td>0.53</td></tr><tr><td>26Q3</td><td>291.0</td><td>70.9%</td><td>0.72</td></tr></table></div>
+        <p class="note">毛利率與EPS為非GAAP；26Q3含AMI約兩個月（39.1M，7/27收購）；Q4'26指引營收325-345M、毛利72%±1%、EPS 0.82-0.86。</p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">KEY WATCH 關鍵觀察點</h3>
+        <ul><li>Q3'26營收291.0M年增118%、季增44.7%，其中AMI貢獻39.1M，有機成長仍約90%</li><li>非GAAP營益率由Q2的38.3%升至41.1%，但GAAP營益率僅8.2%（併購費用25.9M、攤銷12.9M）</li><li>存貨天數由Q3'25的193天降至116天，DSO 51天；但存貨與應收絕對額仍增加</li><li>股價10/30低點約90.7至12/17收盤181.36，七週約+100%，RSI約78，距50DMA約+54%</li><li>近4場法說會指引達成率4/4（營收與EPS皆達標或超標，Q3 EPS 0.72 vs 指引0.54-0.58）；管理層可信度：高</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">催化劑 CATALYSTS</h3>
+        <ul><li>Q4'26財報與2027展望確認（EPS指引0.82-0.86）<span class="tag">（待驗證）</span></li><li>AMI整合與聯合解決方案，四款聯合方案已發布<span class="tag">（進行中）</span></li><li>後量子加密與伺服器安全規格帶動需求（12/3 NSA指引引發急漲）<span class="tag">（醞釀中）</span></li><li>工業與嵌入式Q4加速至約+70%年增<span class="tag">（待驗證）</span></li><li>2027營收至少+60%至約16億美元<span class="tag">（待驗證）</span></li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">主要風險 KEY RISKS</h3>
+        <ul><li>估值：FY26E PE約72x、PEG約1.4-2.1，市值約258億美元</li><li>需求持續性：分析師質疑雙重下單與週期性，2027下半年公司規劃保守</li><li>槓桿：長期負債約8.69億美元，Q3淨利息費用9.6M</li><li>GAAP與非GAAP落差：Q3 EPS 0.08 vs 0.72，股酬與併購攤銷龐大</li><li>供應鏈：產能瓶頸使Q3營收偏後段，供應商漲價與加急費壓縮毛利</li><li>競爭：Altera推AI輔助FPGA設計，AMD/Microchip同場競爭；5年Beta 1.81，回檔幅度大（6月至10月曾跌約40%）</li></ul>
+        <p class="note">估值提醒：現價181美元對FY26E約72x、PEG貪婪區；合理價約125，回檔至125-150才有安全邊際。非投資建議。｜ 生命週期：產業與公司處於放量成長期，AI伺服器與AMI併購推升至年增100%以上，2027後預期成長趨緩至30%上下。</p>
+      </div>
+
+      <!-- ============ 企業價值分析（五大商業邏輯） ============ -->
+      <h2 class="section" id="enterprise">企業價值分析<span>FIVE-PILLAR BUSINESS LOGIC</span></h2>
+
+      <div class="card">
+        <h3 class="sub">1.1 經營團隊</h3>
+        <ul>
+          <li><b>資訊透明度：</b>高：首度提出多年展望（2027營收至少+60%至約16億美元，五年營收CAGR逾30%），每季揭露GAAP與非GAAP對照、DSO、庫存天數與分市場營收；但GAAP與非GAAP落差擴大（Q3 GAAP EPS 0.08 vs 非GAAP 0.72）。</li>
+          <li><b>言行一致性：</b>近4季指引全數達標或超標：Q4'25營收145.8百萬 EPS 0.32（符合指引0.30-0.34）；Q1'26營收170.9百萬（指引158-172）EPS 0.41（指引0.34-0.38）；Q2'26 EPS 0.53（指引0.42-0.46）；Q3'26 EPS 0.72（指引0.54-0.58）。</li>
+          <li><b>資本配置：</b>2026轉向併購擴張：7/27完成AMI（平台韌體）收購，長期負債約8.7億美元；9個月僅回購1,500萬美元（去年同期8,586萬）。優先還債與整合，短期股本稀釋（稀釋股數約143.8M）。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.2 產業趨勢</h3>
+        <ul>
+          <li><b>產業生命週期：</b>放量成長：低功耗中小型FPGA受AI伺服器控制與安全（平台韌體、後量子加密）、工業與邊緣需求帶動，Q4'26指引年增約130%（含AMI），但部分為庫存回補與有機/併購混合。</li>
+          <li><b>市場規模：</b>TAM 公司具體TAM數字本次未查得，待補；FPGA市場為數十億美元級（未查證） ／ SAM 低功耗中小型FPGA加AI伺服器平台控制與安全（具體金額待補） ／ SOM 2026年營收約10億美元，2027年目標約16億美元（公司展望）</li>
+          <li><b>競爭格局：</b>FPGA寡占：AMD(Xilinx)、Altera(Silver Lake持有)、Microchip(Microsemi)、Lattice為低功耗中小型利基領導者；Altera正推AI輔助FPGA設計工具；中國廠商（高雲、安路）在區域替代。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.3 商業模式</h3>
+        <ul>
+          <li><b>價值主張：</b>低功耗、小尺寸、快速上市的FPGA加軟體堆疊（Nexus/Avant、Propel/Radiant），AI伺服器中作平台控制、安全根信任與橋接；AMI韌體補強軟硬整合。</li>
+          <li><b>目標客群與通路：</b>AI伺服器與資料中心OEM/ODM、通訊基礎設施、工業自動化、車用、消費與邊緣AI；經銷通路為主。</li>
+        </ul>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>含金量指標</th><th>數值</th></tr>
+            <tr><td>營業利益率</td><td>非GAAP 41.1%（Q3'26）；GAAP 8.2%（含金量 高）</td></tr>
+            <tr><td>營業現金流／稅後淨利</td><td>Q3'26 OCF 95.0M / GAAP淨利11.2M約8.5x；對非GAAP淨利103.7M約0.92x</td></tr>
+            <tr><td>資本支出／營收</td><td>約6.0%（Q3'26 capex 17.4M / 營收291.0M）</td></tr>
+            <tr><td>現金循環天數</td><td>DSO 51天、庫存天數116天（Q3'26，Q3'25為65與193天）</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.4 競爭優勢</h3>
+        <ul>
+          <li><b>類型：</b>轉換成本 / 經濟規模（利基）/ 專利與IP</li>
+          <li><b>強度與期間：</b>低功耗FPGA設計定案（design-in）後轉換成本高，毛利率非GAAP約71%反映定價力；但FPGA本身被Altera、AMD競爭，且AMI併購整合與AI供應鏈需求持續性待驗證，優勢期約3-5年。</li>
+          <li><b>ROE 軌跡：</b>GAAP ROE偏低：FY25淨利3.1M/權益714M約0.4%；FY24約8%（約估）；FY23約21%（約估）；2026因併購攤銷與費用GAAP仍低，非GAAP獲利遠高。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.5 成長動能</h3>
+        <ul>
+          <li><b>營收驅動：</b>Q3'26營收291.0M：運算與通訊171.9M、工業與嵌入式80.0M、AMI 39.1M（同比：74.0M/59.3M）；FPGA有機增長約90%年增；量價拆解未揭露。</li>
+          <li><b>毛利率改善動能：</b>規模與產品組合（Avant/Nexus高階占比）、訂價、稼動率；非GAAP毛利率由FY24 67.4%升至Q4'26指引72%±1%；風險為供應商漲價與加急費。</li>
+          <li><b>EPS 三大引擎：</b>EPS主因營收與營益率擴張（非GAAP營益率FY25 28.5%至Q3'26 41.1%）；ROE GAAP偏低；股本因收購與股酬稀釋，9個月回購僅15M美元。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.6 經營假設（三情境）</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>情境</th><th>未來 3 年 EPS CAGR</th><th>對應企業價值</th></tr>
+            <tr><td>悲觀</td><td>約15%</td><td>AI伺服器需求轉弱或雙重下單去化，2028後營收回到年增個位數；企業價值優質但現價已透支。</td></tr>
+            <tr><td>高機率</td><td>約35%</td><td>FY26 EPS約2.5、FY27約4.5、FY29約6.5（非GAAP）；企業價值優質，估值昂貴。</td></tr>
+            <tr><td>樂觀</td><td>約50%</td><td>AMI協同與AI伺服器滲透持續，2029營收逾30億美元；企業價值頂尖。</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ 市場估值（PEG / PE） ============ -->
+      <h2 class="section" id="valuation">市場估值<span>PEG / PE VALUATION</span></h2>
+
+      <div class="card">
+        <h3 class="sub">2.1 估值現況</h3>
+        <ul>
+          <li>近 4 季 EPS：非GAAP約1.98美元（Q4'25 0.32+Q1 0.41+Q2 0.53+Q3 0.72）；GAAP約0.34</li>
+          <li>預估 G（未來 3–5 年 EPS CAGR）：約35% — 依據：FY25 1.05 至FY26E約2.50至FY27E約4.5（自行推估：營收約16億、毛利72%、稅率5%）；之後成長趨緩，三年CAGR取約35%；公司展望五年營收CAGR逾30%。</li>
+          <li><b>靜態 PE：</b>約92x（非GAAP TTM）</li>
+          <li><b>動態 PE：</b>FY26E約72x；FY27E約40x；Stockanalysis預估前瞻PE 45x</li>
+          <li><b>PEG：</b>1.4-2.1</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.2 PEG 區間對照</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>市場情緒</th><th>PEG 區間</th><th>目前是否符合</th></tr>
+            <tr class="current"><td>貪婪興奮</td><td>1.5–2.0</td><td>✓</td></tr><tr><td>樂觀開心</td><td>1.2–1.5</td><td></td></tr><tr><td>過渡階段</td><td>0.8–1.2</td><td></td></tr><tr><td>悲觀失望</td><td>0.6–0.8</td><td></td></tr><tr><td>恐懼絕望</td><td>0.4–0.6</td><td></td></tr>
+          </table>
+        </div>
+        <p>→ <b>市場情緒判斷：</b><span class="pill">貪婪興奮</span></p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.3 PE 預估區間</h3>
+        <ul>
+          <li>合理 PE 區間：30x – 40x</li>
+          <li>對應股價區間：108 – 144</li>
+          <li>便宜價：80（PEG約0.6）　|　合理價：125（PEG約1.0）　|　偏高價：160（PEG約1.3）　|　昂貴價：190以上（PEG大於1.5）</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.4 安全邊際三層級</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>層級</th><th>評估</th></tr>
+            <tr><td>市場估值 MOS</td><td>約-31%（合理價125 vs 股價181）</td></tr>
+            <tr><td>企業價值 MOS</td><td>約+8%（FY29 EPS 6.5 x PE30 約195 vs 181，邊際薄）</td></tr>
+            <tr><td>投資組合 MOS</td><td>單檔半導體高Beta（5年Beta 1.81），與AI供應鏈相關標的高度連動，需控制在試單以內</td></tr>
+          </table>
+        </div>
+      </div>
+
+      
+
+      <!-- ============ 股價生命週期定位 ============ -->
+      <h2 class="section" id="lifecycle">股價生命週期定位<span>SWING LIFECYCLE STAGE</span></h2>
+
+      <div class="card">
+        <h3 class="sub">3.1 技術面快照</h3>
+        <ul>
+          <li>股價 vs 50 / 150 / 200 DMA：股價181.36 / 50DMA 117.94（+53.8%）/ 200DMA 121.12（+49.7%）；150DMA未查得</li>
+          <li>200 DMA 趨勢：翻揚</li>
+          <li>近 6 個月波段高低點：墊高</li>
+          <li>量價型態：12/3與12/11、12/17大漲帶量（20日均量473萬股），量增價漲</li>
+          <li>股價乖離（季線）：約+54%（以50DMA近似，60MA未取得）</li>
+          <li>是否出現特定型態：無（10/30低點後V型急漲創高，非收縮型態）</li>
+        </ul>
+        
+      </div>
+
+      <div class="card">
+        <h3 class="sub">3.2 階段判定</h3>
+        <p>→ <b>目前處於：</b><span class="pill">4 多頭上漲</span></p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">3.3 主要風險識別</h3>
+        <ul>
+          <li>永久虧損風險：高</li>
+          <li>錯失機會風險：低</li>
+        </ul>
+      </div>
+
+      <!-- ============ VCP 型態與進出場 ============ -->
+      <h2 class="section" id="vcp">VCP 型態與進出場<span>VCP PATTERN &amp; ENTRY/EXIT</span></h2>
+      <div class="card">
+        <h3 class="sub">4.1 VCP結構檢視</h3><ul><li>VCP 級別：週K（資料不足，無法機械計算）</li><li>收縮次數：資料不足，無法機械計算</li><li>回檔幅度遞減：資料不足，無法機械計算</li><li>最後一次回檔小於5%：資料不足，無法機械計算</li><li>凹洞量／口袋支點：資料不足，無法機械計算</li><li>是否創新高：是：12/17收盤181.36高於6月前高155.27</li><li>量價型態：近日量增價漲，但完整13週量價未計算</li></ul><h3 class="sub">4.2 可能進場點</h3><div class="tbl-wrap"><table><tr><th>進場點</th><th>條件是否成立</th><th>對應停損</th><th>建議下注</th></tr><tr><td>凹洞量能點</td><td>資料不足，無法機械計算（TradingView未授權）</td><td>參考50DMA約118（-35%），距離過大</td><td>約20%</td></tr><tr><td>帶量突破點</td><td>已突破：收盤創歷史新高，但乖離過大、屬追高</td><td>跌回前高155附近（約-14%）</td><td>約50%</td></tr><tr><td>回測成功點</td><td>未成立：尚未回測前高155與12/3跳空缺口約143-150</td><td>跌破143缺口下緣（約-20%）</td><td>約30%</td></tr></table></div><h3 class="sub">4.3 七大供需轉折訊號</h3><ul class="checklist"><li>極限大量</li><li class="checked">超買反轉（季線乖離 >50% / 80%）</li><li>產業逆風</li><li>利多不漲</li><li>利空下跌</li><li>量價背離</li><li>大量黑K</li></ul>
+      </div>
+
+      <!-- ============ 投資組合建議（凱利公式） ============ -->
+      <h2 class="section" id="portfolio">投資組合建議<span>KELLY POSITION SIZING</span></h2>
+
+      <div class="card">
+        <h3 class="sub">5.1 倉位定位</h3>
+        <ul>
+          <li><b>類型：</b>暫不投資</li>
+          <li><b>建議週期：</b>不適用（待拉回後18-36個月）</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">5.2 下注比重（金字塔分批）</h3>
+        <ul>
+          <li>估計勝率：40%</li>
+          <li>估計賠率：約0.9（上行至190約+5%至+27%，下行至125約-31%）</li>
+          <li>1/4 凱利公式下的最大下注比重：0%</li>
+          <li><b>目前建議買入：</b>現價（PEG約1.4-2.1、貪婪興奮）不建議新增；合理價125以下才開始2%、偏低價80以下加至3-5%；持有者可分批停利。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">5.3 預先設定的賣出條件</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>賣出理由</th><th>觸發條件</th></tr>
+            <tr><td>錯判買進理由</td><td>2027上半年營收年增低於60%目標或有機成長（不含AMI）跌破30%</td></tr><tr><td>買進理由消失</td><td>非GAAP毛利率連2季低於69%，或存貨天數回升超過150天、DSO超過60天（雙重下單去化）</td></tr><tr><td>市場估值過高</td><td>PEG大於1.5（現約1.4-2.1）且季線乖離超過50%，現價已觸及，宜分批賣出</td></tr><tr><td>機會成本過高</td><td>出現PEG約1.0且G相近的AI供應鏈標的，或本檔回到合理價前有更低估值替代</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ 後續觀測重點 ============ -->
+      <h2 class="section" id="watch">後續觀測重點<span>FORWARD WATCHLIST</span></h2>
+
+      <div class="card">
+        <h3 class="sub">質化催化劑</h3>
+        <ul><li>AMI平台韌體與FPGA共同銷售，提升單機含量</li><li>後量子加密與伺服器安全根信任成為標準規格</li><li>工業與嵌入式加速至年增約70%（Q4'26指引）</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">量化催化劑</h3>
+        <ul>
+          <li>下次法說會：待公告（預估2027年2月上旬）</li>
+          <li>下次財報公布：待公告（FY2026年報，預估2027年2月上旬）</li>
+        </ul>
+        <p><b>關鍵觀測指標：</b></p>
+        <ul><li>非GAAP毛利率是否維持72%±1%</li><li>Q4'26營收是否達3.25-3.45億、EPS 0.82-0.86</li><li>存貨天數（Q3 116天）與DSO（51天）</li><li>Compute & Communications與AMI營收占比</li><li>GAAP與非GAAP EPS落差收斂（Q3 0.08 vs 0.72）</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">觸發重新評估的條件</h3>
+        <ul><li>股價回到125-150且Q4財報符合指引</li><li>跌破200DMA約121且量放大</li><li>Q4毛利率低於70%或庫存天數回升</li><li>2027營收展望下修或雙重下單證據出現</li><li>漲破200美元且非GAAP EPS估計同步上修大於15%</li></ul>
+      </div>
+
+      <!-- ============ 重要提醒 ============ -->
+      <h2 class="section" id="disclaimer">重要提醒<span>IMPORTANT NOTES</span></h2>
+      <div class="warn-box">
+        <p>本報告依「投資邏輯」框架建構，內容包含對企業價值、市場估值、技術面之分析判斷，<b>僅供投資邏輯思考之用，並非個別投資建議</b>。實際投資決策請依個人財務狀況、風險承受度與獨立判斷為準。</p>
+      </div>
+
+    </div>
+
+    <footer class="foot" id="sources">
+      <p style="margin-bottom:10px;"><b>資料來源：</b>Lattice SEC 8-K Q3 2026（sec.gov）、Lattice IR 與Business Wire財報新聞稿 FY25、1Q26-3Q26、Finviz/StockStory 財報分析（2026-11）、Stockanalysis.com（2026-12-17 報價、DMA、RSI）、Quiver Quantitative / Benzinga 分析師目標價、Trefis、Unusual Whales、Barchart 股價事件報導、Quartr FY2025 摘要、注：TradingView未授權，未使用</p>
+      <p>分析框架：投資邏輯（企業價值 × 市場估值 × 波段順向 × 投資組合）　|　由 deep-analysis workflow（stock-analysis skill 完整框架）產出　|　最後更新 2026-12-18</p>
+    </footer>
+
+  </div>
+</body>
+
+</html>
