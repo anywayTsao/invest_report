@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QUIK QuickLogic　投資邏輯深度分析</title>
+  <meta property="og:title" content="QUIK QuickLogic　投資邏輯深度分析">
+  <meta property="og:description" content="QuickLogic 營收年增但連三季低於指引、EPS 仍負且依賴單一國防合約，現價高於合理價約 11，暫不投資。">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="QUIK QuickLogic　投資邏輯深度分析">
+  <meta name="twitter:description" content="QuickLogic 營收年增但連三季低於指引、EPS 仍負且依賴單一國防合約，現價高於合理價約 11，暫不投資。">
+  <style>
+    /* ============================================================
+       Design system 沿用 industry-tracker 的 navy/orange 風格
+       （.claude/skills/industry-tracker/resource/report_template.html），
+       只把正文換成 deep-analysis 自己的章節內容。
+       ============================================================ */
+    :root {
+      --navy: #1F3A5F;
+      --navy-d: #15233B;
+      --orange: #E8853B;
+      --text: #1E293B;
+      --text-dim: #64748B;
+      --border: #E2E8F0;
+      --bg: #fff;
+      --paper: #fff;
+      --green: #16A34A;
+      --green-d: #15803D;
+      --green-bg: #F0FDF4;
+      --red: #DC2626;
+      --red-d: #B91C1C;
+      --red-bg: #FEF2F2;
+      --amber: #F59E0B;
+      --amber-d: #92400E;
+      --amber-bg: #FFF8E1;
+      --thead: #EDEEF1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 14px;
+      background: var(--bg);
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 24px auto;
+      background: var(--paper);
+      padding: 0 0 40px;
+    }
+
+    a {
+      color: var(--navy);
+    }
+
+    .banner {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-d) 100%);
+      color: #fff;
+      padding: 36px 44px 30px;
+    }
+
+    .banner .label {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      color: #9DB2CE;
+      font-weight: 700;
+    }
+
+    .banner h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 8px 0 10px;
+      line-height: 1.4;
+    }
+
+    .banner .sub {
+      font-size: 13px;
+      color: #C9D6E8;
+      line-height: 1.8;
+    }
+
+    .banner .badges {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 12px;
+    }
+
+    /* 錨點導覽列 */
+    nav.subnav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--paper);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      padding: 0 44px;
+    }
+
+    nav.subnav a {
+      white-space: nowrap;
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 13px 12px;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav.subnav a:hover {
+      color: var(--navy);
+      border-bottom-color: var(--orange);
+    }
+
+    nav.subnav a.home-link {
+      color: var(--navy);
+      border-right: 1px solid var(--border);
+      margin-right: 6px;
+      padding-right: 16px;
+    }
+
+    nav.subnav a.home-link:hover {
+      color: var(--orange);
+      border-bottom-color: var(--orange);
+    }
+
+    .body-wrap {
+      padding: 32px 44px 0;
+    }
+
+    .exec {
+      background: var(--amber-bg);
+      border-left: 5px solid var(--amber);
+      border-radius: 6px;
+      padding: 20px 26px;
+      margin-bottom: 20px;
+    }
+
+    .exec .exec-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-d);
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .exec p {
+      font-size: 14.5px;
+      line-height: 1.85;
+      color: #1F2937;
+    }
+
+    .exec b {
+      color: var(--amber-d);
+    }
+
+    h2.section {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      border-left: 5px solid var(--navy);
+      padding-left: 14px;
+      margin: 44px 0 18px;
+      scroll-margin-top: 54px;
+    }
+
+    h2.section span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    h3.sub {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy-d);
+      margin: 26px 0 12px;
+    }
+
+    p {
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-bottom: 14px;
+    }
+
+    ul li {
+      margin-bottom: 6px;
+      line-height: 1.7;
+    }
+
+    ul.checklist {
+      list-style: none;
+      padding-left: 2px;
+    }
+
+    ul.checklist li::before {
+      content: "⬜ ";
+      color: var(--text-dim);
+    }
+
+    ul.checklist li.checked::before {
+      content: "✅ ";
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+
+    .card h3.sub:first-child {
+      margin-top: 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 8px 0 20px;
+    }
+
+    .stat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 7px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .stat .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+
+    .stat .v {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-top: 5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 18px;
+      font-size: 12.8px;
+    }
+
+    thead th {
+      background: var(--thead);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td,
+    tr td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    tr th {
+      background: var(--thead);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.current td {
+      background: var(--amber-bg);
+      font-weight: 700;
+      color: var(--amber-d);
+    }
+
+    .tbl-wrap {
+      overflow-x: auto;
+    }
+
+    /* 建議戰略 / 情緒判斷 用色語意膠囊（pos=綠／warn=橘／neg=紅／空字串=中性navy） */
+    .pill {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 14px;
+      background: #F1F5F9;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .pill.pos {
+      background: var(--green-bg);
+      color: var(--green-d);
+      border-color: transparent;
+    }
+
+    .pill.neg {
+      background: var(--red-bg);
+      color: var(--red-d);
+      border-color: transparent;
+    }
+
+    .pill.warn {
+      background: var(--amber-bg);
+      color: var(--amber-d);
+      border-color: transparent;
+    }
+
+    span.g {
+      color: var(--green-d);
+      font-weight: 700;
+    }
+
+    span.r {
+      color: var(--red-d);
+      font-weight: 700;
+    }
+
+    span.w {
+      color: var(--amber-d);
+      font-weight: 700;
+    }
+
+    .warn-box {
+      background: var(--red-bg);
+      border: 1px solid #FECACA;
+      border-left: 4px solid var(--red);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 10px 0 18px;
+      font-size: 13px;
+      line-height: 1.75;
+      color: #7F1D1D;
+    }
+
+    .warn-box b {
+      color: var(--red-d);
+    }
+
+    /* ---- 投資重點快照（簡易分析區塊）專用樣式 ---- */
+    .snap-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .snap-hero .snap-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.5;
+    }
+
+    .snap-hero .snap-desc {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-top: 4px;
+      line-height: 1.7;
+    }
+
+    .snap-eps {
+      text-align: right;
+    }
+
+    .snap-eps .v {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .snap-eps .v.pos {
+      color: var(--green-d);
+    }
+
+    .snap-eps .v.neg {
+      color: var(--red-d);
+    }
+
+    .snap-eps .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    .snap-hist {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 8px 0 20px;
+    }
+
+    .kpi {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid #94A3B8;
+      border-radius: 7px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .kpi.pos {
+      border-top-color: var(--green);
+    }
+
+    .kpi.neg {
+      border-top-color: var(--red);
+    }
+
+    .kpi.warn {
+      border-top-color: var(--amber);
+    }
+
+    .kpi .v {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .kpi .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.5;
+      margin-top: 5px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 8px 0 20px;
+    }
+
+    .pillar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+
+    .pillar .ptype {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--orange);
+    }
+
+    .pillar .ptitle {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 4px 0;
+    }
+
+    .pillar .pkey {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .pillar ul {
+      padding-left: 18px;
+      margin-bottom: 0;
+      font-size: 12.8px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-d);
+      background: var(--amber-bg);
+      padding: 1px 8px;
+      border-radius: 10px;
+      margin-left: 6px;
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: -8px;
+    }
+
+    @media (max-width: 900px) {
+
+      .kpis,
+      .pillars {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .kpis,
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+
+      .snap-eps {
+        text-align: left;
+      }
+    }
+
+    footer.foot {
+      margin-top: 40px;
+      padding: 20px 44px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.8;
+      scroll-margin-top: 54px;
+    }
+
+    @media (max-width: 900px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .banner,
+      .body-wrap {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      nav.subnav {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      footer.foot {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      table {
+        font-size: 11.5px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .page {
+        margin: 0;
+        max-width: 100%;
+      }
+
+      nav.subnav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <div class="banner">
+      <div class="label">DEEP ANALYSIS · 深度分析</div>
+      <h1>QUIK QuickLogic — 投資邏輯深度分析</h1>
+      <div class="sub">當前股價：13.04（2026-12-18 收盤） USD　|　當前 PE：N/A（虧損）；P/S 約 12.6x（TTM 營收約 19.4 百萬美元）　|　52 週區間：5.86 – 24.33</div>
+      <div class="badges">
+        <span class="badge">分析日期 2026-12-19</span>
+        <span class="badge">框架：五大商業邏輯＋PE/PEG＋生命週期＋VCP＋凱利</span>
+        <span class="badge">目前階段：2 空多轉折</span>
+        <span class="badge">建議戰略：現金為王</span>
+      </div>
+    </div>
+
+    <nav class="subnav">
+      <a class="home-link" href="../index.html">← 回首頁</a>
+      <a href="#summary">結論摘要</a>
+      <a href="#snapshot">投資重點快照</a>
+      <a href="#enterprise">企業價值</a>
+      <a href="#valuation">市場估值</a>
+      <a href="#lifecycle">生命週期</a>
+      <a href="#vcp">VCP進出場</a>
+      <a href="#portfolio">投資組合</a>
+      <a href="#watch">後續觀測</a>
+      <a href="#disclaimer">重要提醒</a>
+      <a href="#sources">資料來源</a>
+    </nav>
+
+    <div class="body-wrap">
+
+      <!-- ============ 結論摘要 ============ -->
+      <h2 class="section" id="summary">結論摘要<span>SUMMARY</span></h2>
+      <div class="exec">
+        <div class="exec-label">EXECUTIVE SUMMARY · 一句話總結</div>
+        <p>QuickLogic營收年增但連續三季低於指引、EPS仍負且依賴單一國防合約，股價13.04已高於合理價約11，暫不投資，待Q4達標驗證。</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="l">企業價值</div><div class="v">平庸</div></div>
+        <div class="stat"><div class="l">市場估值</div><div class="v">偏高</div></div>
+        <div class="stat"><div class="l">股價階段</div><div class="v">2 空多轉折</div></div>
+        <div class="stat"><div class="l">建議倉位</div><div class="v">暫不投資（觀察倉0至2%）</div></div>
+      </div>
+
+      <div class="card">
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>維度</th><th>結論</th><th>信心度</th></tr>
+            <tr><td>企業價值</td><td>平庸</td><td>低</td></tr>
+            <tr><td>市場估值</td><td>偏高（PEG ≈ 不適用（EPS為負））</td><td>低</td></tr>
+            <tr><td>股價階段</td><td>2 空多轉折</td><td>低</td></tr>
+            <tr><td>建議戰略</td><td><span class="pill neg">現金為王</span></td><td>—</td></tr>
+            <tr><td>建議倉位</td><td>暫不投資（觀察倉0至2%）</td><td>—</td></tr>
+          </table>
+        </div>
+        <h3 class="sub">主要風險</h3>
+        <ul><li>營收約三分之二來自單一美國政府RadPro計畫，合約延遲即衝擊</li><li>連續三季營收低於指引中點，全年毛利率指引約57%遠未達成</li><li>現金僅19.2百萬美元，持續虧損下需再增資造成稀釋</li></ul>
+        <h3 class="sub">主要催化劑</h3>
+        <ul><li>Q4營收指引8百萬美元（±10%）達成並轉非GAAP獲利</li><li>RadPro storefront裝置2027年需求與2027年下半年量產</li><li>Intel 18A-P eFPGA約1百萬美元合約與車用工業設計案</li></ul>
+      </div>
+
+      <!-- ============ 投資重點快照（原「簡易分析」報告的全部內容） ============ -->
+      <h2 class="section" id="snapshot">投資重點快照<span>SNAPSHOT · 簡易分析完整內容</span></h2>
+
+      <div class="card">
+        <div class="snap-hero">
+          <div>
+            <div class="snap-title">QuickLogic · 抗輻射FPGA與eFPGA硬IP · 國防本土供應鏈題材</div>
+            <div class="snap-desc">半導體（FPGA）· 新產品79%（RadPro與eFPGA IP）、成熟產品21% · 美國國防部／車用工業SoC · 成長初期</div>
+          </div>
+          <div class="snap-eps">
+            <div class="v neg">-0.91</div>
+            <div class="l">FY2025 EPS（USD）· 截至 2026-12-19</div>
+          </div>
+        </div>
+        <div class="snap-hist">FY2024 EPS -0.26｜Q3 FY26 EPS -0.12｜FY2025 營收 -29.9%（13.77 對 19.65）</div>
+      </div>
+
+      <div class="exec">
+        <div class="exec-label">THESIS · 核心論述</div>
+        <p>QuickLogic是<b>小型FPGA公司</b>，靠美國國防RadPro抗輻射計畫與eFPGA授權轉型，9M2026營收15.7百萬美元<span class='g'>年增56%</span>、毛利率回升至39.4%。核心張力在於<span class='r'>EPS仍負、連三季低於指引、單一合約集中</span>；成敗關鍵是Q4達8百萬美元與2027年storefront放量。管理層指引可信度偏低。</p>
+      </div>
+
+      <div class="kpis"><div class="kpi warn"><div class="v">5.14</div><div class="l">Q3營收（百萬美元）<br>年增153%</div></div><div class="kpi warn"><div class="v">37.4%</div><div class="l">Q3 GAAP毛利率<br>低於Q2的43.9%</div></div><div class="kpi neg"><div class="v">-0.12</div><div class="l">Q3 GAAP EPS<br>前9個月-0.29</div></div><div class="kpi"><div class="v">19.2</div><div class="l">現金（百萬美元）<br>循環信貸5.0</div></div><div class="kpi pos"><div class="v">8.0</div><div class="l">Q4營收指引<br>±10%</div></div><div class="kpi neg"><div class="v">12.6x</div><div class="l">P/S（TTM）<br>市值約245百萬</div></div></div>
+
+      <h3 class="sub">KEY SWING FACTORS · 三大支柱</h3>
+      <div class="pillars"><div class="pillar"><div class="ptype">GROWTH</div><div class="ptitle">成長動能</div><div class="pkey">新產品Q3營收4.0百萬美元，年增324%</div><ul><li>RadPro合約上限約89百萬美元，Q3貢獻約3.4至3.5百萬美元</li><li>Q4指引8百萬美元，FY2026營收約23.7百萬美元（年增約72%）</li><li>2027年依賴storefront裝置與eFPGA車用工業設計案，無量化指引</li></ul></div><div class="pillar"><div class="ptype">MOAT</div><div class="ptitle">護城河</div><div class="pkey">美國本土製造的抗輻射FPGA（公司自稱唯一來源）</div><ul><li>GlobalFoundries 12LP製程與國防資格認證形成進入門檻</li><li>eFPGA硬IP一旦設計導入，轉換成本高</li><li>規模小，護城河窄且集中於單一客戶類型</li></ul></div><div class="pillar"><div class="ptype">RISK</div><div class="ptitle">風險</div><div class="pkey">連三季低於指引，EPS仍負</div><ul><li>全年非GAAP毛利率指引約57%，前9個月僅42.5%</li><li>現金19.2百萬美元，股數一年增約8%</li><li>營收為里程碑認列，季度波動大</li></ul></div></div>
+
+      <div class="card">
+        <h3 class="sub">損益軌跡 （2023–2025 與 26Q3；營收單位：百萬美元）</h3>
+        <div class="tbl-wrap"><table><tr><th>項目</th><th>2023</th><th>2024</th><th>2025</th><th>26Q3</th></tr><tr><td>營收(百萬美元)</td><td>21.2</td><td>19.7</td><td>13.8</td><td>5.1</td></tr><tr><td>毛利率</td><td>N/A</td><td>61.5%</td><td>22.0%</td><td>37.4%</td></tr><tr><td>營益率</td><td>N/A</td><td>-12.8%</td><td>-86.5%</td><td>-41.2%</td></tr><tr><td>EPS(USD)</td><td>-0.02</td><td>-0.26</td><td>-0.91</td><td>-0.12</td></tr><tr><td>ROE</td><td>N/A</td><td>N/A</td><td>約-63%</td><td>—</td></tr></table></div>
+        <p class="note">2023營收為季度加總推估、EPS由淨損0.3百萬美元估算；2025含停業單位損失2.5百萬美元；單一來源IR與SEC，未做雙來源比對（美股以SEC為準）。</p>
+        <h3 class="sub">近 5 季損益</h3>
+        <div class="tbl-wrap"><table><tr><th>季別</th><th>營收(百萬美元)</th><th>毛利率</th><th>EPS(USD)</th></tr><tr><td>25Q3</td><td>2.0</td><td>-23.3%</td><td>-0.24</td></tr><tr><td>25Q4</td><td>3.7</td><td>18.1%</td><td>-0.35</td></tr><tr><td>26Q1</td><td>5.1</td><td>36.5%</td><td>約-0.12</td></tr><tr><td>26Q2</td><td>5.5</td><td>43.9%</td><td>-0.05</td></tr><tr><td>26Q3</td><td>5.1</td><td>37.4%</td><td>-0.12</td></tr></table></div>
+        <p class="note">26Q1 EPS由9M累計-0.29減Q2與Q3推算；Q2含0.95百萬美元應付款清償利得。</p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">KEY WATCH 關鍵觀察點</h3>
+        <ul><li>Q3營收5.14百萬美元低於分析師預估5.51百萬美元，且為連續第三次低於指引中點</li><li>前9個月GAAP毛利率39.4%，遠低於全年非GAAP約57%的指引</li><li>Q4營收指引8百萬美元（±10%），需較Q3成長約56%才能達成FY2026成長70至80%</li><li>營業損失Q3為2.1百萬美元，非GAAP營業費用約3.3百萬美元，損益兩平約需季營收8至9百萬美元</li><li>近3場財報指引達成率約1/4（Q2毛利率達標；Q1、Q3營收與全年毛利率未達）；管理層可信度：中低</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">催化劑 CATALYSTS</h3>
+        <ul><li>Q4營收達8百萬美元並實現非GAAP獲利<span class="tag">（待驗證）</span></li><li>Intel 18A-P eFPGA約1百萬美元合約於Q4認列<span class="tag">（進行中）</span></li><li>RadPro storefront裝置需求2027年起，量產可能2027年下半年<span class="tag">（醞釀中）</span></li><li>車用與工業eFPGA硬IP設計案（六位數美元）<span class="tag">（進行中）</span></li><li>RadPro合約上限擴至約89百萬美元<span class="tag">（已兌現）</span></li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">主要風險 KEY RISKS</h3>
+        <ul><li>單一政府計畫約占Q3營收三分之二（3.4至3.5百萬美元），延遲影響大</li><li>連三季低於指引中點，指引可信度受損</li><li>現金19.2百萬美元，近年靠增資，股數一年增約8%</li><li>GAAP仍虧損，Q3營業損失2.1百萬美元</li><li>股價波動大：52週區間5.86至24.33，6個月高點回檔約46%</li><li>估值P/S約12.6x，對照營收規模偏高</li></ul>
+        <p class="note">估值提醒：EPS為負，PE無意義；以P/S替代，合理價約11，現價13.04偏高，屬低信心估計。｜ 生命週期：產業為成長初期（抗輻射FPGA與eFPGA利基）；公司仍在由研發撥款轉向產品營收的轉型；股價為空多轉折階段（200DMA上揚，收盤約等於150與200DMA）。</p>
+      </div>
+
+      <!-- ============ 企業價值分析（五大商業邏輯） ============ -->
+      <h2 class="section" id="enterprise">企業價值分析<span>FIVE-PILLAR BUSINESS LOGIC</span></h2>
+
+      <div class="card">
+        <h3 class="sub">1.1 經營團隊</h3>
+        <ul>
+          <li><b>資訊透明度：</b>季報附非GAAP對照與新產品/成熟產品拆分，並主動說明Q3營收低於指引中點是因後續合約談判擴大納入storefront條款；但RadPro約占Q3營收3.4至3.5百萬美元的客戶集中度需由外部分析補充。</li>
+          <li><b>言行一致性：</b>言行一致性偏弱：連續三季營收低於指引中點；全年非GAAP毛利率指引約57%，前9個月實際42.5%；FY2026營收成長70至80%指引靠Q4 8百萬美元（±10%）才勉強落在低標。</li>
+          <li><b>資本配置：</b>以增資（股數由17.29百萬增至18.75百萬股、APIC增加約12.8百萬美元）支應營運並將循環信貸由15降至5百萬美元，資本全投入本業與抗輻射FPGA研發；無股利與庫藏股，股權稀釋是成長代價。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.2 產業趨勢</h3>
+        <ul>
+          <li><b>產業生命週期：</b>成長初期：eFPGA IP、抗輻射FPGA屬國防與太空利基市場，受美國本土供應鏈政策驅動，仍在導入至放量交界，營收高度依賴單一政府合約。</li>
+          <li><b>市場規模：</b>TAM 嵌入式FPGA與FPGA整體市場為數十億美元級；抗輻射FPGA屬其中小型利基（未取得可核實的單一數字，不硬填） ／ SAM 美國國防工業基礎的抗輻射FPGA與eFPGA硬IP授權（RadPro總合約上限約89百萬美元，為已知最具體的可觸及規模） ／ SOM 近期可見營收：FY2026約23.7百萬美元（9M 15.7加Q4指引8）；2027年取決於RadPro storefront與eFPGA設計案</li>
+          <li><b>競爭格局：</b>通用FPGA由AMD(Xilinx)、Intel(Altera)、Lattice、Microchip主導；eFPGA對手有Achronix、Flex Logix系；抗輻射市場有Microchip、AMD。QuickLogic自稱是唯一美國製造且涵蓋完整抗輻射等級的來源（公司自述，未見獨立比較）。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.3 商業模式</h3>
+        <ul>
+          <li><b>價值主張：</b>提供美國本土(GlobalFoundries 12LP)製造的抗輻射FPGA及可嵌入客戶SoC的eFPGA硬IP，滿足國防供應鏈安全與客製化需求。</li>
+          <li><b>目標客群與通路：</b>美國國防部及國防工業基礎承包商（透過RadPro計畫），車用與工業SoC客戶（eFPGA IP授權），透過直接銷售與設計導入。</li>
+        </ul>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>含金量指標</th><th>數值</th></tr>
+            <tr><td>營業利益率</td><td>-41.2%（Q3 FY2026：營業損失2.116百萬美元／營收5.138百萬美元）（含金量 很低）</td></tr>
+            <tr><td>營業現金流／稅後淨利</td><td>未取得；9M2026淨損5.3百萬美元，現金僅增0.4百萬美元且靠約12.8百萬美元增資還債，推估營業現金流為負</td></tr>
+            <tr><td>資本支出／營收</td><td>未取得（物業設備淨額由18.2降至16.2百萬美元，無明顯擴產）</td></tr>
+            <tr><td>現金循環天數</td><td>未取得；應收帳款1.03百萬美元，存貨0.94百萬美元，規模極小</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.4 競爭優勢</h3>
+        <ul>
+          <li><b>類型：</b>特許（國防合約與資格認證）/ 轉換成本（設計導入）/ 專利</li>
+          <li><b>強度與期間：</b>護城河窄且集中：優勢在美國本土抗輻射FPGA資格與長週期國防專案，期間可能3至5年，但營收約三分之二來自單一政府計畫，且公司規模小、現金僅19.2百萬美元。</li>
+          <li><b>ROE 軌跡：</b>長期為負：FY2025淨損14.8百萬美元，平均權益約23.7百萬美元，ROE約-63%；累積虧損329.5百萬美元，無保留盈餘可言。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.5 成長動能</h3>
+        <ul>
+          <li><b>營收驅動：</b>新產品（RadPro與eFPGA授權）占Q3營收79%（4.0百萬美元，年增324%），成熟產品1.1百萬美元；北美占85%。營收為里程碑認列的合約收入，非銷量乘ASP，波動大。</li>
+          <li><b>毛利率改善動能：</b>毛利率由FY2025的22.0%回升至9M2026的39.4%（非GAAP 42.5%），驅動來自高毛利IP授權占比與政府合約組合；但Q3回落至37.4%，且全年約57%指引遠未達成。</li>
+          <li><b>EPS 三大引擎：</b>EPS仍為負：近4季合計約-0.64美元；股東權益29.98百萬美元；流通股18.75百萬股，年增約8%，稀釋抵銷虧損收斂。轉盈取決於營收規模（損益兩平約需Q營收8至9百萬美元以上）。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.6 經營假設（三情境）</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>情境</th><th>未來 3 年 EPS CAGR</th><th>對應企業價值</th></tr>
+            <tr><td>悲觀</td><td>不適用（EPS為負），3年內仍虧損，每年約-0.3至-0.5美元</td><td>RadPro延遲或預算削減，營收停在20百萬美元上下，需再增資，企業價值弱勢</td></tr>
+            <tr><td>高機率</td><td>不適用（EPS為負），預估FY2028前後轉正，約0.0至0.2美元</td><td>營收2027年約33至38百萬美元、毛利率50%上下，轉盈但體質平庸，企業價值平庸</td></tr>
+            <tr><td>樂觀</td><td>不適用（EPS為負），FY2028 EPS約0.5至0.8美元</td><td>storefront量產與eFPGA車用導入使營收2028年達60百萬美元以上，企業價值優質（機率低）</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ 市場估值（PEG / PE） ============ -->
+      <h2 class="section" id="valuation">市場估值<span>PEG / PE VALUATION</span></h2>
+
+      <div class="card">
+        <h3 class="sub">2.1 估值現況</h3>
+        <ul>
+          <li>近 4 季 EPS：-0.64 USD（Q4 FY25至Q3 FY26 GAAP合計）</li>
+          <li>預估 G（未來 3–5 年 EPS CAGR）：不適用（EPS為負）；營收2026至2028年CAGR約40%（推估） — 依據：EPS為負無法算CAGR；以營收推估：FY2026約23.7百萬（Q4指引8百萬）、2027年約35百萬（RadPro storefront、eFPGA設計案），公司未給2027量化指引，屬分析師自行推估。</li>
+          <li><b>靜態 PE：</b>N/A（虧損）</li>
+          <li><b>動態 PE：</b>N/A（FY2027最樂觀情境才轉正）</li>
+          <li><b>PEG：</b>不適用（EPS為負）</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.2 PEG 區間對照</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>市場情緒</th><th>PEG 區間</th><th>目前是否符合</th></tr>
+            <tr><td>貪婪興奮</td><td>1.5–2.0</td><td></td></tr><tr><td>樂觀開心</td><td>1.2–1.5</td><td></td></tr><tr class="current"><td>過渡階段</td><td>0.8–1.2</td><td>✓</td></tr><tr><td>悲觀失望</td><td>0.6–0.8</td><td></td></tr><tr><td>恐懼絕望</td><td>0.4–0.6</td><td></td></tr>
+          </table>
+        </div>
+        <p>→ <b>市場情緒判斷：</b><span class="pill">過渡階段</span></p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.3 PE 預估區間</h3>
+        <ul>
+          <li>合理 PE 區間：以P/S替代：4x – 以P/S替代：10x（FY2027營收推估）</li>
+          <li>對應股價區間：7 – 16</li>
+          <li>便宜價：約7（P/S 4x FY2027推估，約等於近期低點7.34）　|　合理價：約11　|　偏高價：約16　|　昂貴價：22以上（接近52週高點24.33）</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.4 安全邊際三層級</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>層級</th><th>評估</th></tr>
+            <tr><td>市場估值 MOS</td><td>約-16%（合理價11相對13.04）</td></tr>
+            <tr><td>企業價值 MOS</td><td>約-5%至+20%（視情境，未來企業價值約12至16，無明確安全邊際）</td></tr>
+            <tr><td>投資組合 MOS</td><td>不建議核心倉；至多觀察倉位0至2%</td></tr>
+          </table>
+        </div>
+      </div>
+
+      
+
+      <!-- ============ 股價生命週期定位 ============ -->
+      <h2 class="section" id="lifecycle">股價生命週期定位<span>SWING LIFECYCLE STAGE</span></h2>
+
+      <div class="card">
+        <h3 class="sub">3.1 技術面快照</h3>
+        <ul>
+          <li>股價 vs 50 / 150 / 200 DMA：收盤13.04；50DMA 9.48（+37.6%）／150DMA 13.07（-0.2%）／200DMA 12.95（+0.7%）</li>
+          <li>200 DMA 趨勢：上揚</li>
+          <li>近 6 個月波段高低點：盤整</li>
+          <li>量價型態：量增價漲/量縮價跌（10日均量為50日均量1.28倍，相對量0.46）</li>
+          <li>股價乖離（季線）：+33.3%（相對60MA 9.78）</li>
+          <li>是否出現特定型態：無</li>
+        </ul>
+        <p class="note"><b>TradingView 實測數據</b>（NASDAQ:QUIK｜截至 2026-12-18 收盤）</p><ul><li>距歷史新高：-97.9%</li><li>52週位置：距高點 -46.4%，距低點 +122.5%</li><li>均線：50DMA 9.48（+37.6%）／150DMA 13.07（-0.2%）／200DMA 12.95（+0.7%）</li><li>200DMA 斜率：+1.8%（上揚）</li><li>趨勢模板通過：4/7（未通過：收盤高於150與200DMA；50DMA高於150與200DMA；收盤在52週高點25%以內）</li><li>RSI 69.1、ADX 21.3</li><li>10日相對量：0.46</li></ul><p class="note">資料來源：TradingView；價格僅還原分割不還原股利；資料依TradingView方案可能延遲；K線已通過完整性核對；currentPrice取2026-12-18收盤；歷史高點626.5為反向分割調整後數值</p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">3.2 階段判定</h3>
+        <p>→ <b>目前處於：</b><span class="pill">2 空多轉折</span></p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">3.3 主要風險識別</h3>
+        <ul>
+          <li>永久虧損風險：高</li>
+          <li>錯失機會風險：中</li>
+        </ul>
+      </div>
+
+      <!-- ============ VCP 型態與進出場 ============ -->
+      <h2 class="section" id="vcp">VCP 型態與進出場<span>VCP PATTERN &amp; ENTRY/EXIT</span></h2>
+      <div class="card">
+        <p>目前處於「2 空多轉折」，非多頭底部/上漲階段，VCP 型態分析暫不適用。</p>
+      </div>
+
+      <!-- ============ 投資組合建議（凱利公式） ============ -->
+      <h2 class="section" id="portfolio">投資組合建議<span>KELLY POSITION SIZING</span></h2>
+
+      <div class="card">
+        <h3 class="sub">5.1 倉位定位</h3>
+        <ul>
+          <li><b>類型：</b>暫不投資</li>
+          <li><b>建議週期：</b>不適合（待財報驗證後再評估）</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">5.2 下注比重（金字塔分批）</h3>
+        <ul>
+          <li>估計勝率：40%</li>
+          <li>估計賠率：約2比1</li>
+          <li>1/4 凱利公式下的最大下注比重：2.5%</li>
+          <li><b>目前建議買入：</b>0%（現價偏高於合理價約11；等Q4營收達8百萬美元且回測200DMA 12.9不破，或回落至便宜價7附近再評估）</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">5.3 預先設定的賣出條件</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>賣出理由</th><th>觸發條件</th></tr>
+            <tr><td>錯判買進理由</td><td>Q4營收低於7.2百萬美元（指引下限）或RadPro後續合約未簽，國防營收成長論點不成立</td></tr><tr><td>買進理由消失</td><td>毛利率連續兩季低於35%，或RadPro營收占比降且無新客戶補上</td></tr><tr><td>市場估值過高</td><td>股價高於16（約P/S 10x FY2027推估）而EPS仍為負</td></tr><tr><td>機會成本過高</td><td>有確定性更高、PEG低於1的標的時，換出此高風險小型股</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ 後續觀測重點 ============ -->
+      <h2 class="section" id="watch">後續觀測重點<span>FORWARD WATCHLIST</span></h2>
+
+      <div class="card">
+        <h3 class="sub">質化催化劑</h3>
+        <ul><li>RadPro總合約上限擴至約89百萬美元的新一期撥款</li><li>eFPGA硬IP新增車用或工業設計案與Chiplet計畫進展</li><li>新任CFO James Sullivan就任後的財務紀律與指引準確度</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">量化催化劑</h3>
+        <ul>
+          <li>下次法說會：待公告（預期2027年3月初，去年為3月3日）</li>
+          <li>下次財報公布：待公告（FY2025年報為2026年3月3日，預期2027年3月初）</li>
+        </ul>
+        <p><b>關鍵觀測指標：</b></p>
+        <ul><li>季營收是否達8百萬美元</li><li>GAAP毛利率是否回到40%以上</li><li>RadPro營收占比</li><li>現金餘額與是否增資</li><li>股數稀釋率</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">觸發重新評估的條件</h3>
+        <ul><li>股價站穩200DMA 12.95以上且Q4營收不低於7.2百萬美元</li><li>回落至7至8（便宜價）且基本面未惡化</li><li>2027年給出量化營收與毛利率指引</li><li>宣布大額增資或RadPro合約被削減</li></ul>
+      </div>
+
+      <!-- ============ 重要提醒 ============ -->
+      <h2 class="section" id="disclaimer">重要提醒<span>IMPORTANT NOTES</span></h2>
+      <div class="warn-box">
+        <p>本報告依「投資邏輯」框架建構，內容包含對企業價值、市場估值、技術面之分析判斷，<b>僅供投資邏輯思考之用，並非個別投資建議</b>。實際投資決策請依個人財務狀況、風險承受度與獨立判斷為準。</p>
+      </div>
+
+    </div>
+
+    <footer class="foot" id="sources">
+      <p style="margin-bottom:10px;"><b>資料來源：</b>QuickLogic IR（ir.quicklogic.com）Q1至Q4財報新聞稿、trivano.com Q3 FY2026財報表格轉載、Nasdaq／MarketBeat／Barchart／Finviz 財報電話會議摘要、SEC EDGAR 8-K／10-K、Benzinga、StockAnalysis、Investing.com 分析師共識（來源互相矛盾，僅供參考）、TradingView（日K，tv_technicals.py計算）</p>
+      <p>分析框架：投資邏輯（企業價值 × 市場估值 × 波段順向 × 投資組合）　|　由 deep-analysis workflow（stock-analysis skill 完整框架）產出　|　最後更新 2026-12-19</p>
+    </footer>
+
+  </div>
+</body>
+
+</html>
