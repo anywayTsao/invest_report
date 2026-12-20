@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6414 樺漢　投資邏輯深度分析</title>
+  <meta property="og:title" content="6414 樺漢　投資邏輯深度分析">
+  <meta property="og:description" content="樺漢：樺漢營收與訂單高成長(在手訂單逾2,800億)，但毛利率19.5%、負債比約65%與CB稀釋限制EPS彈性；股價仍在空頭底部、PEG約0.86屬合理，框架推演僅適合試單倉，非投資建議。">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="6414 樺漢　投資邏輯深度分析">
+  <meta name="twitter:description" content="樺漢：樺漢營收與訂單高成長(在手訂單逾2,800億)，但毛利率19.5%、負債比約65%與CB稀釋限制EPS彈性；股價仍在空頭底部、PEG約0.86屬合理，框架推演僅適合試單倉，非投資建議。">
+  <style>
+    /* ============================================================
+       Design system 沿用 industry-tracker 的 navy/orange 風格
+       （.claude/skills/industry-tracker/resource/report_template.html），
+       只把正文換成 deep-analysis 自己的章節內容。
+       ============================================================ */
+    :root {
+      --navy: #1F3A5F;
+      --navy-d: #15233B;
+      --orange: #E8853B;
+      --text: #1E293B;
+      --text-dim: #64748B;
+      --border: #E2E8F0;
+      --bg: #fff;
+      --paper: #fff;
+      --green: #16A34A;
+      --green-d: #15803D;
+      --green-bg: #F0FDF4;
+      --red: #DC2626;
+      --red-d: #B91C1C;
+      --red-bg: #FEF2F2;
+      --amber: #F59E0B;
+      --amber-d: #92400E;
+      --amber-bg: #FFF8E1;
+      --thead: #EDEEF1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 14px;
+      background: var(--bg);
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 24px auto;
+      background: var(--paper);
+      padding: 0 0 40px;
+    }
+
+    a {
+      color: var(--navy);
+    }
+
+    .banner {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-d) 100%);
+      color: #fff;
+      padding: 36px 44px 30px;
+    }
+
+    .banner .label {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      color: #9DB2CE;
+      font-weight: 700;
+    }
+
+    .banner h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 8px 0 10px;
+      line-height: 1.4;
+    }
+
+    .banner .sub {
+      font-size: 13px;
+      color: #C9D6E8;
+      line-height: 1.8;
+    }
+
+    .banner .badges {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 12px;
+    }
+
+    /* 錨點導覽列 */
+    nav.subnav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--paper);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      padding: 0 44px;
+    }
+
+    nav.subnav a {
+      white-space: nowrap;
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 13px 12px;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav.subnav a:hover {
+      color: var(--navy);
+      border-bottom-color: var(--orange);
+    }
+
+    nav.subnav a.home-link {
+      color: var(--navy);
+      border-right: 1px solid var(--border);
+      margin-right: 6px;
+      padding-right: 16px;
+    }
+
+    nav.subnav a.home-link:hover {
+      color: var(--orange);
+      border-bottom-color: var(--orange);
+    }
+
+    .body-wrap {
+      padding: 32px 44px 0;
+    }
+
+    .exec {
+      background: var(--amber-bg);
+      border-left: 5px solid var(--amber);
+      border-radius: 6px;
+      padding: 20px 26px;
+      margin-bottom: 20px;
+    }
+
+    .exec .exec-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-d);
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .exec p {
+      font-size: 14.5px;
+      line-height: 1.85;
+      color: #1F2937;
+    }
+
+    .exec b {
+      color: var(--amber-d);
+    }
+
+    h2.section {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      border-left: 5px solid var(--navy);
+      padding-left: 14px;
+      margin: 44px 0 18px;
+      scroll-margin-top: 54px;
+    }
+
+    h2.section span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    h3.sub {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy-d);
+      margin: 26px 0 12px;
+    }
+
+    p {
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-bottom: 14px;
+    }
+
+    ul li {
+      margin-bottom: 6px;
+      line-height: 1.7;
+    }
+
+    ul.checklist {
+      list-style: none;
+      padding-left: 2px;
+    }
+
+    ul.checklist li::before {
+      content: "⬜ ";
+      color: var(--text-dim);
+    }
+
+    ul.checklist li.checked::before {
+      content: "✅ ";
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+
+    .card h3.sub:first-child {
+      margin-top: 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 8px 0 20px;
+    }
+
+    .stat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 7px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .stat .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+
+    .stat .v {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-top: 5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 18px;
+      font-size: 12.8px;
+    }
+
+    thead th {
+      background: var(--thead);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td,
+    tr td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    tr th {
+      background: var(--thead);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.current td {
+      background: var(--amber-bg);
+      font-weight: 700;
+      color: var(--amber-d);
+    }
+
+    .tbl-wrap {
+      overflow-x: auto;
+    }
+
+    /* 建議戰略 / 情緒判斷 用色語意膠囊（pos=綠／warn=橘／neg=紅／空字串=中性navy） */
+    .pill {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 14px;
+      background: #F1F5F9;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .pill.pos {
+      background: var(--green-bg);
+      color: var(--green-d);
+      border-color: transparent;
+    }
+
+    .pill.neg {
+      background: var(--red-bg);
+      color: var(--red-d);
+      border-color: transparent;
+    }
+
+    .pill.warn {
+      background: var(--amber-bg);
+      color: var(--amber-d);
+      border-color: transparent;
+    }
+
+    span.g {
+      color: var(--green-d);
+      font-weight: 700;
+    }
+
+    span.r {
+      color: var(--red-d);
+      font-weight: 700;
+    }
+
+    span.w {
+      color: var(--amber-d);
+      font-weight: 700;
+    }
+
+    .warn-box {
+      background: var(--red-bg);
+      border: 1px solid #FECACA;
+      border-left: 4px solid var(--red);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 10px 0 18px;
+      font-size: 13px;
+      line-height: 1.75;
+      color: #7F1D1D;
+    }
+
+    .warn-box b {
+      color: var(--red-d);
+    }
+
+    /* ---- 投資重點快照（簡易分析區塊）專用樣式 ---- */
+    .snap-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .snap-hero .snap-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.5;
+    }
+
+    .snap-hero .snap-desc {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-top: 4px;
+      line-height: 1.7;
+    }
+
+    .snap-eps {
+      text-align: right;
+    }
+
+    .snap-eps .v {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .snap-eps .v.pos {
+      color: var(--green-d);
+    }
+
+    .snap-eps .v.neg {
+      color: var(--red-d);
+    }
+
+    .snap-eps .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    .snap-hist {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 8px 0 20px;
+    }
+
+    .kpi {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid #94A3B8;
+      border-radius: 7px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .kpi.pos {
+      border-top-color: var(--green);
+    }
+
+    .kpi.neg {
+      border-top-color: var(--red);
+    }
+
+    .kpi.warn {
+      border-top-color: var(--amber);
+    }
+
+    .kpi .v {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .kpi .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.5;
+      margin-top: 5px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 8px 0 20px;
+    }
+
+    .pillar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+
+    .pillar .ptype {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--orange);
+    }
+
+    .pillar .ptitle {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 4px 0;
+    }
+
+    .pillar .pkey {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .pillar ul {
+      padding-left: 18px;
+      margin-bottom: 0;
+      font-size: 12.8px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-d);
+      background: var(--amber-bg);
+      padding: 1px 8px;
+      border-radius: 10px;
+      margin-left: 6px;
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: -8px;
+    }
+
+    @media (max-width: 900px) {
+
+      .kpis,
+      .pillars {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .kpis,
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+
+      .snap-eps {
+        text-align: left;
+      }
+    }
+
+    footer.foot {
+      margin-top: 40px;
+      padding: 20px 44px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.8;
+      scroll-margin-top: 54px;
+    }
+
+    @media (max-width: 900px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .banner,
+      .body-wrap {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      nav.subnav {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      footer.foot {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      table {
+        font-size: 11.5px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .page {
+        margin: 0;
+        max-width: 100%;
+      }
+
+      nav.subnav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <div class="banner">
+      <div class="label">DEEP ANALYSIS · 深度分析</div>
+      <h1>6414 樺漢 — 投資邏輯深度分析</h1>
+      <div class="sub">當前股價：341.5 TWD　|　當前 PE：12.9x（靜態，LTM EPS 約26.4）　|　52 週區間：256（2026-03-09） – 522（2026-07-24）</div>
+      <div class="badges">
+        <span class="badge">分析日期 2026-12-21</span>
+        <span class="badge">框架：五大商業邏輯＋PE/PEG＋生命週期＋VCP＋凱利</span>
+        <span class="badge">目前階段：1 空頭底部</span>
+        <span class="badge">建議戰略：分批進場</span>
+      </div>
+    </div>
+
+    <nav class="subnav">
+      <a class="home-link" href="../index.html">← 回首頁</a>
+      <a href="#summary">結論摘要</a>
+      <a href="#snapshot">投資重點快照</a>
+      <a href="#enterprise">企業價值</a>
+      <a href="#valuation">市場估值</a>
+      <a href="#lifecycle">生命週期</a>
+      <a href="#vcp">VCP進出場</a>
+      <a href="#portfolio">投資組合</a>
+      <a href="#watch">後續觀測</a>
+      <a href="#disclaimer">重要提醒</a>
+      <a href="#sources">資料來源</a>
+    </nav>
+
+    <div class="body-wrap">
+
+      <!-- ============ 結論摘要 ============ -->
+      <h2 class="section" id="summary">結論摘要<span>SUMMARY</span></h2>
+      <div class="exec">
+        <div class="exec-label">EXECUTIVE SUMMARY · 一句話總結</div>
+        <p>（資料不足：營業現金流、資本支出、現金循環天數、2023-2024年ROE、2026Q3營益率未取得；Goodinfo回傳403無法雙來源比對，改以法說與財報報導互證；AlphaMemo逐字稿查詢失敗(HTTP 401)，法說指引取自媒體報導。）樺漢營收與訂單高成長(在手訂單逾2,800億)，但毛利率19.5%、負債比約65%與CB稀釋限制EPS彈性；股價仍在空頭底部、PEG約0.86屬合理，框架推演僅適合試單倉，非投資建議。</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="l">企業價值</div><div class="v">平庸</div></div>
+        <div class="stat"><div class="l">市場估值</div><div class="v">合理</div></div>
+        <div class="stat"><div class="l">股價階段</div><div class="v">1 空頭底部</div></div>
+        <div class="stat"><div class="l">建議倉位</div><div class="v">試單倉 2%</div></div>
+      </div>
+
+      <div class="card">
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>維度</th><th>結論</th><th>信心度</th></tr>
+            <tr><td>企業價值</td><td>平庸</td><td>中</td></tr>
+            <tr><td>市場估值</td><td>合理（PEG ≈ 0.86）</td><td>中</td></tr>
+            <tr><td>股價階段</td><td>1 空頭底部</td><td>低</td></tr>
+            <tr><td>建議戰略</td><td><span class="pill pos">分批進場</span></td><td>—</td></tr>
+            <tr><td>建議倉位</td><td>試單倉 2%</td><td>—</td></tr>
+          </table>
+        </div>
+        <h3 class="sub">主要風險</h3>
+        <ul><li>毛利率19.5%被低毛利廠務(占43%)與記憶體成本稀釋，獲利槓桿薄</li><li>負債比約65%、CB轉換使加權股數增約12%，EPS成長低於淨利成長</li><li>股價仍低於150/200DMA，7月高點後回檔46%，轉強尚待確認</li></ul>
+        <h3 class="sub">主要催化劑</h3>
+        <ul><li>NCRV北美訂單2026約120億元、2030約180億元，持續放量</li><li>半導體先進封裝廠務擴產帶動廠務毛利改善，Kontron綜效2027年起顯現</li><li>2026Q4財報與2027法說驗證在手訂單認列及毛利率回升</li></ul>
+      </div>
+
+      <!-- ============ 投資重點快照（原「簡易分析」報告的全部內容） ============ -->
+      <h2 class="section" id="snapshot">投資重點快照<span>SNAPSHOT · 簡易分析完整內容</span></h2>
+
+      <div class="card">
+        <div class="snap-hero">
+          <div>
+            <div class="snap-title">樺漢 · 工控物聯網＋半導體廠務＋軟體方案 · Physical AI與Kontron整合</div>
+            <div class="snap-desc">工控／AIoT系統整合 · 工控物聯網45.7%、智慧廠務42.6%、軟體方案11.7% · 半導體廠、北美零售NCRV · 放量成長期</div>
+          </div>
+          <div class="snap-eps">
+            <div class="v pos">23.26</div>
+            <div class="l">2025 EPS（元）· 截至 2026-12-21</div>
+          </div>
+        </div>
+        <div class="snap-hist">2024 EPS 20.03｜26Q3 EPS 7.81｜2025 營收 -2.8%</div>
+      </div>
+
+      <div class="exec">
+        <div class="exec-label">THESIS · 核心論述</div>
+        <p><b>樺漢是台灣營收最大的工控與AIoT系統整合集團</b>，工控物聯網、半導體廠務、軟體方案三線並進。<span class='g'>前三季營收+31.3%、在手訂單逾2,800億元</span>，EPS由2023年19.01升至2025年23.26；但<span class='r'>毛利率僅19.5%、負債比約65%、CB轉換稀釋約12%</span>。成敗取決於高毛利軟體與Physical AI占比能否抬升獲利。管理層指引近期多數兌現，毛利率為主要落差。</p>
+      </div>
+
+      <div class="kpis"><div class="kpi pos"><div class="v">494.4億</div><div class="l">26Q3營收<br>YoY +47.1%創高</div></div><div class="kpi warn"><div class="v">19.5%</div><div class="l">26Q3毛利率<br>前三季YoY -0.9pp</div></div><div class="kpi pos"><div class="v">7.81元</div><div class="l">26Q3 EPS<br>前三季20.18元</div></div><div class="kpi pos"><div class="v">2,800億</div><div class="l">在手訂單<br>2026/11法說</div></div><div class="kpi"><div class="v">12.9x</div><div class="l">靜態PE<br>LTM EPS約26.4</div></div><div class="kpi warn"><div class="v">64.7%</div><div class="l">負債比<br>2026Q2</div></div></div>
+
+      <h3 class="sub">KEY SWING FACTORS · 三大支柱</h3>
+      <div class="pillars"><div class="pillar"><div class="ptype">GROWTH</div><div class="ptitle">成長動能</div><div class="pkey">前三季營收1,349.4億元+31.3%，在手訂單逾2,800億</div><ul><li>NCRV北美訂單2026約120億元、2030約180億元，合約規模600億元/5年</li><li>帆宣在手訂單991億(2026/2)，先進封裝CoWoS/CPO占廠務營收超過20%</li><li>FactSet EPS：2026E 28.25→2027E 32.14→2028E 43.98(2026-11-14)</li></ul></div><div class="pillar"><div class="ptype">MOAT</div><div class="ptitle">護城河</div><div class="pkey">營收規模龍頭，但毛利率19.5%遠低於工控同業26-28%</div><ul><li>經濟規模：2026H1營收854.9億對研華465.1億</li><li>OT資安訂閱毛利&gt;80%、軟體方案毛利約42%</li><li>全球研發人員逾4,000人，研發約占營業費用7%</li></ul></div><div class="pillar"><div class="ptype">RISK</div><div class="ptitle">主要風險</div><div class="pkey">負債比64.7%、股本稀釋約12%、毛利率被稀釋</div><ul><li>負債比64.66%(2026Q2)，擬發最高60億元CB償還銀行借款</li><li>Q3淨利+27.5%但EPS僅+13.0%，CB5轉換稀釋明顯</li><li>記憶體與零組件漲價，Q2毛利率19.32%低於法人預期22.5%</li></ul></div></div>
+
+      <div class="card">
+        <h3 class="sub">損益軌跡 （2023–2025 與 26Q3；營收單位：億元）</h3>
+        <div class="tbl-wrap"><table><tr><th>項目</th><th>2023</th><th>2024</th><th>2025</th><th>26Q3</th></tr><tr><td>營收(億元)</td><td>1,216.4</td><td>1,464</td><td>1,422.9</td><td>494.4</td></tr><tr><td>毛利率</td><td>19.4%</td><td>19.7%</td><td>20.5%</td><td>19.5%</td></tr><tr><td>營益率</td><td>4.3%</td><td>3.6%</td><td>4.0%</td><td>N/A</td></tr><tr><td>EPS(元)</td><td>19.01</td><td>20.03</td><td>23.26</td><td>7.81</td></tr><tr><td>ROE</td><td>N/A</td><td>N/A</td><td>約14.9%</td><td>—</td></tr></table></div>
+        <p class="note">2024年營收由2025年-2.8%反推為1,464億(月營收口徑1,469.6億)；2024毛利率與營益率由2025年YoY差反推；2025 ROE為WantGoo近四季；Goodinfo回傳403未雙源比對，Q3營收富果494.4億對優分析496.4億，差0.4%。</p>
+        <h3 class="sub">近 5 季損益</h3>
+        <div class="tbl-wrap"><table><tr><th>季別</th><th>營收(億元)</th><th>毛利率</th><th>EPS(元)</th></tr><tr><td>25Q3</td><td>336.1</td><td>21.7%</td><td>6.91</td></tr><tr><td>25Q4</td><td>395.1</td><td>20.6%</td><td>6.22</td></tr><tr><td>26Q1</td><td>371.1</td><td>20.1%</td><td>5.15</td></tr><tr><td>26Q2</td><td>483.8</td><td>19.3%</td><td>7.15</td></tr><tr><td>26Q3</td><td>494.4</td><td>19.5%</td><td>7.81</td></tr></table></div>
+        <p class="note">25Q3營收與毛利率由25Q4的YoY與QoQ反推；前三季EPS 20.18為公司公告，逐季加總20.11，差異來自CB轉換的加權股數。</p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">KEY WATCH 關鍵觀察點</h3>
+        <ul><li>Q3營收494.4億元創高、年增47.1%，前三季1,349.4億元年增31.3%；在手訂單由1,900億(2026/3)升至逾2,800億(2026/11)</li><li>前三季毛利率19.6%(YoY -0.9pp)，Q3 19.5%；廠務毛利13.2%較過去9-11%改善，軟體約42%、IIoT約20%</li><li>Q3淨利12.12億元(+27.5%)但EPS 7.81僅+13.0%(對6.91)，CB轉換稀釋明顯；前三季EPS 20.18</li><li>FactSet(2026/11/14)EPS：2026E 28.25／2027E 32.14／2028E 43.98，目標價中位500元；現價341.5約為目標價68%</li><li>近3場法說會指引達成率 4/5（超標：Q1營收持平實際+7.7%、Physical AI上半年逾100億、在手訂單、營收淨利高成長；未達：毛利率；NCRV與45:55上下半年比待驗證）；管理層可信度：中（逐字稿未取得，依媒體報導）</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">催化劑 CATALYSTS</h3>
+        <ul><li>NCRV北美訂單2026約120億元、2030約180億元，2026Q2起放量<span class="tag">（進行中）</span></li><li>半導體先進封裝廠務擴產，廠務毛利升至13.2%<span class="tag">（進行中）</span></li><li>Physical AI上半年營收逾100億元、毛利42%以上<span class="tag">（進行中）</span></li><li>Kontron持股約49.4%，營收與成本綜效2027年起顯現<span class="tag">（醞釀中）</span></li><li>2027年營收獲利高成長與2030年ROE 20%新五年計畫<span class="tag">（待驗證）</span></li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">主要風險 KEY RISKS</h3>
+        <ul><li>毛利率19.5%低於工控同業26-28%，低毛利廠務占比43%持續稀釋</li><li>負債比64.66%(2026Q2)，擬發最高60億元CB償還借款</li><li>CB5全數轉換，加權股數由約138M升至約155M(+12%)，EPS成長低於淨利</li><li>記憶體與零組件漲價，Q2毛利率19.32%低於法人預期22.5%</li><li>營益率僅4-5.5%，2025 EPS 23.26低於法人預期24.91</li><li>股價自7/24高點522回落至11/23低點281(-46%)，12/18彈升後仍低於150/200DMA</li></ul>
+        <p class="note">估值提醒：靜態PE 12.9x、PEG約0.86(G=15%)屬過渡階段偏合理；EPS含稀釋與低毛利，不宜將PE拉高到20x以上，非投資建議。｜ 生命週期：產業：放量成長期(IPC轉向Edge AI與Physical AI＋半導體廠務)；公司：成長中期，EPS 2023-25年CAGR約10%，2026E起加速。</p>
+      </div>
+
+      <!-- ============ 企業價值分析（五大商業邏輯） ============ -->
+      <h2 class="section" id="enterprise">企業價值分析<span>FIVE-PILLAR BUSINESS LOGIC</span></h2>
+
+      <div class="card">
+        <h3 class="sub">1.1 經營團隊</h3>
+        <ul>
+          <li><b>資訊透明度：</b>法說會主動揭露在手訂單(1,900→2,550→2,800億)、事業群營收與毛利、Kontron與2030年ROE 20%目標；毛利率下滑有說明，但未給具體毛利率目標。</li>
+          <li><b>言行一致性：</b>近期指引多數兌現：Q1營收預估持平實際+7.7%、Physical AI上半年營收已逾100億；未達：毛利率(Q2 19.3%低於法人預期22.5%)，2025年EPS 23.26低於法人預期24.91。戰略(AIoT+廠務+併購)一致。</li>
+          <li><b>資本配置：</b>以專注本業加併購為主(Kontron持股約49.4%、帆宣)，現金股利14元(配發率約60%)、第二次庫藏股1,000張、擬發最高60億元CB還銀行借款；成長空間大，但負債比約65%與CB轉換稀釋同步上升。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.2 產業趨勢</h3>
+        <ul>
+          <li><b>產業生命週期：</b>放量成長期：IPC由設備控制轉向Edge AI與Physical AI，加上台灣半導體先進封裝廠務擴建；樺漢集團前三季營收+31.3%，但傳統IPC本身屬成熟、年增約8%。</li>
+          <li><b>市場規模：</b>TAM 全球工業電腦約61億美元(2025)→89.1億美元(2030)，CAGR 7.9%；Physical AI約58億美元(2025)→1,200億美元(2035，公司引述)。 ／ SAM 公司未量化SAM；可服務範圍為IPC/邊緣AI、半導體廠務工程、OT資安與軟體方案(未量化，資料不足)。 ／ SOM 2026E營收約NT$1,874億(FactSet中位數)，在手訂單逾2,800億元；2026前三季營收1,349.4億元。</li>
+          <li><b>競爭格局：</b>研華(自有品牌、獲利領先，2026H1稅後淨利78.5億對樺漢歸母18.0億)、凌華、研揚、威強電、融程電；樺漢營收規模居龍頭(2026H1 854.9億對研華465.1億)但毛利率19.5%遠低於同業26-28%。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.3 商業模式</h3>
+        <ul>
+          <li><b>價值主張：</b>整合工控硬體、半導體廠務(帆宣)、OT資安訂閱與軟體方案，提供AIoT與Physical AI一站式系統，客戶不必自行整合多家供應商。</li>
+          <li><b>目標客群與通路：</b>半導體晶圓廠與封測廠(廠務)、北美零售(NCRV)、工廠自動化與醫療車用客戶；通路為集團直銷與全球子公司(Kontron等)。</li>
+        </ul>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>含金量指標</th><th>數值</th></tr>
+            <tr><td>營業利益率</td><td>5.5%（2026上半年；2025全年4.0%）（含金量 很低）</td></tr>
+            <tr><td>營業現金流／稅後淨利</td><td>未取得（現金流量表數字查無）</td></tr>
+            <tr><td>資本支出／營收</td><td>未取得</td></tr>
+            <tr><td>現金循環天數</td><td>未取得</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.4 競爭優勢</h3>
+        <ul>
+          <li><b>類型：</b>經濟規模／轉換成本（系統整合與在地製造）</li>
+          <li><b>強度與期間：</b>中等偏弱：營收規模龍頭，但毛利率19.5%低於同業；持久性取決於軟體(毛利約42%)與Physical AI占比提升，預估3-5年。</li>
+          <li><b>ROE 軌跡：</b>單季ROE常態2-4%，近四季約14.9%(2025Q4，WantGoo)，靠約65%負債比放大；2030年目標ROE 20%；配發率約60%，保留盈餘率約4成。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.5 成長動能</h3>
+        <ul>
+          <li><b>營收驅動：</b>2026前三季：工控物聯網45.7%(616.8億)、智慧廠務42.6%(574.2億)、軟體方案11.7%(158.3億)；量由在手訂單2,800億與NCRV出貨帶動，價受記憶體漲價轉嫁影響。</li>
+          <li><b>毛利率改善動能：</b>產品組合：軟體約42%、Physical AI 42%以上、OT資安&gt;80%；廠務因先進封裝(CoWoS/CPO&gt;20%)毛利升至13.2%；逆風是記憶體成本與低毛利廠務占比升至43%。</li>
+          <li><b>EPS 三大引擎：</b>EPS=ROE×權益/股數：ROE約15%靠槓桿、權益隨獲利累積；但CB5全數轉換使加權股數由約138M升至約155M(+12%)，Q3淨利+27.5%、EPS僅+13.0%。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.6 經營假設（三情境）</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>情境</th><th>未來 3 年 EPS CAGR</th><th>對應企業價值</th></tr>
+            <tr><td>悲觀</td><td>約6%</td><td>弱勢至平庸：記憶體成本壓毛利、NCRV遞延、稀釋持續，2029E EPS約33</td></tr>
+            <tr><td>高機率</td><td>約15%</td><td>平庸：訂單認列順利、毛利率回升至21%，2029E EPS約42</td></tr>
+            <tr><td>樂觀</td><td>約24%</td><td>優質邊緣：FactSet 2028E 43.98隱含約25%，2029E EPS約52</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ 市場估值（PEG / PE） ============ -->
+      <h2 class="section" id="valuation">市場估值<span>PEG / PE VALUATION</span></h2>
+
+      <div class="card">
+        <h3 class="sub">2.1 估值現況</h3>
+        <ul>
+          <li>近 4 季 EPS：約26.4元（25Q4 6.22＋26Q1-Q3 20.18）</li>
+          <li>預估 G（未來 3–5 年 EPS CAGR）：15% — 依據：以2026E EPS 27.5為基期，2029E約42；依據在手訂單2,800億、FactSet 2027E/2028E 32.14/43.98(隱含約25%)，本報告折價因毛利稀釋、股數稀釋與營益率僅4-5%。</li>
+          <li><b>靜態 PE：</b>12.9x</li>
+          <li><b>動態 PE：</b>12.4x（2026E 27.5）／10.8x（2027E 31.5）</li>
+          <li><b>PEG：</b>0.86</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.2 PEG 區間對照</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>市場情緒</th><th>PEG 區間</th><th>目前是否符合</th></tr>
+            <tr><td>貪婪興奮</td><td>1.5–2.0</td><td></td></tr><tr><td>樂觀開心</td><td>1.2–1.5</td><td></td></tr><tr class="current"><td>過渡階段</td><td>0.8–1.2</td><td>✓</td></tr><tr><td>悲觀失望</td><td>0.6–0.8</td><td></td></tr><tr><td>恐懼絕望</td><td>0.4–0.6</td><td></td></tr>
+          </table>
+        </div>
+        <p>→ <b>市場情緒判斷：</b><span class="pill">過渡階段</span></p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.3 PE 預估區間</h3>
+        <ul>
+          <li>合理 PE 區間：11x – 15x</li>
+          <li>對應股價區間：約300 – 約410</li>
+          <li>便宜價：275以下（約10x 2026E）　|　合理價：約330-410（12-15x；中值約360）　|　偏高價：約440（16x）　|　昂貴價：520以上（19x，近52週高點）</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.4 安全邊際三層級</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>層級</th><th>評估</th></tr>
+            <tr><td>市場估值 MOS</td><td>約+5%（合理價約360 對現價341.5）</td></tr>
+            <tr><td>企業價值 MOS</td><td>約+40~58%（2028-29E EPS 38-42×12-13x，約480-540 對現價）</td></tr>
+            <tr><td>投資組合 MOS</td><td>試單倉2%（上限約4%），與其他AI硬體/工控持股相關性高，需控制族群集中度，建議10-30檔分散。</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card"><h3 class="sub">2.5 FactSet 共識估值</h3><div class="tbl-wrap"><table><tr><th>指標</th><th>期間</th><th>數值</th></tr><tr><td>目標價中位數（最高715／最低395／平均517.4，5位分析師）</td><td>12個月</td><td>NT$500（更新日2026-11-26）</td></tr><tr><td>綜合評級分布</td><td>2026-11-25</td><td>買進3／優於大盤2／持有0／劣於大盤0／賣出0（前期2026-10-16為買進4／優於大盤3）</td></tr><tr><td>EPS共識中位數（最高29.32／最低25.1／平均27.59，7位）</td><td>FY2026（文章日2026-11-14）</td><td>NT$28.25</td></tr><tr><td>EPS共識中位數（最高43.62／最低28.5／平均33.45）</td><td>FY2027</td><td>NT$32.14</td></tr><tr><td>EPS共識中位數（最高47.7／最低40.27／平均43.98）</td><td>FY2028</td><td>NT$43.98</td></tr><tr><td>營收共識中位數</td><td>FY2026／FY2027／FY2028</td><td>約1,874億／2,114億／2,493億元</td></tr></table></div><p class="note">來源：<a href="https://www.cnyes.com/twstock/6414/research/finirating">鉅亨網個股預估頁（FactSet）與鉅亨速報 Factset最新調查：樺漢(6414-TW)EPS預估上修至28.25元，預估目標價為500元</a>｜資料日期：2026-11-26</p><p class="note">限制：EPS與營收共識文章日期為2026-11-14，距今已超過30天，可能已更新；FY2027與FY2028分析師人數未揭露，FY2028平均等於中位數，疑似僅少數家；目標估值僅5位、評級頁與EPS頁日期不同。</p><p>與本報告推估的差異：FactSet 2026E EPS 28.25與本報告自估27.5接近；目標價中位500對應2027E約15.6x，高於本報告合理區330-410，且FactSet 2026-28隱含CAGR約25%高於本報告G=15%。</p></div>
+
+      <!-- ============ 股價生命週期定位 ============ -->
+      <h2 class="section" id="lifecycle">股價生命週期定位<span>SWING LIFECYCLE STAGE</span></h2>
+
+      <div class="card">
+        <h3 class="sub">3.1 技術面快照</h3>
+        <ul>
+          <li>股價 vs 50 / 150 / 200 DMA：50DMA 341.57（-0.02%）／150DMA 376.14（-9.21%）／200DMA 355.84（-4.03%）</li>
+          <li>200 DMA 趨勢：上揚</li>
+          <li>近 6 個月波段高低點：創低</li>
+          <li>量價型態：量增價漲/量縮價跌（10日均量/50日均量1.14；12/18大量長紅+8.6%成交324萬股）</li>
+          <li>股價乖離（季線）：-2.32%（季線60MA 349.62）</li>
+          <li>是否出現特定型態：無（7/24高點522後下殺46%至11/23低點281，反彈+21.5%，W底尚未成形）</li>
+        </ul>
+        <p class="note"><b>TradingView 實測數據</b>（TWSE:6414｜截至 2026-12-18 收盤）</p><ul><li>距歷史新高：-34.6%</li><li>52週高低位置：距52週高點 -34.6%／距52週低點 +33.4%</li><li>均線：50DMA 341.57（-0.02%）／150DMA 376.14（-9.21%）／200DMA 355.84（-4.03%）</li><li>200DMA斜率：+0.75%（20日，上揚）</li><li>趨勢模板通過：3/7（未通過：收盤高於150與200DMA；50DMA高於150與200DMA；收盤高於50DMA；收盤距52週高點25%以內）</li><li>RSI 57.7／ADX 29.1</li><li>10日相對量：4.93（10日相對成交量）</li></ul><p class="note">資料來源：TradingView；價格僅還原分割，未還原現金股利(2026配息14元)；資料依TradingView方案可能延遲；最後一根已收盤日K為2026-12-18；K線已通過完整性核對；台股成交量單位為股；6個月區間創低：11/23低點281，已反彈+21.5%</p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">3.2 階段判定</h3>
+        <p>→ <b>目前處於：</b><span class="pill">1 空頭底部</span></p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">3.3 主要風險識別</h3>
+        <ul>
+          <li>永久虧損風險：中</li>
+          <li>錯失機會風險：中</li>
+        </ul>
+      </div>
+
+      <!-- ============ VCP 型態與進出場 ============ -->
+      <h2 class="section" id="vcp">VCP 型態與進出場<span>VCP PATTERN &amp; ENTRY/EXIT</span></h2>
+      <div class="card">
+        <p>目前處於「1 空頭底部」，非多頭底部/上漲階段，VCP 型態分析暫不適用。</p>
+      </div>
+
+      <!-- ============ 投資組合建議（凱利公式） ============ -->
+      <h2 class="section" id="portfolio">投資組合建議<span>KELLY POSITION SIZING</span></h2>
+
+      <div class="card">
+        <h3 class="sub">5.1 倉位定位</h3>
+        <ul>
+          <li><b>類型：</b>試單倉</li>
+          <li><b>建議週期：</b>6–18個月（轉多確認後再評估延長）</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">5.2 下注比重（金字塔分批）</h3>
+        <ul>
+          <li>估計勝率：約45%</li>
+          <li>估計賠率：約1.8（上檔至高價440約+29%；下檔回測低點281約-18%）</li>
+          <li>1/4 凱利公式下的最大下注比重：約3.6%（勝率45%、賠率1.8）</li>
+          <li><b>目前建議買入：</b>現價341.5介於偏低與合理之間：試單2%；站上200DMA(355.8)且出量再加至3%，300以下(偏低)加至3%、275以下(便宜)加至5%；停損參考跌破281(約-18%)，故倉位上限2%。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">5.3 預先設定的賣出條件</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>賣出理由</th><th>觸發條件</th></tr>
+            <tr><td>錯判買進理由</td><td>2027Q1前NCRV出貨或訂單認列明顯低於指引，且2026Q4 EPS低於6.5元、毛利率續低於19%</td></tr><tr><td>買進理由消失</td><td>在手訂單連兩季下降或半導體客戶砍單；FactSet 2027E EPS中位數自32.14下修逾15%</td></tr><tr><td>市場估值過高</td><td>股價高於520或動態PE高於19x（PEG高於1.5）</td></tr><tr><td>機會成本過高</td><td>出現PEG低於0.7且處多頭底部或上漲階段的更佳標的</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ 後續觀測重點 ============ -->
+      <h2 class="section" id="watch">後續觀測重點<span>FORWARD WATCHLIST</span></h2>
+
+      <div class="card">
+        <h3 class="sub">質化催化劑</h3>
+        <ul><li>Physical AI營收與毛利占比提升(毛利42%以上)</li><li>Kontron持股約49.4%整合帶來營收與成本綜效</li><li>2030年ROE 20%與TSR 30%的新五年計畫</li><li>高毛利OT資安與軟體訂閱占比擴大</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">量化催化劑</h3>
+        <ul>
+          <li>下次法說會：待公告（2026Q4法說預期約2027年3月底，去年為2026-03-31）</li>
+          <li>下次財報公布：待公告（2026全年財報預計2027年3月底前）</li>
+        </ul>
+        <p><b>關鍵觀測指標：</b></p>
+        <ul><li>單季毛利率是否回升至21%以上</li><li>在手訂單是否維持2,800億以上並逐季認列</li><li>NCRV全年營收貢獻是否達約120億元</li><li>加權股數與EPS/淨利成長差</li><li>負債比是否降回60%以下</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">觸發重新評估的條件</h3>
+        <ul><li>收盤站上200DMA(約356)與150DMA(約376)且帶量，重評為空多轉折</li><li>跌破11/23低點281，轉為空頭急跌，停止加碼</li><li>2026Q4毛利率低於19%或EPS低於6.5元，下修G</li><li>FactSet 2027E EPS中位數下修逾15%或目標價中位數低於400</li></ul>
+      </div>
+
+      <!-- ============ 重要提醒 ============ -->
+      <h2 class="section" id="disclaimer">重要提醒<span>IMPORTANT NOTES</span></h2>
+      <div class="warn-box">
+        <p>本報告依「投資邏輯」框架建構，內容包含對企業價值、市場估值、技術面之分析判斷，<b>僅供投資邏輯思考之用，並非個別投資建議</b>。實際投資決策請依個人財務狀況、風險承受度與獨立判斷為準。</p>
+      </div>
+
+    </div>
+
+    <footer class="foot" id="sources">
+      <p style="margin-bottom:10px;"><b>資料來源：</b>TradingView（日K價量，tv_technicals.py計算）、鉅亨網個股預估頁（FactSet）cnyes.com/twstock/6414/research/finirating、鉅亨速報 Factset最新調查（2026-11-14）news.cnyes.com、富果投研 樺漢2026Q3法說備忘 blog.fugle.tw、優分析 uanalyze.com.tw（2026Q3毛利拆解、法說、Q2財報）、股感 stockfeel.com.tw（2025Q4法說）、工商時報/經濟日報/聯合報 udn.com（2025年報、Q2、2023年財報）、樺漢2023Q4法說簡報 ennoconn.com、財報狗/WantGoo/HiStock（ROE、負債比）</p>
+      <p>分析框架：投資邏輯（企業價值 × 市場估值 × 波段順向 × 投資組合）　|　由 deep-analysis workflow（stock-analysis skill 完整框架）產出　|　最後更新 2026-12-21</p>
+    </footer>
+
+  </div>
+</body>
+
+</html>

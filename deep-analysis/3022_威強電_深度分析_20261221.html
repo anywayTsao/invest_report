@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3022 威強電　投資邏輯深度分析</title>
+  <meta property="og:title" content="3022 威強電　投資邏輯深度分析">
+  <meta property="og:description" content="威強電(3022)：營運與毛利率修復、估值約12x屬合理上緣，但股價兩日急漲17%且前三季營業現金流為負，宜試單2%、拉回85元以下再加碼。">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="3022 威強電　投資邏輯深度分析">
+  <meta name="twitter:description" content="威強電(3022)：營運與毛利率修復、估值約12x屬合理上緣，但股價兩日急漲17%且前三季營業現金流為負，宜試單2%、拉回85元以下再加碼。">
+  <style>
+    /* ============================================================
+       Design system 沿用 industry-tracker 的 navy/orange 風格
+       （.claude/skills/industry-tracker/resource/report_template.html），
+       只把正文換成 deep-analysis 自己的章節內容。
+       ============================================================ */
+    :root {
+      --navy: #1F3A5F;
+      --navy-d: #15233B;
+      --orange: #E8853B;
+      --text: #1E293B;
+      --text-dim: #64748B;
+      --border: #E2E8F0;
+      --bg: #fff;
+      --paper: #fff;
+      --green: #16A34A;
+      --green-d: #15803D;
+      --green-bg: #F0FDF4;
+      --red: #DC2626;
+      --red-d: #B91C1C;
+      --red-bg: #FEF2F2;
+      --amber: #F59E0B;
+      --amber-d: #92400E;
+      --amber-bg: #FFF8E1;
+      --thead: #EDEEF1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 14px;
+      background: var(--bg);
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 24px auto;
+      background: var(--paper);
+      padding: 0 0 40px;
+    }
+
+    a {
+      color: var(--navy);
+    }
+
+    .banner {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-d) 100%);
+      color: #fff;
+      padding: 36px 44px 30px;
+    }
+
+    .banner .label {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      color: #9DB2CE;
+      font-weight: 700;
+    }
+
+    .banner h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 8px 0 10px;
+      line-height: 1.4;
+    }
+
+    .banner .sub {
+      font-size: 13px;
+      color: #C9D6E8;
+      line-height: 1.8;
+    }
+
+    .banner .badges {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 12px;
+    }
+
+    /* 錨點導覽列 */
+    nav.subnav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--paper);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      padding: 0 44px;
+    }
+
+    nav.subnav a {
+      white-space: nowrap;
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 13px 12px;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav.subnav a:hover {
+      color: var(--navy);
+      border-bottom-color: var(--orange);
+    }
+
+    nav.subnav a.home-link {
+      color: var(--navy);
+      border-right: 1px solid var(--border);
+      margin-right: 6px;
+      padding-right: 16px;
+    }
+
+    nav.subnav a.home-link:hover {
+      color: var(--orange);
+      border-bottom-color: var(--orange);
+    }
+
+    .body-wrap {
+      padding: 32px 44px 0;
+    }
+
+    .exec {
+      background: var(--amber-bg);
+      border-left: 5px solid var(--amber);
+      border-radius: 6px;
+      padding: 20px 26px;
+      margin-bottom: 20px;
+    }
+
+    .exec .exec-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-d);
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .exec p {
+      font-size: 14.5px;
+      line-height: 1.85;
+      color: #1F2937;
+    }
+
+    .exec b {
+      color: var(--amber-d);
+    }
+
+    h2.section {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      border-left: 5px solid var(--navy);
+      padding-left: 14px;
+      margin: 44px 0 18px;
+      scroll-margin-top: 54px;
+    }
+
+    h2.section span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    h3.sub {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy-d);
+      margin: 26px 0 12px;
+    }
+
+    p {
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-bottom: 14px;
+    }
+
+    ul li {
+      margin-bottom: 6px;
+      line-height: 1.7;
+    }
+
+    ul.checklist {
+      list-style: none;
+      padding-left: 2px;
+    }
+
+    ul.checklist li::before {
+      content: "⬜ ";
+      color: var(--text-dim);
+    }
+
+    ul.checklist li.checked::before {
+      content: "✅ ";
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+
+    .card h3.sub:first-child {
+      margin-top: 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 8px 0 20px;
+    }
+
+    .stat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 7px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .stat .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+
+    .stat .v {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-top: 5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 18px;
+      font-size: 12.8px;
+    }
+
+    thead th {
+      background: var(--thead);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td,
+    tr td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    tr th {
+      background: var(--thead);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.current td {
+      background: var(--amber-bg);
+      font-weight: 700;
+      color: var(--amber-d);
+    }
+
+    .tbl-wrap {
+      overflow-x: auto;
+    }
+
+    /* 建議戰略 / 情緒判斷 用色語意膠囊（pos=綠／warn=橘／neg=紅／空字串=中性navy） */
+    .pill {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 14px;
+      background: #F1F5F9;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .pill.pos {
+      background: var(--green-bg);
+      color: var(--green-d);
+      border-color: transparent;
+    }
+
+    .pill.neg {
+      background: var(--red-bg);
+      color: var(--red-d);
+      border-color: transparent;
+    }
+
+    .pill.warn {
+      background: var(--amber-bg);
+      color: var(--amber-d);
+      border-color: transparent;
+    }
+
+    span.g {
+      color: var(--green-d);
+      font-weight: 700;
+    }
+
+    span.r {
+      color: var(--red-d);
+      font-weight: 700;
+    }
+
+    span.w {
+      color: var(--amber-d);
+      font-weight: 700;
+    }
+
+    .warn-box {
+      background: var(--red-bg);
+      border: 1px solid #FECACA;
+      border-left: 4px solid var(--red);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 10px 0 18px;
+      font-size: 13px;
+      line-height: 1.75;
+      color: #7F1D1D;
+    }
+
+    .warn-box b {
+      color: var(--red-d);
+    }
+
+    /* ---- 投資重點快照（簡易分析區塊）專用樣式 ---- */
+    .snap-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .snap-hero .snap-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.5;
+    }
+
+    .snap-hero .snap-desc {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-top: 4px;
+      line-height: 1.7;
+    }
+
+    .snap-eps {
+      text-align: right;
+    }
+
+    .snap-eps .v {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .snap-eps .v.pos {
+      color: var(--green-d);
+    }
+
+    .snap-eps .v.neg {
+      color: var(--red-d);
+    }
+
+    .snap-eps .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    .snap-hist {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 8px 0 20px;
+    }
+
+    .kpi {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid #94A3B8;
+      border-radius: 7px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .kpi.pos {
+      border-top-color: var(--green);
+    }
+
+    .kpi.neg {
+      border-top-color: var(--red);
+    }
+
+    .kpi.warn {
+      border-top-color: var(--amber);
+    }
+
+    .kpi .v {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .kpi .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.5;
+      margin-top: 5px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 8px 0 20px;
+    }
+
+    .pillar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+
+    .pillar .ptype {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--orange);
+    }
+
+    .pillar .ptitle {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 4px 0;
+    }
+
+    .pillar .pkey {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .pillar ul {
+      padding-left: 18px;
+      margin-bottom: 0;
+      font-size: 12.8px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-d);
+      background: var(--amber-bg);
+      padding: 1px 8px;
+      border-radius: 10px;
+      margin-left: 6px;
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: -8px;
+    }
+
+    @media (max-width: 900px) {
+
+      .kpis,
+      .pillars {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .kpis,
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+
+      .snap-eps {
+        text-align: left;
+      }
+    }
+
+    footer.foot {
+      margin-top: 40px;
+      padding: 20px 44px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.8;
+      scroll-margin-top: 54px;
+    }
+
+    @media (max-width: 900px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .banner,
+      .body-wrap {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      nav.subnav {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      footer.foot {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      table {
+        font-size: 11.5px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .page {
+        margin: 0;
+        max-width: 100%;
+      }
+
+      nav.subnav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <div class="banner">
+      <div class="label">DEEP ANALYSIS · 深度分析</div>
+      <h1>3022 威強電 — 投資邏輯深度分析</h1>
+      <div class="sub">當前股價：92.6（2026-12-18收盤） TWD　|　當前 PE：11.8x（近4季EPS 7.84元）　|　52 週區間：55.4 – 116.5</div>
+      <div class="badges">
+        <span class="badge">分析日期 2026-12-21</span>
+        <span class="badge">框架：五大商業邏輯＋PE/PEG＋生命週期＋VCP＋凱利</span>
+        <span class="badge">目前階段：2 空多轉折</span>
+        <span class="badge">建議戰略：繼續持有</span>
+      </div>
+    </div>
+
+    <nav class="subnav">
+      <a class="home-link" href="../index.html">← 回首頁</a>
+      <a href="#summary">結論摘要</a>
+      <a href="#snapshot">投資重點快照</a>
+      <a href="#enterprise">企業價值</a>
+      <a href="#valuation">市場估值</a>
+      <a href="#lifecycle">生命週期</a>
+      <a href="#vcp">VCP進出場</a>
+      <a href="#portfolio">投資組合</a>
+      <a href="#watch">後續觀測</a>
+      <a href="#disclaimer">重要提醒</a>
+      <a href="#sources">資料來源</a>
+    </nav>
+
+    <div class="body-wrap">
+
+      <!-- ============ 結論摘要 ============ -->
+      <h2 class="section" id="summary">結論摘要<span>SUMMARY</span></h2>
+      <div class="exec">
+        <div class="exec-label">EXECUTIVE SUMMARY · 一句話總結</div>
+        <p>營運與毛利率正在修復、估值約12x屬合理上緣，但股價兩日急漲17%且2026前三季營業現金流為負，宜以不超過2%試單、等拉回85元以下再加碼，勿追高。</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="l">企業價值</div><div class="v">平庸</div></div>
+        <div class="stat"><div class="l">市場估值</div><div class="v">合理</div></div>
+        <div class="stat"><div class="l">股價階段</div><div class="v">2 空多轉折</div></div>
+        <div class="stat"><div class="l">建議倉位</div><div class="v">試單倉 2%</div></div>
+      </div>
+
+      <div class="card">
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>維度</th><th>結論</th><th>信心度</th></tr>
+            <tr><td>企業價值</td><td>平庸</td><td>中</td></tr>
+            <tr><td>市場估值</td><td>合理（PEG ≈ 1.2-1.3）</td><td>中</td></tr>
+            <tr><td>股價階段</td><td>2 空多轉折</td><td>中</td></tr>
+            <tr><td>建議戰略</td><td><span class="pill ">繼續持有</span></td><td>—</td></tr>
+            <tr><td>建議倉位</td><td>試單倉 2%</td><td>—</td></tr>
+          </table>
+        </div>
+        <h3 class="sub">主要風險</h3>
+        <ul><li>零組件（記憶體、PCB）缺料漲價持續至2027-2028，成本轉嫁時差壓縮毛利率</li><li>獲利波動大且依賴業外收益，2025年EPS 4.62較2024年8.72年減47%</li><li>股價12/17-12/18兩日漲17%，接近FactSet目標價高標95，且前三季營業現金流為負</li></ul>
+        <h3 class="sub">主要催化劑</h3>
+        <ul><li>網通資安大型防火牆量產與北美5G新標準機種2027Q1量產、歐盟CRA換機需求</li><li>高階視訊ODM專案持續出貨，帶動毛利率維持30%以上</li><li>與AMD合作人形機器人與AMR控制器，2027年樣品出貨；醫療影像AI 2027上半年送測</li></ul>
+      </div>
+
+      <!-- ============ 投資重點快照（原「簡易分析」報告的全部內容） ============ -->
+      <h2 class="section" id="snapshot">投資重點快照<span>SNAPSHOT · 簡易分析完整內容</span></h2>
+
+      <div class="card">
+        <div class="snap-hero">
+          <div>
+            <div class="snap-title">威強電 · 產業電腦（邊緣運算／醫療／網通資安） · 視訊ODM放量與邊緣AI機器人復甦題材</div>
+            <div class="snap-desc">產業電腦 · 邊緣運算31%／醫療30%／網通25%／ODM14%（2026前三季）· 客戶以北美為主 · 成長初期至放量成長期</div>
+          </div>
+          <div class="snap-eps">
+            <div class="v pos">4.62</div>
+            <div class="l">2025 EPS（元）· 截至 2026-12-21</div>
+          </div>
+        </div>
+        <div class="snap-hist">2024 EPS 8.72｜26Q3 EPS 2.42｜2025 營收 -4.8%</div>
+      </div>
+
+      <div class="exec">
+        <div class="exec-label">THESIS · 核心論述</div>
+        <p><b>威強電(3022)</b>是產業電腦利基廠，聚焦邊緣運算(31%)、醫療(30%)、網通資安(25%)。<span class='g'>26Q3營收26.97億元年增78%、營益率14.9%</span>，高階視訊ODM與網通放量帶動復甦；但<span class='r'>毛利率仍低於2024年（32%對35%）、近4季ROE約12%，淨利長期仰賴業外收益</span>。成敗關鍵在零組件成本轉嫁與2027年網通、醫療新專案兌現。管理層指引偏定性，可信度中等。</p>
+      </div>
+
+      <div class="kpis"><div class="kpi pos"><div class="v">81.62億</div><div class="l">2026前11月營收<br>YoY +39.2%</div></div><div class="kpi warn"><div class="v">32.25%</div><div class="l">26Q3毛利率<br>QoQ +4.5pp，YoY -1pp</div></div><div class="kpi pos"><div class="v">7.84元</div><div class="l">近4季EPS<br>2025全年4.62元</div></div><div class="kpi"><div class="v">11.8x</div><div class="l">靜態PE<br>PEG約1.2</div></div><div class="kpi warn"><div class="v">12.1%</div><div class="l">近4季ROE<br>2024年14.7%</div></div><div class="kpi neg"><div class="v">-1.0億</div><div class="l">2026前三季營業現金流<br>同期淨利10.2億</div></div></div>
+
+      <h3 class="sub">KEY SWING FACTORS · 三大支柱</h3>
+      <div class="pillars"><div class="pillar"><div class="ptype">GROWTH</div><div class="ptitle">成長動能：網通資安與視訊ODM放量加邊緣AI</div><div class="pkey">26Q3營收26.97億年增78%；前11月累計年增39%</div><ul><li>前三季應用占比 邊緣運算31%、醫療30%、網通25%、ODM14%，網通成長最快</li><li>高階視訊ODM專案2026年5-6月起大量出貨，毛利率由Q2 27.7%回升至Q3 32.25%</li><li>400G防火牆2027-28量產、醫療影像AI 2027上半年送測、與AMD人形機器人2027年送樣</li></ul></div><div class="pillar"><div class="ptype">MOAT</div><div class="ptitle">護城河：轉換成本（認證與設計導入）</div><div class="pkey">ROE 7.5%-14.7%偏低，護城河中等</div><ul><li>醫療與網通客製專案週期長，客戶認證後換供應商成本高</li><li>毛利率落在28%-35%，訂價權有限，原物料漲價靠轉嫁時差</li><li>規模與整合能力不及研華、樺漢，屬利基型業者</li></ul></div><div class="pillar"><div class="ptype">RISK</div><div class="ptitle">風險：缺料漲價與業外收益依賴</div><div class="pkey">記憶體與PCB交期延至2027-2028，淨利含大量業外</div><ul><li>記憶體價格波動與交期延宕預期至2027年，高階PCB與銅基板至2028年</li><li>2025年淨利8.22億為營業利益5.70億的1.44倍，仰賴威聯通投資與匯兌</li><li>2026前三季營業現金流-1.0億，存貨與應收墊高</li></ul></div></div>
+
+      <div class="card">
+        <h3 class="sub">損益軌跡 （2023–2025 與 26Q3；營收單位：億元）</h3>
+        <div class="tbl-wrap"><table><tr><th>項目</th><th>2023</th><th>2024</th><th>2025</th><th>26Q3</th></tr><tr><td>營收(億元)</td><td>75.50</td><td>68.48</td><td>65.13</td><td>26.97</td></tr><tr><td>毛利率</td><td>34.4%</td><td>35.2%</td><td>33.5%</td><td>32.3%</td></tr><tr><td>營益率</td><td>13.5%</td><td>12.7%</td><td>8.8%</td><td>14.9%</td></tr><tr><td>EPS(元)</td><td>7.83</td><td>8.72</td><td>4.62</td><td>2.42</td></tr><tr><td>ROE</td><td>14.3%</td><td>14.7%</td><td>7.5%</td><td>—</td></tr></table></div>
+        <p class="note">2023 EPS僅histock單源7.83（Goodinfo被擋無法比對，另有頁面誤植為8.72）；2025 EPS中時4.63／histock4.62；2024營益率由營業利益8.67億推算；2024-25淨利含威聯通與匯兌等業外收益。</p>
+        <h3 class="sub">近 5 季損益</h3>
+        <div class="tbl-wrap"><table><tr><th>季別</th><th>營收(億元)</th><th>毛利率</th><th>EPS(元)</th></tr><tr><td>25Q3</td><td>15.18</td><td>33.0%</td><td>2.11</td></tr><tr><td>25Q4</td><td>約15.7</td><td>約33%</td><td>2.12</td></tr><tr><td>26Q1</td><td>15.92</td><td>28.1%</td><td>0.96</td></tr><tr><td>26Q2</td><td>24.89</td><td>27.7%</td><td>2.34</td></tr><tr><td>26Q3</td><td>26.97</td><td>32.3%</td><td>2.42</td></tr></table></div>
+        <p class="note">25Q4營收與毛利率由全年減前三季推算（兩來源前三季營收49.35與49.53略有出入）；26Q2毛利率由毛利6.89億除營收24.89億推算。</p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">KEY WATCH 關鍵觀察點</h3>
+        <ul><li>營收：2026前11月累計81.62億元年增39.2%，已超過2025全年65.13億，11月單月8.34億年增98.6%</li><li>毛利率：26Q1 28.1%、Q2 27.7%、Q3 32.25%，仍低於2024年35.2%，關鍵在視訊ODM與網通占比及零組件成本轉嫁</li><li>獲利品質：2025年淨利8.22億為營業利益5.70億的1.44倍；26Q3營業利益4.00億年增354%，本業貢獻回升</li><li>資產負債：負債比約28%、股東權益121.2億、每股淨值約68.7元、PB約1.35倍；前三季營業現金流-1.0億</li><li>管理層目標達成率：近3項指引達成率2/3（營收成長超標、視訊ODM推升毛利率達標；醫療新專案營收待驗證）；管理層可信度：中</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">催化劑 CATALYSTS</h3>
+        <ul><li>網通資安大型防火牆量產、北美5G新標準機種2027Q1量產、歐盟CRA換機需求<span class="tag">（進行中）</span></li><li>高階視訊ODM專案持續出貨，明年占比與今年相近，維持毛利率<span class="tag">（進行中）</span></li><li>醫療新機種（生理訊號主機、內視鏡、呼吸輔助）量產與醫療影像AI 2027上半年送測<span class="tag">（待驗證）</span></li><li>與AMD合作人形機器人與AMR控制器，目標2027年樣品出貨<span class="tag">（醞釀中）</span></li><li>400G防火牆2027-2028量產與楊梅新廠2028完工<span class="tag">（結構性）</span></li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">主要風險 KEY RISKS</h3>
+        <ul><li>記憶體價格波動與交期延宕至2027年，高階PCB與銅基板緊缺至2028年，客戶提前下單可能含備貨成分</li><li>毛利率由2024年35.2%降至26Q2的27.7%，成本轉嫁不及即壓縮獲利</li><li>2025年EPS 4.62較2024年8.72年減47%，獲利波動大，2025年ROE僅7.5%</li><li>2026前三季營業現金流-1.0億（淨利10.2億），存貨與應收墊高，需求遞延恐有減損</li><li>淨利仰賴業外收益：2025年淨利為營業利益1.44倍，威聯通投資與匯兌波動影響大</li><li>股價12/17-12/18兩日漲17%至92.6，接近FactSet目標價高標95，中位數87（僅2位分析師）</li></ul>
+        <p class="note">估值提醒：PE 11.8x、PEG約1.2，落在合理區間上緣；G僅約10%且PEG對低成長股參考性有限，近2日急漲17%，宜等拉回。｜ 生命週期：產業：成長初期至放量成長（邊緣AI、機器人、網通資安，全球IPC CAGR約7.5-7.9%）；公司：毛利率與ROE仍在修復的復甦成長期。</p>
+      </div>
+
+      <!-- ============ 企業價值分析（五大商業邏輯） ============ -->
+      <h2 class="section" id="enterprise">企業價值分析<span>FIVE-PILLAR BUSINESS LOGIC</span></h2>
+
+      <div class="card">
+        <h3 class="sub">1.1 經營團隊</h3>
+        <ul>
+          <li><b>資訊透明度：</b>中：法說會揭露應用占比與毛利率下滑原因（原物料缺料漲價、成本轉嫁時差），但2027年僅給定性穩健成長，無營收與毛利率量化指引。</li>
+          <li><b>言行一致性：</b>中：2026營收成長指引超標（前11月年增39%）、視訊ODM推升毛利率如期（Q2 27.7%到Q3 32.25%）；醫療新專案尚未見營收增量（占比由42%降至30%，絕對值約持平）。</li>
+          <li><b>資本配置：</b>專注本業（楊梅新廠2028完工擴產）加高配息（2025年度現金股利3.5元，配息率約75%）；無庫藏股資訊，股數約1.766億股不變；無併購，成長空間中等。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.2 產業趨勢</h3>
+        <ul>
+          <li><b>產業生命週期：</b>成長初期至放量成長：邊緣AI、機器人與網通資安拉動IPC需求，全球IPC市場CAGR約7.5-7.9%（研調預估），台廠中小型IPC業者2025上半年營收年增27.8%（DIGITIMES）。</li>
+          <li><b>市場規模：</b>TAM 全球IPC市場約54.9億美元（2025）到58.7億（2026）到84.4億（2031），CAGR約7.5%（Mordor）；另一預估61億到89.1億美元（2025到2030，CAGR 7.9%），口徑不同僅供參考。 ／ SAM 威強電鎖定醫療、網通資安、邊緣運算利基IPC，無公開細分數字；以全球IPC約58.7億美元（2026）中這三塊為可服務範圍，屬推估。 ／ SOM 2026年營收約90億元（前11月81.62億加12月估約8億，約2.9億美元），約占全球IPC市場5%（粗估）。</li>
+          <li><b>競爭格局：</b>Tier1：研華（11月營收116.94億年增97.5%，預估PE 25.6x）、樺漢（預估PE 10.8x）；中型：凌華（預估PE 14x）、研揚、新漢、艾訊、融程電；威強電預估PE約12.6x，規模與毛利率低於研華，競爭強度高，差異在客製化專案與認證。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.3 商業模式</h3>
+        <ul>
+          <li><b>價值主張：</b>提供客製化、長供貨週期、通過醫療與資安認證的產業電腦與ODM系統，降低客戶開發與認證成本。</li>
+          <li><b>目標客群與通路：</b>北美為主的醫療設備商、網通資安與視訊系統品牌、邊緣運算與自動化客戶；以直銷與ODM專案為主，產品多數最終銷往美國。</li>
+        </ul>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>含金量指標</th><th>數值</th></tr>
+            <tr><td>營業利益率</td><td>14.9%（26Q3）；前三季約10%；2025年8.8%（含金量 低）</td></tr>
+            <tr><td>營業現金流／稅後淨利</td><td>2025年約107%（OCF 8.80億／淨利8.22億）；2026前三季約-10%（OCF -1.0億／淨利10.2億）</td></tr>
+            <tr><td>資本支出／營收</td><td>未取得精確資本支出；2025年投資現金流-5.2億約占營收8%（含金融資產）；楊梅新廠將提高2027-28支出</td></tr>
+            <tr><td>現金循環天數</td><td>2024年存貨周轉約113天加收款約60天（應付天數未取得）；2026年存貨與應收墊高</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.4 競爭優勢</h3>
+        <ul>
+          <li><b>類型：</b>轉換成本（醫療與資安認證、設計導入）；經濟規模（弱）</li>
+          <li><b>強度與期間：</b>中：客製化專案與認證使客戶換供應商成本高，期間約3-5年；但毛利率28%-35%、ROE 7.5%-14.7%顯示訂價權有限。</li>
+          <li><b>ROE 軌跡：</b>ROE 2022年17.4%、2023年14.3%、2024年14.7%、2025年7.5%、近4季12.1%（玩股網）；配息率約75%，保留盈餘率約25%，每股淨值成長偏慢。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.5 成長動能</h3>
+        <ul>
+          <li><b>營收驅動：</b>營收=出貨量×ASP：2026前三季應用占比 邊緣運算31%、醫療30%、網通25%、ODM14%；網通與視訊ODM成長最快；產品類別 IPC72%、週邊22%、其他6%；零組件漲價亦墊高ASP。</li>
+          <li><b>毛利率改善動能：</b>產品組合（高階視訊ODM、網通資安、醫療新機種毛利結構優）、規模、成本轉嫁訂價；逆風為記憶體與PCB漲價；稼動率因楊梅新廠2028才擴產而受限。</li>
+          <li><b>EPS 三大引擎：</b>EPS=ROE×權益／股數：近4季ROE約12%（2024年14.7%）、股東權益121.2億元（2025Q4為113.8億，+6.5%）、股數約1.766億股不變，成長主要靠ROE回升（營益率加業外收益）。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.6 經營假設（三情境）</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>情境</th><th>未來 3 年 EPS CAGR</th><th>對應企業價值</th></tr>
+            <tr><td>悲觀</td><td>-5%</td><td>營收持平、毛利率回落28%、業外收益減少，2029年EPS約6.3元；企業價值平庸。</td></tr>
+            <tr><td>高機率</td><td>+10%</td><td>營收年增約8%、營益率12-13%，2029年EPS約9.9元；企業價值平庸偏優質。</td></tr>
+            <tr><td>樂觀</td><td>+17%</td><td>網通資安、醫療AI、機器人放量且營益率15%以上，2029年EPS約11.8元；企業價值優質。</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ 市場估值（PEG / PE） ============ -->
+      <h2 class="section" id="valuation">市場估值<span>PEG / PE VALUATION</span></h2>
+
+      <div class="card">
+        <h3 class="sub">2.1 估值現況</h3>
+        <ul>
+          <li>近 4 季 EPS：7.84元（25Q4 2.12＋26Q1 0.96＋26Q2 2.34＋26Q3 2.42）</li>
+          <li>預估 G（未來 3–5 年 EPS CAGR）：約10%（未來3年EPS CAGR） — 依據：2026E EPS約7.3-7.8元（外部估全年7.34元，來源未標FactSet）；管理層預期2027穩健成長、本土法人看好明年營收雙位數成長；淨利含業外收益（淨利約為營業利益1.3-1.5倍）故G保守取10%，悲觀-5%、樂觀17%。</li>
+          <li><b>靜態 PE：</b>11.8x</li>
+          <li><b>動態 PE：</b>12.6x（2026E EPS 7.34元）</li>
+          <li><b>PEG：</b>1.2-1.3</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.2 PEG 區間對照</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>市場情緒</th><th>PEG 區間</th><th>目前是否符合</th></tr>
+            <tr><td>貪婪興奮</td><td>1.5–2.0</td><td></td></tr><tr><td>樂觀開心</td><td>1.2–1.5</td><td></td></tr><tr class="current"><td>過渡階段</td><td>0.8–1.2</td><td>✓</td></tr><tr><td>悲觀失望</td><td>0.6–0.8</td><td></td></tr><tr><td>恐懼絕望</td><td>0.4–0.6</td><td></td></tr>
+          </table>
+        </div>
+        <p>→ <b>市場情緒判斷：</b><span class="pill">過渡階段</span></p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.3 PE 預估區間</h3>
+        <ul>
+          <li>合理 PE 區間：10x – 14x</li>
+          <li>對應股價區間：74 – 104</li>
+          <li>便宜價：約70以下（PE約9.5x）　|　合理價：約85-95（PE約11.5-12.8x）　|　偏高價：約105（PE約14x）　|　昂貴價：125以上（PE約17x）</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.4 安全邊際三層級</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>層級</th><th>評估</th></tr>
+            <tr><td>市場估值 MOS</td><td>目前企業價值（合理價約90）減股價92.6，約-3%，無市場估值安全邊際</td></tr>
+            <tr><td>企業價值 MOS</td><td>3年後EPS約9.9元×PE 12約118元，較現價+28%（年化約8.5%）</td></tr>
+            <tr><td>投資組合 MOS</td><td>單檔試單倉2%，與其他IPC或邊緣AI持股合計控管族群集中度</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card"><h3 class="sub">2.5 FactSet 共識估值</h3><div class="tbl-wrap"><table><tr><th>指標</th><th>期間</th><th>數值</th></tr><tr><td>目標價中位數</td><td>12個月</td><td>NT$87</td></tr><tr><td>目標價最高／最低</td><td>12個月</td><td>NT$95／NT$79</td></tr><tr><td>目標價平均</td><td>12個月</td><td>NT$87</td></tr><tr><td>分析師人數（近期上修／下修）</td><td>2026-12-03</td><td>2位（上修0／下修1）</td></tr><tr><td>綜合評級分布</td><td>2026-12-03</td><td>買進0／優於大盤2／持有0／劣於大盤0／賣出0</td></tr><tr><td>前期目標價中位數</td><td>2026-04-09</td><td>NT$92（優於大盤1），較最新87下修</td></tr></table></div><p class="note">來源：<a href="https://www.cnyes.com/twstock/3022/research/finirating">鉅亨網個股預估頁（FactSet）</a>｜資料日期：2026-12-03</p><p class="note">限制：僅2位分析師樣本過小；EPS與營收共識未取得（鉅亨預估頁僅取得目標估值與評級）；目標估值日期早於12/17-18急漲，現價92.6已接近高標95。</p><p>與本報告推估的差異：自估合理價約85-95元，與FactSet目標價中位數87元相近，現價位於區間上緣；FactSet無EPS共識可與本報告10% G對照。</p></div>
+
+      <!-- ============ 股價生命週期定位 ============ -->
+      <h2 class="section" id="lifecycle">股價生命週期定位<span>SWING LIFECYCLE STAGE</span></h2>
+
+      <div class="card">
+        <h3 class="sub">3.1 技術面快照</h3>
+        <ul>
+          <li>股價 vs 50 / 150 / 200 DMA：股價92.6：50DMA 79.16（+17.0%）／150DMA 84.16（+10.0%）／200DMA 79.5（+16.5%）；50DMA仍低於150DMA</li>
+          <li>200 DMA 趨勢：上揚</li>
+          <li>近 6 個月波段高低點：創低</li>
+          <li>量價型態：量增價漲／量縮價跌（10日均量為50日均量2.39倍，近2日爆量）；6個月區間創低（2026-11-23低點，已反彈+45.6%）</li>
+          <li>股價乖離（季線）：+13.9%（季線60MA 81.31）</li>
+          <li>是否出現特定型態：W底雛形（2026-03低55.4，2026-11低約63.6墊高），未見VCP</li>
+        </ul>
+        <p class="note"><b>TradingView 實測數據</b>（TWSE:3022｜截至 2026-12-18 收盤）</p><ul><li>距歷史新高：-24.1%</li><li>52週高低位置：距52週高 -20.5%／距52週低 +67.2%</li><li>均線：50DMA 79.16（+17.0%）／150DMA 84.16（+10.0%）／200DMA 79.5（+16.5%）</li><li>200DMA斜率：+1.4%（上揚）</li><li>趨勢模板通過：6/7（未通過：50DMA高於150DMA與200DMA（50DMA 79.16低於150DMA 84.16））</li><li>RSI 70.9／ADX 25.1</li><li>10日相對量：3.00（10日相對成交量）</li></ul><p class="note">資料來源：TradingView；僅還原分割，不還原現金股利（2026-08-18除息3.5元）；報價依使用者TradingView方案可能延遲；現價取最後一根已收盤日K 2026-12-18收盤價；K線已通過完整性核對；6個月區間標籤為創低（2026-11-23低點，已反彈+45.6%）；成交量單位為股；12/18成交約811萬股</p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">3.2 階段判定</h3>
+        <p>→ <b>目前處於：</b><span class="pill">2 空多轉折</span></p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">3.3 主要風險識別</h3>
+        <ul>
+          <li>永久虧損風險：中</li>
+          <li>錯失機會風險：中</li>
+        </ul>
+      </div>
+
+      <!-- ============ VCP 型態與進出場 ============ -->
+      <h2 class="section" id="vcp">VCP 型態與進出場<span>VCP PATTERN &amp; ENTRY/EXIT</span></h2>
+      <div class="card">
+        <p>目前處於「2 空多轉折」，非多頭底部/上漲階段，VCP 型態分析暫不適用。</p>
+      </div>
+
+      <!-- ============ 投資組合建議（凱利公式） ============ -->
+      <h2 class="section" id="portfolio">投資組合建議<span>KELLY POSITION SIZING</span></h2>
+
+      <div class="card">
+        <h3 class="sub">5.1 倉位定位</h3>
+        <ul>
+          <li><b>類型：</b>試單倉</li>
+          <li><b>建議週期：</b>3-8個月（波段試單）；基本面驗證後可延長至18-36個月</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">5.2 下注比重（金字塔分批）</h3>
+        <ul>
+          <li>估計勝率：約45%</li>
+          <li>估計賠率：約1.7（目標約108、+17%；停損約83、-10%）</li>
+          <li>1/4 凱利公式下的最大下注比重：約3%（全凱利約12.6%的1/4）</li>
+          <li><b>目前建議買入：</b>合理價上緣：試單倉最多2%，不追高；拉回85以下加至3%（偏低價），70以下便宜價可到5%；停損參考83（-10%）或跌破200DMA 79.5。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">5.3 預先設定的賣出條件</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>賣出理由</th><th>觸發條件</th></tr>
+            <tr><td>錯判買進理由</td><td>2027年網通與視訊放量不如預期：單季營收連2季YoY低於10%，或毛利率回落28%以下</td></tr><tr><td>買進理由消失</td><td>月營收連3個月YoY轉負且毛利率低於28%，或大客戶專案遞延或取消</td></tr><tr><td>市場估值過高</td><td>股價高於約105（PE高於14x）或PEG高於1.5而EPS未同步上修，分批賣出</td></tr><tr><td>機會成本過高</td><td>同族群更低估值且成長相近（如樺漢預估PE約10.8x）或出現PEG低於0.8標的，分批換股</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ 後續觀測重點 ============ -->
+      <h2 class="section" id="watch">後續觀測重點<span>FORWARD WATCHLIST</span></h2>
+
+      <div class="card">
+        <h3 class="sub">質化催化劑</h3>
+        <ul><li>400G防火牆2027-2028量產，網通占比持續提升</li><li>醫療新機種（生理訊號主機、內視鏡、呼吸輔助）量產，毛利結構優</li><li>桃園楊梅新廠2028完工，擴大供應能量</li><li>邊緣AI與機器人題材帶動IPC族群評價重估</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">量化催化劑</h3>
+        <ul>
+          <li>下次法說會：待公告（2026年為3/18、2025年為3/28，預計2027年3月下旬）</li>
+          <li>下次財報公布：預計2027年3月（法定期限3/31）；12月營收約2027-01-10公布</li>
+        </ul>
+        <p><b>關鍵觀測指標：</b></p>
+        <ul><li>月營收YoY（11月8.34億年增98.6%）</li><li>單季毛利率是否維持30%以上（26Q3 32.25%）</li><li>營業利益率（26Q3 14.9%）與業外收益占比</li><li>營業現金流是否轉正（前三季-1.0億）</li><li>網通與醫療應用占比及存貨天數</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">觸發重新評估的條件</h3>
+        <ul><li>股價跌破200DMA約79.5或季線81.3，重新評估階段</li><li>股價漲破歷史新高122且量價配合，改判多頭上漲並啟動VCP分析</li><li>單季毛利率跌破28%或月營收YoY轉負</li><li>2027年法說會給出量化營收或毛利率指引</li><li>FactSet目標價中位數上修至100元以上</li></ul>
+      </div>
+
+      <!-- ============ 重要提醒 ============ -->
+      <h2 class="section" id="disclaimer">重要提醒<span>IMPORTANT NOTES</span></h2>
+      <div class="warn-box">
+        <p>本報告依「投資邏輯」框架建構，內容包含對企業價值、市場估值、技術面之分析判斷，<b>僅供投資邏輯思考之用，並非個別投資建議</b>。實際投資決策請依個人財務狀況、風險承受度與獨立判斷為準。</p>
+      </div>
+
+    </div>
+
+    <footer class="foot" id="sources">
+      <p style="margin-bottom:10px;"><b>資料來源：</b>鉅亨網個股預估頁（FactSet目標估值與評級，cnyes.com）、TradingView（日K／週K 價量，tv_technicals.py 計算）、富果研究法說會備忘錄（blog.fugle.tw）、wistock法說會整理（blog.wistock.ai）、自由時報（ec.ltn.com.tw）、中時Wantrich（wantrich.chinatimes.com）、uanalyze、玩股網ROE與現金流（wantgoo.com）、HiStock EPS（histock.tw）、DIGITIMES與Mordor Intelligence（IPC市場規模）</p>
+      <p>分析框架：投資邏輯（企業價值 × 市場估值 × 波段順向 × 投資組合）　|　由 deep-analysis workflow（stock-analysis skill 完整框架）產出　|　最後更新 2026-12-21</p>
+    </footer>
+
+  </div>
+</body>
+
+</html>
