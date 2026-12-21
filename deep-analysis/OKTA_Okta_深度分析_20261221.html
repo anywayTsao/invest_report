@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OKTA Okta　投資邏輯深度分析</title>
+  <meta property="og:title" content="OKTA Okta　投資邏輯深度分析">
+  <meta property="og:description" content="Okta基本面優質且連三季超標，但PEG約4、現價高於合理價上緣；新資金宜等待回落或FY28指引驗證。">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="OKTA Okta　投資邏輯深度分析">
+  <meta name="twitter:description" content="Okta基本面優質且連三季超標，但PEG約4、現價高於合理價上緣；新資金宜等待回落或FY28指引驗證。">
+  <style>
+    /* ============================================================
+       Design system 沿用 industry-tracker 的 navy/orange 風格
+       （.claude/skills/industry-tracker/resource/report_template.html），
+       只把正文換成 deep-analysis 自己的章節內容。
+       ============================================================ */
+    :root {
+      --navy: #1F3A5F;
+      --navy-d: #15233B;
+      --orange: #E8853B;
+      --text: #1E293B;
+      --text-dim: #64748B;
+      --border: #E2E8F0;
+      --bg: #fff;
+      --paper: #fff;
+      --green: #16A34A;
+      --green-d: #15803D;
+      --green-bg: #F0FDF4;
+      --red: #DC2626;
+      --red-d: #B91C1C;
+      --red-bg: #FEF2F2;
+      --amber: #F59E0B;
+      --amber-d: #92400E;
+      --amber-bg: #FFF8E1;
+      --thead: #EDEEF1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 14px;
+      background: var(--bg);
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 24px auto;
+      background: var(--paper);
+      padding: 0 0 40px;
+    }
+
+    a {
+      color: var(--navy);
+    }
+
+    .banner {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-d) 100%);
+      color: #fff;
+      padding: 36px 44px 30px;
+    }
+
+    .banner .label {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      color: #9DB2CE;
+      font-weight: 700;
+    }
+
+    .banner h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 8px 0 10px;
+      line-height: 1.4;
+    }
+
+    .banner .sub {
+      font-size: 13px;
+      color: #C9D6E8;
+      line-height: 1.8;
+    }
+
+    .banner .badges {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 12px;
+    }
+
+    /* 錨點導覽列 */
+    nav.subnav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--paper);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      padding: 0 44px;
+    }
+
+    nav.subnav a {
+      white-space: nowrap;
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 13px 12px;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav.subnav a:hover {
+      color: var(--navy);
+      border-bottom-color: var(--orange);
+    }
+
+    nav.subnav a.home-link {
+      color: var(--navy);
+      border-right: 1px solid var(--border);
+      margin-right: 6px;
+      padding-right: 16px;
+    }
+
+    nav.subnav a.home-link:hover {
+      color: var(--orange);
+      border-bottom-color: var(--orange);
+    }
+
+    .body-wrap {
+      padding: 32px 44px 0;
+    }
+
+    .exec {
+      background: var(--amber-bg);
+      border-left: 5px solid var(--amber);
+      border-radius: 6px;
+      padding: 20px 26px;
+      margin-bottom: 20px;
+    }
+
+    .exec .exec-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-d);
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .exec p {
+      font-size: 14.5px;
+      line-height: 1.85;
+      color: #1F2937;
+    }
+
+    .exec b {
+      color: var(--amber-d);
+    }
+
+    h2.section {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      border-left: 5px solid var(--navy);
+      padding-left: 14px;
+      margin: 44px 0 18px;
+      scroll-margin-top: 54px;
+    }
+
+    h2.section span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    h3.sub {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy-d);
+      margin: 26px 0 12px;
+    }
+
+    p {
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-bottom: 14px;
+    }
+
+    ul li {
+      margin-bottom: 6px;
+      line-height: 1.7;
+    }
+
+    ul.checklist {
+      list-style: none;
+      padding-left: 2px;
+    }
+
+    ul.checklist li::before {
+      content: "⬜ ";
+      color: var(--text-dim);
+    }
+
+    ul.checklist li.checked::before {
+      content: "✅ ";
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+
+    .card h3.sub:first-child {
+      margin-top: 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 8px 0 20px;
+    }
+
+    .stat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 7px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .stat .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+
+    .stat .v {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-top: 5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 18px;
+      font-size: 12.8px;
+    }
+
+    thead th {
+      background: var(--thead);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td,
+    tr td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    tr th {
+      background: var(--thead);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.current td {
+      background: var(--amber-bg);
+      font-weight: 700;
+      color: var(--amber-d);
+    }
+
+    .tbl-wrap {
+      overflow-x: auto;
+    }
+
+    /* 建議戰略 / 情緒判斷 用色語意膠囊（pos=綠／warn=橘／neg=紅／空字串=中性navy） */
+    .pill {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 14px;
+      background: #F1F5F9;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .pill.pos {
+      background: var(--green-bg);
+      color: var(--green-d);
+      border-color: transparent;
+    }
+
+    .pill.neg {
+      background: var(--red-bg);
+      color: var(--red-d);
+      border-color: transparent;
+    }
+
+    .pill.warn {
+      background: var(--amber-bg);
+      color: var(--amber-d);
+      border-color: transparent;
+    }
+
+    span.g {
+      color: var(--green-d);
+      font-weight: 700;
+    }
+
+    span.r {
+      color: var(--red-d);
+      font-weight: 700;
+    }
+
+    span.w {
+      color: var(--amber-d);
+      font-weight: 700;
+    }
+
+    .warn-box {
+      background: var(--red-bg);
+      border: 1px solid #FECACA;
+      border-left: 4px solid var(--red);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 10px 0 18px;
+      font-size: 13px;
+      line-height: 1.75;
+      color: #7F1D1D;
+    }
+
+    .warn-box b {
+      color: var(--red-d);
+    }
+
+    /* ---- 投資重點快照（簡易分析區塊）專用樣式 ---- */
+    .snap-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .snap-hero .snap-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.5;
+    }
+
+    .snap-hero .snap-desc {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-top: 4px;
+      line-height: 1.7;
+    }
+
+    .snap-eps {
+      text-align: right;
+    }
+
+    .snap-eps .v {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .snap-eps .v.pos {
+      color: var(--green-d);
+    }
+
+    .snap-eps .v.neg {
+      color: var(--red-d);
+    }
+
+    .snap-eps .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    .snap-hist {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 8px 0 20px;
+    }
+
+    .kpi {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid #94A3B8;
+      border-radius: 7px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .kpi.pos {
+      border-top-color: var(--green);
+    }
+
+    .kpi.neg {
+      border-top-color: var(--red);
+    }
+
+    .kpi.warn {
+      border-top-color: var(--amber);
+    }
+
+    .kpi .v {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .kpi .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.5;
+      margin-top: 5px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 8px 0 20px;
+    }
+
+    .pillar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+
+    .pillar .ptype {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--orange);
+    }
+
+    .pillar .ptitle {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 4px 0;
+    }
+
+    .pillar .pkey {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .pillar ul {
+      padding-left: 18px;
+      margin-bottom: 0;
+      font-size: 12.8px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-d);
+      background: var(--amber-bg);
+      padding: 1px 8px;
+      border-radius: 10px;
+      margin-left: 6px;
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: -8px;
+    }
+
+    @media (max-width: 900px) {
+
+      .kpis,
+      .pillars {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .kpis,
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+
+      .snap-eps {
+        text-align: left;
+      }
+    }
+
+    footer.foot {
+      margin-top: 40px;
+      padding: 20px 44px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.8;
+      scroll-margin-top: 54px;
+    }
+
+    @media (max-width: 900px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .banner,
+      .body-wrap {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      nav.subnav {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      footer.foot {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      table {
+        font-size: 11.5px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .page {
+        margin: 0;
+        max-width: 100%;
+      }
+
+      nav.subnav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <div class="banner">
+      <div class="label">DEEP ANALYSIS · 深度分析</div>
+      <h1>OKTA Okta — 投資邏輯深度分析</h1>
+      <div class="sub">當前股價：223.88(2026-12-18收盤；盤後約227.77) USD　|　當前 PE：GAAP約107倍/非GAAP約57倍(近4季)　|　52 週區間：62.66 – 244.99(2026-12-03)</div>
+      <div class="badges">
+        <span class="badge">分析日期 2026-12-21</span>
+        <span class="badge">框架：五大商業邏輯＋PE/PEG＋生命週期＋VCP＋凱利</span>
+        <span class="badge">目前階段：4 多頭上漲</span>
+        <span class="badge">建議戰略：繼續持有</span>
+      </div>
+    </div>
+
+    <nav class="subnav">
+      <a class="home-link" href="../index.html">← 回首頁</a>
+      <a href="#summary">結論摘要</a>
+      <a href="#snapshot">投資重點快照</a>
+      <a href="#enterprise">企業價值</a>
+      <a href="#valuation">市場估值</a>
+      <a href="#lifecycle">生命週期</a>
+      <a href="#vcp">VCP進出場</a>
+      <a href="#portfolio">投資組合</a>
+      <a href="#watch">後續觀測</a>
+      <a href="#disclaimer">重要提醒</a>
+      <a href="#sources">資料來源</a>
+    </nav>
+
+    <div class="body-wrap">
+
+      <!-- ============ 結論摘要 ============ -->
+      <h2 class="section" id="summary">結論摘要<span>SUMMARY</span></h2>
+      <div class="exec">
+        <div class="exec-label">EXECUTIVE SUMMARY · 一句話總結</div>
+        <p>Okta基本面優質且連三季超標，但PEG約4、現價高於合理價區間上緣約65%；AI Agent身分故事尚無營收驗證，新資金宜等待回落至$135以下或FY28指引驗證。</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="l">企業價值</div><div class="v">優質</div></div>
+        <div class="stat"><div class="l">市場估值</div><div class="v">昂貴</div></div>
+        <div class="stat"><div class="l">股價階段</div><div class="v">4 多頭上漲</div></div>
+        <div class="stat"><div class="l">建議倉位</div><div class="v">暫不投資 0%(既有持股依估值分批減碼)</div></div>
+      </div>
+
+      <div class="card">
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>維度</th><th>結論</th><th>信心度</th></tr>
+            <tr><td>企業價值</td><td>優質</td><td>中</td></tr>
+            <tr><td>市場估值</td><td>昂貴（PEG ≈ 3.7-4.4）</td><td>中</td></tr>
+            <tr><td>股價階段</td><td>4 多頭上漲</td><td>中</td></tr>
+            <tr><td>建議戰略</td><td><span class="pill ">繼續持有</span></td><td>—</td></tr>
+            <tr><td>建議倉位</td><td>暫不投資 0%(既有持股依估值分批減碼)</td><td>—</td></tr>
+          </table>
+        </div>
+        <h3 class="sub">主要風險</h3>
+        <ul><li>估值透支：非GAAP動態PE約56倍、PEG約4，成長不如預期將殺估值</li><li>Q4 cRPO與EPS指引低於預期，成長加速未確認</li><li>Palo Alto加CyberArk、Microsoft與SailPoint等競爭壓縮市占與定價</li></ul>
+        <h3 class="sub">主要催化劑</h3>
+        <ul><li>FY28財測與Q4財報(約2027年3月初)</li><li>AI Agent身分營收揭露與Okta for AI Agents放量</li><li>新產品交叉銷售、大型企業與美國聯邦訂單</li></ul>
+      </div>
+
+      <!-- ============ 投資重點快照（原「簡易分析」報告的全部內容） ============ -->
+      <h2 class="section" id="snapshot">投資重點快照<span>SNAPSHOT · 簡易分析完整內容</span></h2>
+
+      <div class="card">
+        <div class="snap-hero">
+          <div>
+            <div class="snap-title">Okta (OKTA) · 雲端身分識別平台 · AI Agent 身分敘事 vs 約56倍動態本益比</div>
+            <div class="snap-desc">資訊安全/身分識別(IAM) SaaS · 訂閱營收約98%(Workforce Identity加Auth0客戶身分，細項占比未揭露) · 全球逾2萬客戶 · 成長後期(營收年增約12%)</div>
+          </div>
+          <div class="snap-eps">
+            <div class="v pos">3.50</div>
+            <div class="l">FY2026(截至2026/1/31，非GAAP；GAAP為1.31) EPS（USD）· 截至 2026-12-21</div>
+          </div>
+        </div>
+        <div class="snap-hist">FY2025 非GAAP EPS 2.81｜Q3 FY27 非GAAP EPS 1.04｜FY2026 營收 +12%</div>
+      </div>
+
+      <div class="exec">
+        <div class="exec-label">THESIS · 核心論述</div>
+        <p><b>Okta</b> 是獨立身分識別龍頭，FY27 營收指引約32.4億美元(+11%)、非GAAP營益率26%、FCF率30%，並以 AI Agent 身分管理作為第二成長曲線。<span class='g'>連三季財測全數超標、cRPO 年增15%、Q3 出現史上最大兩筆訂單</span>。核心張力：<span class='r'>股價年初至今約+159%，動態PE約56倍、PEG約4，已透支尚未貢獻營收的 AI Agent 題材</span>，且Q4 cRPO指引降至12-13%。成敗關鍵是FY28 AI Agent營收能否揭露並使成長加速至15%以上。管理層連續保守指引並超標，可信度高。</p>
+      </div>
+
+      <div class="kpis"><div class="kpi pos"><div class="v">$834M</div><div class="l">Q3 FY27營收<br>年增12%(訂閱+13%)</div></div><div class="kpi pos"><div class="v">$2.67B</div><div class="l">cRPO年增15%<br>總RPO首度突破$50億</div></div><div class="kpi warn"><div class="v">27%</div><div class="l">Q3非GAAP營益率<br>GAAP僅12%</div></div><div class="kpi pos"><div class="v">30%</div><div class="l">FY27 FCF率指引<br>FCF約$9.6-9.7億</div></div><div class="kpi neg"><div class="v">56x</div><div class="l">動態PE(FY27E非GAAP 3.99)<br>PEG約4</div></div><div class="kpi pos"><div class="v">$2.25B</div><div class="l">現金及短期投資<br>可轉債已清償無負債</div></div></div>
+
+      <h3 class="sub">KEY SWING FACTORS · 三大支柱</h3>
+      <div class="pillars"><div class="pillar"><div class="ptype">GROWTH</div><div class="ptitle">成長動能</div><div class="pkey">cRPO +15%、新產品占bookings逾30%、$1M以上ACV客戶年增逾20%</div><ul><li>Q3營收$834M(+12%)，訂閱$819M(+13%)；FY27營收指引由31.7-31.9億三度上調至32.41-32.45億美元</li><li>新產品(OIG等)占bookings逾30%，含新產品交易ACV平均提升約40%；夥伴來源ARR年增逾130%</li><li>Okta for AI Agents於4/30 GA，AI客戶數Q3翻倍以上，但尚未重大貢獻；管理層預期FY28才可能揭露規模</li></ul></div><div class="pillar"><div class="ptype">MOAT</div><div class="ptitle">護城河</div><div class="pkey">轉換成本加中立性：跨平台身分層，對抗Microsoft/Amazon/Google自家身分系統</div><ul><li>身分系統深度嵌入客戶SSO、MFA與帳號生命週期流程，更換需重整大量應用整合，轉換成本高</li><li>中立性：McKinnon稱Microsoft想打垮Okta已15年；多雲多平台客戶偏好中立身分層</li><li>非GAAP毛利率82%、客戶逾2萬；但前五大(含Microsoft)合計僅占IAM市場約25-30%，Okta並非獨佔</li></ul></div><div class="pillar"><div class="ptype">RISK</div><div class="ptitle">風險</div><div class="pkey">估值透支，加上Palo Alto整合CyberArk、Microsoft與SailPoint夾擊</div><ul><li>股價高點$244.99(12/3)後7個交易日回檔19%，現價$223.88；GAAP本益比約107倍、非GAAP約57倍</li><li>Palo Alto於2026/2/11完成約$250億收購CyberArk，成為涵蓋PAM、IGA、IdP的全堆疊對手</li><li>GAAP營益率近4季僅約10%，非GAAP與GAAP營益差距約占營收21%(主要為股票薪酬與攤銷)</li></ul></div></div>
+
+      <div class="card">
+        <h3 class="sub">損益軌跡 （FY2024–FY2026 與 Q3 FY27；營收單位：百萬美元）</h3>
+        <div class="tbl-wrap"><table><tr><th>項目</th><th>FY2024</th><th>FY2025</th><th>FY2026</th><th>Q3 FY27</th></tr><tr><td>營收(百萬美元)</td><td>2263</td><td>2610</td><td>2919</td><td>834</td></tr><tr><td>毛利率</td><td>GAAP 74%/非GAAP 80%</td><td>GAAP 76%/非GAAP 82%</td><td>GAAP 77%/非GAAP 82%</td><td>GAAP 80%/非GAAP 82%</td></tr><tr><td>營益率</td><td>GAAP -23%/非GAAP 14%</td><td>GAAP -3%/非GAAP 22%</td><td>GAAP 5%/非GAAP 26%</td><td>GAAP 12%/非GAAP 27%</td></tr><tr><td>EPS(USD)</td><td>GAAP -2.17/非GAAP 1.60</td><td>GAAP 0.06/非GAAP 2.81</td><td>GAAP 1.31/非GAAP 3.50</td><td>GAAP 0.67/非GAAP 1.04</td></tr><tr><td>ROE</td><td>-6.0%</td><td>0.4%</td><td>3.4%</td><td>—</td></tr></table></div>
+        <p class="note">FY指結束於次年1/31(FY2026約等於CY2025)；ROE=GAAP淨利/期末權益(FY24淨損355、權益5,888；FY25淨利28、權益6,405；FY26淨利235、權益6,999，百萬美元)；數字取自SEC 8-K Exhibit 99.1，未發現來源出入。</p>
+        <h3 class="sub">近 5 季損益</h3>
+        <div class="tbl-wrap"><table><tr><th>季別</th><th>營收(百萬美元)</th><th>毛利率</th><th>EPS(USD)</th></tr><tr><td>Q3 FY26</td><td>742</td><td>非GAAP 81%</td><td>非GAAP 0.82(GAAP 0.24)</td></tr><tr><td>Q4 FY26</td><td>761</td><td>非GAAP 82%</td><td>非GAAP 0.90(GAAP 0.35)</td></tr><tr><td>Q1 FY27</td><td>765</td><td>非GAAP 82%</td><td>非GAAP 0.91(GAAP 0.42)</td></tr><tr><td>Q2 FY27</td><td>805</td><td>非GAAP 82%</td><td>非GAAP 1.05(GAAP 0.65)</td></tr><tr><td>Q3 FY27</td><td>834</td><td>非GAAP 82%</td><td>非GAAP 1.04(GAAP 0.67)</td></tr></table></div>
+        <p class="note">營收連5季年增約11-12%；Q4 FY27指引營收$837-841M(+10-11%)、cRPO $2.818-2.828B(+12-13%)、非GAAP EPS 0.97-0.99，低於市場預期約1.03。</p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">KEY WATCH 關鍵觀察點</h3>
+        <ul><li>FY27財測三度上調：營收由31.7-31.9億升至32.41-32.45億美元，非GAAP EPS由3.74-3.82升至3.98-4.00，FCF由8.5-8.8億升至9.6-9.7億美元</li><li>Q3 cRPO $26.7億(+15%)、RPO首度突破$50億(+17%)；但Q4 cRPO指引12-13%，較Q3減速</li><li>新產品占bookings逾30%，含新產品交易ACV提升約40%；$1M以上ACV客戶年增逾20%；Q3有史上最大兩筆訂單(皆為Fortune 100)</li><li>Q3非GAAP營益率27%、GAAP 12%(去年同期3%)；Q4指引24-25%，因加碼業務與研發投資</li><li>近3場財報指引達成率 3/3(Q1-Q3 FY27營收與非GAAP EPS均超過指引上緣：765 vs 749-753、805 vs 790-794、834 vs 813-817；EPS 0.91/1.05/1.04 vs 0.84-0.86/0.95-0.97/0.92-0.94)；管理層可信度：高(但財測偏保守，NRR與AI Agent營收不給絕對數字)</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">催化劑 CATALYSTS</h3>
+        <ul><li>Q4 FY27財報與FY28財測(推估2027年3月初)：驗證cRPO能否維持12%以上<span class="tag">（待驗證）</span></li><li>Okta for AI Agents與Cross App Access：管理層預期FY28可能揭露AI Agent營收規模<span class="tag">（醞釀中）</span></li><li>新產品(OIG、特權存取)交叉銷售與大型企業、美國聯邦訂單(前10大交易有3筆為聯邦)<span class="tag">（進行中）</span></li><li>合作夥伴通路：夥伴來源ARR年增逾130%，夥伴參與全部前20大交易<span class="tag">（進行中）</span></li><li>資安市場擴張：BofA 12/18重新納入資安股並預估資安市場由2025年$2,090億增至2030年$4,120億<span class="tag">（結構性）</span></li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">主要風險 KEY RISKS</h3>
+        <ul><li>估值：現價$223.88，GAAP本益比約107倍、非GAAP約57倍、PEG約4，遠高於成長約12-13%的合理區間</li><li>成長：Q4 cRPO指引12-13%(Q3為15%)，非GAAP EPS指引0.97-0.99低於預期約1.03，成長加速尚未確認</li><li>競爭：Palo Alto完成約$250億收購CyberArk；Microsoft Entra、Amazon、Google自家身分系統；SailPoint、CrowdStrike亦搶AI Agent身分</li><li>題材：AI Agent營收尚不重大；TIKR指出CrowdStrike Falcon Guardian與SailPoint AI相關ARR已逾$1億，Okta未揭露同類數字</li><li>內部人：CFO Tighe 12/16以均價約$207賣出5.7萬股(約$1,180萬，10b5-1計畫)，CRO Addison 12/10賣出16,624股(約$330萬)</li><li>盈餘品質：GAAP營益率近4季約10%；非GAAP稀釋股數約1.84億與去年持平(回購僅抵銷股票薪酬稀釋)；曾有資安事件聲譽風險(細節本次未查證)</li></ul>
+        <p class="note">估值提醒：PEG約4(非GAAP動態PE約56倍除以G約13%)，高於貪婪興奮區間(1.5-2.0)；股價已反映AI Agent身分的樂觀預期，企業價值MOS為負。｜ 生命週期：公司層面：成長後期(營收年增10-12%、cRPO年增12-15%、FCF率30%)；AI Agent身分為尚未驗證的第二曲線，若成真可能使產業重回放量成長</p>
+      </div>
+
+      <!-- ============ 企業價值分析（五大商業邏輯） ============ -->
+      <h2 class="section" id="enterprise">企業價值分析<span>FIVE-PILLAR BUSINESS LOGIC</span></h2>
+
+      <div class="card">
+        <h3 class="sub">1.1 經營團隊</h3>
+        <ul>
+          <li><b>資訊透明度：</b>主動揭露cRPO、RPO、$1M以上客戶成長、前10大訂單結構與買回；但不揭露絕對NRR、Auth0成長率與AI Agent ARR，透明度中上</li>
+          <li><b>言行一致性：</b>Q1-Q3 FY27營收與非GAAP EPS皆超出指引上緣，FY27財測三度上調；戰略(身分平台、AI Agent、大型企業)前後一致；指引偏保守</li>
+          <li><b>資本配置：</b>專注本業(加碼GTM與R&D)加小型併購(Axiom Security，2025/9)加庫藏股($10億授權、剩$4.95億；H1買回$3.72億)，並以現金$3.5億清償可轉債；買回僅抵銷股票薪酬稀釋，對EPS成長空間中性</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.2 產業趨勢</h3>
+        <ul>
+          <li><b>產業生命週期：</b>成長期偏後段：IAM市場約$260-290億(2025/26)、預估CAGR約10-11%；AI Agent身分為導入期新增量。依據：Okta營收年增約12%、cRPO年增15%</li>
+          <li><b>市場規模：</b>TAM IAM市場2025約$259.6億至2030約$426.1億(MarketsandMarkets，CAGR 10.4%)；整體資安市場2025約$2,090億至2030約$4,120億(BofA) ／ SAM IAM(工作人員身分加客戶身分)約$287.8億(2026，MarketsandMarkets)；AI Agent身分另有增量，尚無可靠規模估計 ／ SOM Okta FY27營收約$32.4億，約占IAM市場11%(粗估，營收口徑與市場報告口徑不同)；前五大(Microsoft、Ping、IBM、Okta、Oracle)合計約25-30%</li>
+          <li><b>競爭格局：</b>Microsoft Entra(最大對手，平台綁定)、Palo Alto(收購CyberArk，PAM加IGA加IdP全堆疊)、SailPoint(身分治理)、Ping Identity、CrowdStrike(AI Agent身分)、Amazon與Google雲端原生身分；競爭強度高</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.3 商業模式</h3>
+        <ul>
+          <li><b>價值主張：</b>中立、跨雲的身分識別與存取控管平台(SSO、MFA、治理、特權存取、Auth0客戶身分)，並延伸至AI Agent身分管理</li>
+          <li><b>目標客群與通路：</b>全球逾2萬家企業客戶(大型企業與美國聯邦為重點)；直銷加合作夥伴通路(夥伴來源ARR年增逾130%)</li>
+        </ul>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>含金量指標</th><th>數值</th></tr>
+            <tr><td>營業利益率</td><td>Q3 FY27 GAAP 12%/非GAAP 27%(近4季GAAP約10%)（含金量 低）</td></tr>
+            <tr><td>營業現金流／稅後淨利</td><td>FY26 OCF $884M / GAAP淨利$235M約376%(對非GAAP淨利$646M約137%)，差距主要為股票薪酬與遞延收入</td></tr>
+            <tr><td>資本支出／營收</td><td>FY26資本支出$9M加資本化軟體$12M，約占營收0.7%</td></tr>
+            <tr><td>現金循環天數</td><td>約為負值(先收款；RPO $50.2億)，DSO與DPO未逐項查證</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.4 競爭優勢</h3>
+        <ul>
+          <li><b>類型：</b>轉換成本、網絡效應(整合生態)、品牌(獨立身分供應商)</li>
+          <li><b>強度與期間：</b>轉換成本中高、網絡效應中；預估可持續5-10年，但面臨Microsoft平台綁定與Palo Alto全堆疊整合的侵蝕</li>
+          <li><b>ROE 軌跡：</b>GAAP ROE：FY24 -6.0%、FY25 0.4%、FY26 3.4%，保留盈餘率100%(不配息)；權益$70.7億(Q3 FY27)；ROE偏低因股票薪酬與商譽攤銷</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.5 成長動能</h3>
+        <ul>
+          <li><b>營收驅動：</b>訂閱占約98%(Q3 $819M/$834M)；客戶逾2萬、$1M以上ACV客戶+20%、新產品占bookings逾30%、含新產品交易ACV約+40%；專業服務轉給夥伴形成約1點營收逆風</li>
+          <li><b>毛利率改善動能：</b>規模與營運槓桿(非GAAP營益率FY25 22%、FY26 26%、FY27E 26%)、GAAP毛利率由74%升至80%(雲端成本與產品組合)；但Q4起加碼GTM與R&D，營益率短期不再擴張</li>
+          <li><b>EPS 三大引擎：</b>EPS=ROE x 權益/股數：ROE低(約3%)、權益9個月僅+1%、非GAAP稀釋股數約1.84億持平(回購僅抵銷稀釋)；EPS成長主要靠營運槓桿與利息收入，而非減股</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.6 經營假設（三情境）</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>情境</th><th>未來 3 年 EPS CAGR</th><th>對應企業價值</th></tr>
+            <tr><td>悲觀</td><td>約5%</td><td>營收成長降至8-9%、營益率停滯26%、被Microsoft與Palo Alto搶單，FY30E EPS約4.6；企業價值平庸</td></tr>
+            <tr><td>高機率</td><td>約13%</td><td>營收年增10-12%、非GAAP營益率緩升至28%、回購抵銷稀釋；FY27E 3.99至FY30E約5.8；企業價值優質</td></tr>
+            <tr><td>樂觀</td><td>約20%</td><td>AI Agent身分使營收成長回升至15%以上、營益率30%，FY30E EPS約6.9；企業價值頂尖</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ 市場估值（PEG / PE） ============ -->
+      <h2 class="section" id="valuation">市場估值<span>PEG / PE VALUATION</span></h2>
+
+      <div class="card">
+        <h3 class="sub">2.1 估值現況</h3>
+        <ul>
+          <li>近 4 季 EPS：非GAAP 3.90(GAAP 2.09)，近4季=Q4 FY26至Q3 FY27</li>
+          <li>預估 G（未來 3–5 年 EPS CAGR）：約13%(區間10-16%) — 依據：營收成長10-12%加營益率溫和擴張；對照TIKR非GAAP EPS 3.99(FY27)至5.05(FY29)約12.5%年複合，Trefis預估FY28淨利+14.7%(皆非FactSet)</li>
+          <li><b>靜態 PE：</b>57.4x(非GAAP，近4季3.90)；GAAP 107x</li>
+          <li><b>動態 PE：</b>56.1x(FY27E非GAAP 3.99)；約50x(FY28E約4.5，推估)</li>
+          <li><b>PEG：</b>3.7-4.4</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.2 PEG 區間對照</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>市場情緒</th><th>PEG 區間</th><th>目前是否符合</th></tr>
+            <tr class="current"><td>貪婪興奮</td><td>1.5–2.0</td><td>✓</td></tr><tr><td>樂觀開心</td><td>1.2–1.5</td><td></td></tr><tr><td>過渡階段</td><td>0.8–1.2</td><td></td></tr><tr><td>悲觀失望</td><td>0.6–0.8</td><td></td></tr><tr><td>恐懼絕望</td><td>0.4–0.6</td><td></td></tr>
+          </table>
+        </div>
+        <p>→ <b>市場情緒判斷：</b><span class="pill">貪婪興奮</span></p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.3 PE 預估區間</h3>
+        <ul>
+          <li>合理 PE 區間：20x – 32x</li>
+          <li>對應股價區間：約90 – 約145</li>
+          <li>便宜價：約80以下(約18x FY28E)　|　合理價：約105-135(23-30x FY28E)　|　偏高價：約150-170　|　昂貴價：180以上</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.4 安全邊際三層級</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>層級</th><th>評估</th></tr>
+            <tr><td>市場估值 MOS</td><td>約-$100(目前企業價值約$125，現價高出約45%)</td></tr>
+            <tr><td>企業價值 MOS</td><td>約-$65(FY30E EPS約5.8乘PE 25-30倍約$145-173，中位約$160，仍低於現價約28%)</td></tr>
+            <tr><td>投資組合 MOS</td><td>單一標的上限約2%(試單倉)，且避免與CRWD、PANW等資安股過度集中於同一主題</td></tr>
+          </table>
+        </div>
+      </div>
+
+      
+
+      <!-- ============ 股價生命週期定位 ============ -->
+      <h2 class="section" id="lifecycle">股價生命週期定位<span>SWING LIFECYCLE STAGE</span></h2>
+
+      <div class="card">
+        <h3 class="sub">3.1 技術面快照</h3>
+        <ul>
+          <li>股價 vs 50 / 150 / 200 DMA：股價223.88高於50DMA約206(+8.7%)與100DMA約213；200DMA來源出入(Investing顯示202，另一頁面約137)，股價皆在其上</li>
+          <li>200 DMA 趨勢：上揚</li>
+          <li>近 6 個月波段高低點：墊高</li>
+          <li>量價型態：量能資料未取得；12/3財報後單日+15%創52週高，隨後7個交易日回檔19%至約198，12/14-12/18反彈約13%(12/18單日+5.2%)</li>
+          <li>股價乖離（季線）：約+9%(相對50DMA近似，60MA未取得)</li>
+          <li>是否出現特定型態：無(急漲後高檔震盪，非標準VCP)</li>
+        </ul>
+        
+      </div>
+
+      <div class="card">
+        <h3 class="sub">3.2 階段判定</h3>
+        <p>→ <b>目前處於：</b><span class="pill">4 多頭上漲</span></p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">3.3 主要風險識別</h3>
+        <ul>
+          <li>永久虧損風險：高</li>
+          <li>錯失機會風險：低</li>
+        </ul>
+      </div>
+
+      <!-- ============ VCP 型態與進出場 ============ -->
+      <h2 class="section" id="vcp">VCP 型態與進出場<span>VCP PATTERN &amp; ENTRY/EXIT</span></h2>
+      <div class="card">
+        <h3 class="sub">4.1 VCP結構檢視</h3><ul><li>檢視級別：週K(資料不足，未能機械計算)</li><li>收縮次數：資料不足，無法機械計算(TradingView額度用盡)</li><li>回檔幅度遞減：資料不足，無法機械計算</li><li>最後一次回檔小於5%：資料不足，無法機械計算</li><li>口袋支點：資料不足，無法機械計算</li><li>是否創新高：未創歷史新高(2021年高點約$294，本次未查證)；現價距52週高點$244.99約-8.6%</li><li>量價型態：資料不足，無法機械計算</li></ul><h3 class="sub">4.2 可能進場點</h3><div class="tbl-wrap"><table><tr><th>進場點</th><th>條件是否成立</th><th>對應停損</th><th>建議下注</th></tr><tr><td>凹洞量能點</td><td>資料不足，無法判定(TradingView額度用盡)</td><td>凹洞量當週最低點(數字未取得)</td><td>約20%</td></tr><tr><td>帶量突破點</td><td>未成立：股價仍低於12/3高點$244.99約8.6%，尚未帶量突破；現價亦不符估值面</td><td>若突破$244.99，跌破突破紅K最低價或基準價-7%(約$228)</td><td>約50%</td></tr><tr><td>回測成功點</td><td>未成立(需回測量縮後收盤前帶量三盤過)</td><td>跌破三盤過最低點；最大虧損不超過10%</td><td>約30%</td></tr></table></div><h3 class="sub">4.3 七大供需轉折訊號</h3><ul class="checklist"><li>極限大量</li><li>超買反轉（季線乖離 >50% / 80%）</li><li>產業逆風</li><li>利多不漲</li><li>利空下跌</li><li>量價背離</li><li>大量黑K</li></ul>
+      </div>
+
+      <!-- ============ 投資組合建議（凱利公式） ============ -->
+      <h2 class="section" id="portfolio">投資組合建議<span>KELLY POSITION SIZING</span></h2>
+
+      <div class="card">
+        <h3 class="sub">5.1 倉位定位</h3>
+        <ul>
+          <li><b>類型：</b>暫不投資</li>
+          <li><b>建議週期：</b>不適合(現價)；回到合理價以下可設18-36個月</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">5.2 下注比重（金字塔分批）</h3>
+        <ul>
+          <li>估計勝率：約30%(12個月，現價進場)</li>
+          <li>估計賠率：約0.4(上檔至$260約+16%；下檔至$135約-40%)</li>
+          <li>1/4 凱利公式下的最大下注比重：0%(估值面Kelly為負)；戰術波段上限約2.5%</li>
+          <li><b>目前建議買入：</b>現價高於昂貴價(180以上)，建議0%；分批：合理價(約105-135)2%、偏低價3%、便宜價(約80以下)5%；既有持股估值透支時分批減碼</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">5.3 預先設定的賣出條件</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>賣出理由</th><th>觸發條件</th></tr>
+            <tr><td>錯判買進理由</td><td>FY28指引營收成長低於10%且cRPO成長低於11%，或FY28 AI Agent仍未達揭露門檻，代表成長加速判斷錯誤</td></tr><tr><td>買進理由消失</td><td>NRR明顯下滑、大客戶轉向Microsoft Entra或Palo Alto與CyberArk整合方案，或發生重大自家資安事件</td></tr><tr><td>市場估值過高</td><td>動態PE高於45x或PEG高於2(目前約56x、PEG約4，已觸發)，逢高分批減碼</td></tr><tr><td>機會成本過高</td><td>同業(如CRWD、PANW、ZS)PEG低於2且成長更快時換股；或Okta預期報酬低於現金加風險溢酬</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ 後續觀測重點 ============ -->
+      <h2 class="section" id="watch">後續觀測重點<span>FORWARD WATCHLIST</span></h2>
+
+      <div class="card">
+        <h3 class="sub">質化催化劑</h3>
+        <ul><li>首度揭露AI Agent ARR並達$1億等級，可上調G至15%以上</li><li>FY28指引營收成長回升至12%以上且cRPO維持14%以上</li><li>夥伴通路放大(夥伴參與全部前20大交易、交易規模約為直銷4倍)</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">量化催化劑</h3>
+        <ul>
+          <li>下次法說會：待公告(推估2027年3月初，去年為2026-03-04)</li>
+          <li>下次財報公布：待公告(Q4 FY27，推估2027年3月初；10-K隨後)</li>
+        </ul>
+        <p><b>關鍵觀測指標：</b></p>
+        <ul><li>cRPO年增率(Q4指引12-13%，高於14%為加速)</li><li>AI Agent營收或ARR揭露</li><li>NRR(目前僅說Q3約+2點，未給絕對值)</li><li>非GAAP營益率與FCF率(FY27指引26%/30%)</li><li>新產品占bookings比重(目前逾30%)</li><li>$1M以上ACV客戶成長(目前逾20%)</li><li>非GAAP稀釋股數(約1.84億)</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">觸發重新評估的條件</h3>
+        <ul><li>股價回到$135以下(約30x FY28E)：啟動2%合理價第一筆</li><li>股價回到$110以下加碼3%、$80以下加碼5%</li><li>Q4 FY27(約2027年3月)FY28指引營收成長12%以上且cRPO 14%以上，上調G至15%以上</li><li>公司首度揭露AI Agent ARR且達$1億以上，重估樂觀情境</li><li>收盤有效跌破50DMA(約$206)且量增，視為出貨訊號，檢視減碼</li></ul>
+      </div>
+
+      <!-- ============ 重要提醒 ============ -->
+      <h2 class="section" id="disclaimer">重要提醒<span>IMPORTANT NOTES</span></h2>
+      <div class="warn-box">
+        <p>本報告依「投資邏輯」框架建構，內容包含對企業價值、市場估值、技術面之分析判斷，<b>僅供投資邏輯思考之用，並非個別投資建議</b>。實際投資決策請依個人財務狀況、風險承受度與獨立判斷為準。</p>
+      </div>
+
+    </div>
+
+    <footer class="foot" id="sources">
+      <p style="margin-bottom:10px;"><b>資料來源：</b>SEC 8-K Exhibit 99.1：Q3/Q2/Q1 FY27、FY2026、FY2024財報新聞稿(sec.gov)、CNBC 2026-12-01：Okta Q3 beat guidance light(cnbc.com)、Motley Fool與gloom.sh：Q3 FY27電話會議逐字稿與摘要(fool.com、gloom.sh)、24/7 Wall St 2026-12-19：股價、內部人交易、BofA評等(247wallst.com)、Investing.com技術面頁2026-12-18：均線與52週區間(investing.com)、TIKR 2026-12：預估EPS、競爭對手、Jefferies目標價(tikr.com)、Trefis 2026-11-19與12-07：PE與共識估算(trefis.com)、MarketsandMarkets：IAM市場規模(marketsandmarkets.com)、Palo Alto Networks新聞稿：完成收購CyberArk 2026-02-11(paloaltonetworks.com)、Okta新聞稿：Axiom Security收購完成2025-09-04(okta.com)、MarketBeat與TheFly轉載：分析師目標價(marketbeat.com、tipranks.com)</p>
+      <p>分析框架：投資邏輯（企業價值 × 市場估值 × 波段順向 × 投資組合）　|　由 deep-analysis workflow（stock-analysis skill 完整框架）產出　|　最後更新 2026-12-21</p>
+    </footer>
+
+  </div>
+</body>
+
+</html>

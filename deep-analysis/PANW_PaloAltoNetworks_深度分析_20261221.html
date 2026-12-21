@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PANW PaloAltoNetworks　投資邏輯深度分析</title>
+  <meta property="og:title" content="PANW PaloAltoNetworks　投資邏輯深度分析">
+  <meta property="og:description" content="PaloAltoNetworks：PANW是優質資安平台，但股價已漲至非GAAP PE 123倍、PEG約7-8且GAAP獲利近零，趨勢仍是多頭(7/7趨勢模板)，新資金不宜追高，既有持股可續抱並用$382(50DMA)與移動停利控風險。">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="PANW PaloAltoNetworks　投資邏輯深度分析">
+  <meta name="twitter:description" content="PaloAltoNetworks：PANW是優質資安平台，但股價已漲至非GAAP PE 123倍、PEG約7-8且GAAP獲利近零，趨勢仍是多頭(7/7趨勢模板)，新資金不宜追高，既有持股可續抱並用$382(50DMA)與移動停利控風險。">
+  <style>
+    /* ============================================================
+       Design system 沿用 industry-tracker 的 navy/orange 風格
+       （.claude/skills/industry-tracker/resource/report_template.html），
+       只把正文換成 deep-analysis 自己的章節內容。
+       ============================================================ */
+    :root {
+      --navy: #1F3A5F;
+      --navy-d: #15233B;
+      --orange: #E8853B;
+      --text: #1E293B;
+      --text-dim: #64748B;
+      --border: #E2E8F0;
+      --bg: #fff;
+      --paper: #fff;
+      --green: #16A34A;
+      --green-d: #15803D;
+      --green-bg: #F0FDF4;
+      --red: #DC2626;
+      --red-d: #B91C1C;
+      --red-bg: #FEF2F2;
+      --amber: #F59E0B;
+      --amber-d: #92400E;
+      --amber-bg: #FFF8E1;
+      --thead: #EDEEF1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 14px;
+      background: var(--bg);
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 24px auto;
+      background: var(--paper);
+      padding: 0 0 40px;
+    }
+
+    a {
+      color: var(--navy);
+    }
+
+    .banner {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-d) 100%);
+      color: #fff;
+      padding: 36px 44px 30px;
+    }
+
+    .banner .label {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      color: #9DB2CE;
+      font-weight: 700;
+    }
+
+    .banner h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 8px 0 10px;
+      line-height: 1.4;
+    }
+
+    .banner .sub {
+      font-size: 13px;
+      color: #C9D6E8;
+      line-height: 1.8;
+    }
+
+    .banner .badges {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 12px;
+    }
+
+    /* 錨點導覽列 */
+    nav.subnav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--paper);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      padding: 0 44px;
+    }
+
+    nav.subnav a {
+      white-space: nowrap;
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 13px 12px;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav.subnav a:hover {
+      color: var(--navy);
+      border-bottom-color: var(--orange);
+    }
+
+    nav.subnav a.home-link {
+      color: var(--navy);
+      border-right: 1px solid var(--border);
+      margin-right: 6px;
+      padding-right: 16px;
+    }
+
+    nav.subnav a.home-link:hover {
+      color: var(--orange);
+      border-bottom-color: var(--orange);
+    }
+
+    .body-wrap {
+      padding: 32px 44px 0;
+    }
+
+    .exec {
+      background: var(--amber-bg);
+      border-left: 5px solid var(--amber);
+      border-radius: 6px;
+      padding: 20px 26px;
+      margin-bottom: 20px;
+    }
+
+    .exec .exec-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-d);
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .exec p {
+      font-size: 14.5px;
+      line-height: 1.85;
+      color: #1F2937;
+    }
+
+    .exec b {
+      color: var(--amber-d);
+    }
+
+    h2.section {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      border-left: 5px solid var(--navy);
+      padding-left: 14px;
+      margin: 44px 0 18px;
+      scroll-margin-top: 54px;
+    }
+
+    h2.section span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    h3.sub {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy-d);
+      margin: 26px 0 12px;
+    }
+
+    p {
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-bottom: 14px;
+    }
+
+    ul li {
+      margin-bottom: 6px;
+      line-height: 1.7;
+    }
+
+    ul.checklist {
+      list-style: none;
+      padding-left: 2px;
+    }
+
+    ul.checklist li::before {
+      content: "⬜ ";
+      color: var(--text-dim);
+    }
+
+    ul.checklist li.checked::before {
+      content: "✅ ";
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+
+    .card h3.sub:first-child {
+      margin-top: 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 8px 0 20px;
+    }
+
+    .stat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 7px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .stat .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+
+    .stat .v {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-top: 5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 18px;
+      font-size: 12.8px;
+    }
+
+    thead th {
+      background: var(--thead);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td,
+    tr td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    tr th {
+      background: var(--thead);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.current td {
+      background: var(--amber-bg);
+      font-weight: 700;
+      color: var(--amber-d);
+    }
+
+    .tbl-wrap {
+      overflow-x: auto;
+    }
+
+    /* 建議戰略 / 情緒判斷 用色語意膠囊（pos=綠／warn=橘／neg=紅／空字串=中性navy） */
+    .pill {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 14px;
+      background: #F1F5F9;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .pill.pos {
+      background: var(--green-bg);
+      color: var(--green-d);
+      border-color: transparent;
+    }
+
+    .pill.neg {
+      background: var(--red-bg);
+      color: var(--red-d);
+      border-color: transparent;
+    }
+
+    .pill.warn {
+      background: var(--amber-bg);
+      color: var(--amber-d);
+      border-color: transparent;
+    }
+
+    span.g {
+      color: var(--green-d);
+      font-weight: 700;
+    }
+
+    span.r {
+      color: var(--red-d);
+      font-weight: 700;
+    }
+
+    span.w {
+      color: var(--amber-d);
+      font-weight: 700;
+    }
+
+    .warn-box {
+      background: var(--red-bg);
+      border: 1px solid #FECACA;
+      border-left: 4px solid var(--red);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 10px 0 18px;
+      font-size: 13px;
+      line-height: 1.75;
+      color: #7F1D1D;
+    }
+
+    .warn-box b {
+      color: var(--red-d);
+    }
+
+    /* ---- 投資重點快照（簡易分析區塊）專用樣式 ---- */
+    .snap-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .snap-hero .snap-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.5;
+    }
+
+    .snap-hero .snap-desc {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-top: 4px;
+      line-height: 1.7;
+    }
+
+    .snap-eps {
+      text-align: right;
+    }
+
+    .snap-eps .v {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .snap-eps .v.pos {
+      color: var(--green-d);
+    }
+
+    .snap-eps .v.neg {
+      color: var(--red-d);
+    }
+
+    .snap-eps .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    .snap-hist {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 8px 0 20px;
+    }
+
+    .kpi {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid #94A3B8;
+      border-radius: 7px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .kpi.pos {
+      border-top-color: var(--green);
+    }
+
+    .kpi.neg {
+      border-top-color: var(--red);
+    }
+
+    .kpi.warn {
+      border-top-color: var(--amber);
+    }
+
+    .kpi .v {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .kpi .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.5;
+      margin-top: 5px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 8px 0 20px;
+    }
+
+    .pillar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+
+    .pillar .ptype {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--orange);
+    }
+
+    .pillar .ptitle {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 4px 0;
+    }
+
+    .pillar .pkey {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .pillar ul {
+      padding-left: 18px;
+      margin-bottom: 0;
+      font-size: 12.8px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-d);
+      background: var(--amber-bg);
+      padding: 1px 8px;
+      border-radius: 10px;
+      margin-left: 6px;
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: -8px;
+    }
+
+    @media (max-width: 900px) {
+
+      .kpis,
+      .pillars {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .kpis,
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+
+      .snap-eps {
+        text-align: left;
+      }
+    }
+
+    footer.foot {
+      margin-top: 40px;
+      padding: 20px 44px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.8;
+      scroll-margin-top: 54px;
+    }
+
+    @media (max-width: 900px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .banner,
+      .body-wrap {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      nav.subnav {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      footer.foot {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      table {
+        font-size: 11.5px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .page {
+        margin: 0;
+        max-width: 100%;
+      }
+
+      nav.subnav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <div class="banner">
+      <div class="label">DEEP ANALYSIS · 深度分析</div>
+      <h1>PANW PaloAltoNetworks — 投資邏輯深度分析</h1>
+      <div class="sub">當前股價：487.45（2026-12-18收盤） USD　|　當前 PE：123x（非GAAP TTM EPS 3.95；GAAP TTM EPS 0.61，PE約800x）　|　52 週區間：139.57 – 503.50</div>
+      <div class="badges">
+        <span class="badge">分析日期 2026-12-21</span>
+        <span class="badge">框架：五大商業邏輯＋PE/PEG＋生命週期＋VCP＋凱利</span>
+        <span class="badge">目前階段：4 多頭上漲</span>
+        <span class="badge">建議戰略：繼續持有</span>
+      </div>
+    </div>
+
+    <nav class="subnav">
+      <a class="home-link" href="../index.html">← 回首頁</a>
+      <a href="#summary">結論摘要</a>
+      <a href="#snapshot">投資重點快照</a>
+      <a href="#enterprise">企業價值</a>
+      <a href="#valuation">市場估值</a>
+      <a href="#lifecycle">生命週期</a>
+      <a href="#vcp">VCP進出場</a>
+      <a href="#portfolio">投資組合</a>
+      <a href="#watch">後續觀測</a>
+      <a href="#disclaimer">重要提醒</a>
+      <a href="#sources">資料來源</a>
+    </nav>
+
+    <div class="body-wrap">
+
+      <!-- ============ 結論摘要 ============ -->
+      <h2 class="section" id="summary">結論摘要<span>SUMMARY</span></h2>
+      <div class="exec">
+        <div class="exec-label">EXECUTIVE SUMMARY · 一句話總結</div>
+        <p>PANW是優質資安平台，但股價已漲至非GAAP PE 123倍、PEG約7-8且GAAP獲利近零，趨勢仍是多頭(7/7趨勢模板)，新資金不宜追高，既有持股可續抱並用$382(50DMA)與移動停利控風險。</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="l">企業價值</div><div class="v">優質</div></div>
+        <div class="stat"><div class="l">市場估值</div><div class="v">昂貴</div></div>
+        <div class="stat"><div class="l">股價階段</div><div class="v">4 多頭上漲</div></div>
+        <div class="stat"><div class="l">建議倉位</div><div class="v">暫不投資（新倉）／既有持股續抱並設移動停利</div></div>
+      </div>
+
+      <div class="card">
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>維度</th><th>結論</th><th>信心度</th></tr>
+            <tr><td>企業價值</td><td>優質</td><td>中</td></tr>
+            <tr><td>市場估值</td><td>昂貴（PEG ≈ 7.7（123/16）；G在12-22%區間約5.6-10）</td><td>中</td></tr>
+            <tr><td>股價階段</td><td>4 多頭上漲</td><td>中</td></tr>
+            <tr><td>建議戰略</td><td><span class="pill ">繼續持有</span></td><td>—</td></tr>
+            <tr><td>建議倉位</td><td>暫不投資（新倉）／既有持股續抱並設移動停利</td><td>—</td></tr>
+          </table>
+        </div>
+        <h3 class="sub">主要風險</h3>
+        <ul><li>估值極端(PE 123x/PEG 7-8)，成長只要略低於預期即大幅回檔</li><li>併購整合與稀釋(CyberArk、Applied Compute)使GAAP獲利與毛利率持續受壓</li><li>NGS ARR成長由+66%降至指引+26-27%，且近期漲幅受NSA後量子警示等事件驅動</li></ul>
+        <h3 class="sub">主要催化劑</h3>
+        <ul><li>CyberArk(Idira)交叉銷售與平台化淨增客戶持續高於預期</li><li>AI資安產品(Prisma AIRS、SASE agentic流量)開始變現並推升ARR</li><li>FQ2'27(2027年2月)財報再度超標並上修FY27指引</li></ul>
+      </div>
+
+      <!-- ============ 投資重點快照（原「簡易分析」報告的全部內容） ============ -->
+      <h2 class="section" id="snapshot">投資重點快照<span>SNAPSHOT · 簡易分析完整內容</span></h2>
+
+      <div class="card">
+        <div class="snap-hero">
+          <div>
+            <div class="snap-title">Palo Alto Networks · 全平台化資安龍頭 · AI資安與CyberArk整合驅動的高成長，但估值已極端透支</div>
+            <div class="snap-desc">企業資安 · 網路安全/SASE、Cortex(SecOps)、雲端、Idira(原CyberArk身分安全)，NGS ARR $97.3億 · 客戶為全球大型企業與政府 · 放量成長期（平台化）</div>
+          </div>
+          <div class="snap-eps">
+            <div class="v pos">3.84</div>
+            <div class="l">FY2026（截至2026-07-31，非GAAP；GAAP僅0.40） EPS（USD）· 截至 2026-12-21</div>
+          </div>
+        </div>
+        <div class="snap-hist">FY2025 非GAAP EPS 3.34｜FQ1'27 非GAAP EPS 1.05（GAAP 0.57）｜FY2026 營收 +24.5%</div>
+      </div>
+
+      <div class="exec">
+        <div class="exec-label">THESIS · 核心論述</div>
+        <p><b>PANW是全球最大平台化資安廠</b>，FQ1'27營收$34.45億(+39%，含CyberArk與Chronosphere併入)、NGS ARR $97.3億(+66%)，FY27指引營收$145.2-145.7億、非GAAP EPS $4.26-4.30。<span class='g'>併購後ARR、RPO與FCF率(調整後38%)皆強</span>；但<span class='r'>FY27非GAAP EPS僅較FY26成長約11%，GAAP EPS僅0.57/季，股價$487對應非GAAP TTM PE約123倍</span>。成敗關鍵是平台化交叉銷售能否把EPS成長拉到20%以上，否則估值需大幅回歸；近8項指引皆達標或超標，管理層可信度高。</p>
+      </div>
+
+      <div class="kpis"><div class="kpi pos"><div class="v">+39%</div><div class="l">FQ1'27 營收 YoY<br>$3,445M（含併購）</div></div><div class="kpi pos"><div class="v">$9.73B</div><div class="l">NGS ARR +66%<br>FY27指引約$11.5B</div></div><div class="kpi warn"><div class="v">30.7%</div><div class="l">非GAAP營業利益率<br>GAAP僅2.8%</div></div><div class="kpi warn"><div class="v">$1.05</div><div class="l">FQ1'27 非GAAP EPS<br>GAAP $0.57</div></div><div class="kpi neg"><div class="v">123x</div><div class="l">非GAAP TTM PE<br>TTM EPS $3.95</div></div><div class="kpi pos"><div class="v">38%</div><div class="l">FY27 調整後FCF率指引<br>FQ1 56.2%</div></div></div>
+
+      <h3 class="sub">KEY SWING FACTORS · 三大支柱</h3>
+      <div class="pillars"><div class="pillar"><div class="ptype">GROWTH</div><div class="ptitle">成長動能</div><div class="pkey">NGS ARR $97.3億 +66%，FY27營收指引 +26-27%</div><ul><li>平台化客戶佔NGS ARR約2/3，淨留存率&gt;120%，FQ1淨增約170家平台化客戶</li><li>Prisma AIRS ARR近$1.7億(5季)，XSIAM ARR約$8億(+65%)，Idira PF營收+23%</li><li>Applied Compute($45億全股票)目標FY29貢獻NGS ARR&gt;$10億，但先稀釋營益率</li></ul></div><div class="pillar"><div class="ptype">MOAT</div><div class="ptitle">護城河</div><div class="pkey">轉換成本＋經濟規模＋品牌，Omdia 2024網路安全份額28.4%居首</div><ul><li>防火牆/SASE/SecOps/身分多產品綁定，客戶更換成本高</li><li>FY26 OCF $45.5億、FCF $41.1億，研發與併購資金遠超多數對手</li><li>Gartner 2026 SASE MQ自稱4X Leader，但SASE排名被Netskope/Cato超越</li></ul></div><div class="pillar"><div class="ptype">RISK</div><div class="ptitle">風險</div><div class="pkey">估值極端：非GAAP PE 123x、EV/銷售約28x，GAAP獲利幾近於零</div><ul><li>GAAP EPS FY26僅0.40(FY25 1.60)，併購攤銷與可轉債公允價值調整吞噬獲利</li><li>毛利率由FY25 73.4%降至FQ1'27 68.0%(GAAP)，Cortex/硬體零件成本拖累</li><li>Applied Compute稀釋營益率最多100bps(FY27)/200bps(FY28)，並需資本支出&lt;$30億</li></ul></div></div>
+
+      <div class="card">
+        <h3 class="sub">損益軌跡 （FY2024–FY2026 與 FQ1'27；營收單位：百萬美元）</h3>
+        <div class="tbl-wrap"><table><tr><th>項目</th><th>FY2024</th><th>FY2025</th><th>FY2026</th><th>FQ1'27</th></tr><tr><td>營收(百萬美元)</td><td>8,028</td><td>9,222</td><td>11,480</td><td>3,445</td></tr><tr><td>毛利率</td><td>74.3%</td><td>73.4%</td><td>70.4%</td><td>68.0%</td></tr><tr><td>營益率</td><td>8.5%</td><td>13.5%</td><td>6.1%</td><td>2.8%</td></tr><tr><td>EPS(USD)</td><td>2.84（GAAP 3.64）</td><td>3.34（GAAP 1.60）</td><td>3.84（GAAP 0.40）</td><td>1.05（GAAP 0.57）</td></tr><tr><td>ROE</td><td>49.9%*</td><td>17.5%</td><td>1.7%</td><td>—</td></tr></table></div>
+        <p class="note">會計年度止於7月31日。毛利率與營益率為GAAP(FY25/26非GAAP營益率28.8%/29.2%，FQ1'27 30.7%)，EPS為非GAAP並附GAAP。*FY24 ROE以期末權益計且含一次性稅務利益，僅供參考；FY25/26 ROE為GAAP淨利/平均權益(FY26權益因CyberArk換股膨脹至$274.9億)。FQ1'27僅取得SEC 8-K單一來源，未做第二來源比對。</p>
+        <h3 class="sub">近 5 季損益</h3>
+        <div class="tbl-wrap"><table><tr><th>季別</th><th>營收(百萬美元)</th><th>毛利率</th><th>EPS(USD)</th></tr><tr><td>FQ1'26</td><td>2,474</td><td>74.2%</td><td>0.93（GAAP 0.47）</td></tr><tr><td>FQ2'26</td><td>2,594</td><td>73.6%</td><td>1.03（GAAP 0.61）</td></tr><tr><td>FQ3'26</td><td>3,002</td><td>67.6%</td><td>0.85（GAAP -0.22）</td></tr><tr><td>FQ4'26</td><td>3,410</td><td>67.6%</td><td>1.02（GAAP -0.35）</td></tr><tr><td>FQ1'27</td><td>3,445</td><td>68.0%</td><td>1.05（GAAP 0.57）</td></tr></table></div>
+        <p class="note">FQ3'26起併入CyberArk(2026-02-11完成)與Chronosphere，FQ3貢獻營收$388M；毛利率為GAAP，非GAAP毛利率FQ1'27為75.2%(較去年降170bps)。</p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">KEY WATCH 關鍵觀察點</h3>
+        <ul><li>FQ1'27營收$34.45億(+39%)中併購貢獻大；Network and AI Security營收$23億僅+20%，有機成長低於總成長</li><li>NGS ARR $97.3億(+66%)，FY27指引$114.75-115.25億僅+26-27%，顯示併購貢獻在FQ3'27後消退，成長將明顯減速</li><li>GAAP營益率FQ1'27僅2.8%(去年同期12.5%)，FY26 GAAP EPS 0.40，非GAAP與GAAP差距極大，獲利品質需看調整後FCF(38%)驗證</li><li>股價2026-12-03單日+14.2%(NSA後量子加密警示)、12-18再創高503.50，近一個月+58%，動能強但屬事件與情緒推升</li><li>近3場法說會指引達成率 8/8（FY26營收$114.8億vs指引$114.15-114.25億、EPS 3.84 vs 3.77-3.79、NGS ARR $91.0億 vs $89.0-89.5億、RPO $212億 vs $209-210億、調整後FCF率38.4% vs 37.5%、FQ4 EPS 1.02超標0.04、FQ1'27 EPS 1.05超標0.08、NGS ARR $97.3億 vs $95.4-95.6億全數達標或超標）；管理層可信度：高</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">催化劑 CATALYSTS</h3>
+        <ul><li>CyberArk(Idira)交叉銷售：FQ1'27新增100+既有客戶，Idira PF營收+23%，營益率收斂速度為原計畫(18-24個月)的約一半<span class="tag">（進行中）</span></li><li>AI資安需求：Prisma AIRS近$1.7億ARR、SASE agentic流量9倍，管理層預期6-9個月內開始流量變現<span class="tag">（待驗證）</span></li><li>FY27指引上調：營收$145.2-145.7億、非GAAP EPS $4.26-4.30，高於九月初始指引$141.0-142.0億/$4.16-4.19<span class="tag">（已兌現）</span></li><li>Applied Compute併購$45億全股票，預計FQ3'27完成，目標FY29 NGS ARR&gt;$10億並貢獻營收加速<span class="tag">（待驗證）</span></li><li>後量子加密與AI攻擊面擴大(重大漏洞數約為去年月均7倍)推升政府與企業資安預算預期<span class="tag">（醞釀中）</span></li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">主要風險 KEY RISKS</h3>
+        <ul><li>估值：股價$487.45，非GAAP TTM PE約123倍、FY27指引PE約114倍，PEG約7-8，遠高於0.8-1.2合理區間</li><li>GAAP獲利：FY26 GAAP EPS 0.40、FQ1'27 GAAP營益率2.8%，併購攤銷與可轉債公允價值調整(FQ4單季$5.24億費用)使獲利波動大</li><li>毛利率壓力：GAAP毛利率由74.2%降至68.0%，Cortex毛利低於公司平均，硬體零件成本上升</li><li>併購整合與稀釋：CyberArk約$250億、Applied Compute $45億全股票，FY27流通股數844-847M(FY25 709M)，營益率再被稀釋最多100/200bps</li><li>成長減速：NGS ARR YoY由+66%降至FY27指引+26-27%，併購基期效應消退後市場可能重新評價</li><li>競爭與事件風險：Gartner 2026 SASE排名被Netskope/Cato超越，且近期漲幅部分由NSA後量子警示等事件驅動，消息退燒易大幅回檔</li></ul>
+        <p class="note">估值提醒：非GAAP TTM PE約123倍、PEG約7-8，已遠超貪婪興奮區間(1.5-2.0)；以合理價約$240計，現價約高估一倍以上，新資金不宜追高。｜ 生命週期：放量成長期(平台化整併)：資安支出約$2,440億(Gartner 2026)年增約12%，PANW以併購把版圖擴到身分、可觀測性與AI基礎建設；股價生命週期為階段4多頭上漲</p>
+      </div>
+
+      <!-- ============ 企業價值分析（五大商業邏輯） ============ -->
+      <h2 class="section" id="enterprise">企業價值分析<span>FIVE-PILLAR BUSINESS LOGIC</span></h2>
+
+      <div class="card">
+        <h3 class="sub">1.1 經營團隊</h3>
+        <ul>
+          <li><b>資訊透明度：</b>高：每季提供NGS ARR、RPO、平台化客戶數、Prisma AIRS/XSIAM ARR、Idira PF成長等關鍵指標，並主動說明毛利率下滑(零件成本/SaaS組合)與Applied Compute對營益率稀釋100/200bps的量化影響；但併購後有機與併購貢獻未完整拆分是缺口。</li>
+          <li><b>言行一致性：</b>高：FY26各項指引(營收、EPS、NGS ARR、RPO、FCF率)皆在指引區間上緣或超標；FQ4 EPS超標0.04、FQ1'27超標0.08，FY27指引九月至十一月再上調。戰略一致為平台化，惟需注意2024年平台化『免費期』曾使指引下修。</li>
+          <li><b>資本配置：</b>偏重併購(CyberArk約$250億、Chronosphere、Applied Compute $45億全股票)與本業投資，庫藏股機會式(FQ1未買，尚餘$10億授權至2027-12)，無配息；成長空間大但稀釋與整合風險同步放大，流通股數由709M升至約845M。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.2 產業趨勢</h3>
+        <ul>
+          <li><b>產業生命週期：</b>放量成長期：全球資安支出Gartner預估2026年約$2,440億(+11.6%，固定匯率)，SASE市場2026年&gt;$180億、2025-2030 CAGR 23%；AI代理與漏洞暴增推升需求，產業走向平台整併。</li>
+          <li><b>市場規模：</b>TAM 全球資安終端支出約$2,440億（Gartner 2026年2月預估，第三季更新據轉述為$2,475億） ／ SAM SASE約$180億(Gartner 2026)加上網路/防火牆、SecOps、身分、雲端安全，無統一口徑，PANW可服務市場未見公開量化（資料缺口） ／ SOM FY27營收指引$145.2-145.7億，約佔全球資安支出約6%（以Gartner $2,440億估算）</li>
+          <li><b>競爭格局：</b>網路安全Omdia 2024份額PANW 28.4%居首，Fortinet第二，Cisco/Check Point各雙位數；SASE/SSE有Zscaler、Netskope、Cato、Cloudflare，端點/SecOps有CrowdStrike，身分有Okta等。Dell'Oro 2025混合網狀防火牆Cisco 25%居首、PANW第二。競爭強度高但整併趨勢有利平台廠。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.3 商業模式</h3>
+        <ul>
+          <li><b>價值主張：</b>一站式資安平台：網路、SASE、Cortex SecOps/XSIAM、雲端、身分(Idira)與AI安全(Prisma AIRS)，以平台化降低客戶工具數量並以AI做威脅偵測自動化。</li>
+          <li><b>目標客群與通路：</b>全球大型企業、政府與電信業，約7萬網路安全客戶為升級基礎，直銷加通路夥伴與雲端市集。</li>
+        </ul>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>含金量指標</th><th>數值</th></tr>
+            <tr><td>營業利益率</td><td>非GAAP 30.7%／GAAP 2.8%（FQ1'27）（含金量 中）</td></tr>
+            <tr><td>營業現金流／稅後淨利</td><td>FY26 OCF $45.5億 / GAAP淨利$3.07億 約14.8x(GAAP失真)；FY25 OCF $37.2億 / 非GAAP淨利$23.4億約1.6x，現金創造力高於帳面獲利</td></tr>
+            <tr><td>資本支出／營收</td><td>FY26約3.8%（OCF $45.5億-FCF $41.1億=資本支出約$4.4億，營收$114.8億）；Applied Compute使FY27-30累計資本支出&lt;$30億</td></tr>
+            <tr><td>現金循環天數</td><td>未取得（合約負債與RPO $210億龐大屬先收錢後交付，CCC天數未查證）</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.4 競爭優勢</h3>
+        <ul>
+          <li><b>類型：</b>轉換成本、經濟規模、品牌（可複選）</li>
+          <li><b>強度與期間：</b>中高強度、期間較長：多產品平台綁定與客戶整併趨勢使轉換成本上升；規模使其可投入併購與AI研發。但SASE份額已被Netskope/Cato追上，端點與SecOps面臨CrowdStrike等，優勢期間5-10年但非不可挑戰。</li>
+          <li><b>ROE 軌跡：</b>GAAP ROE：FY25約17.5%、FY26約1.7%(FY24約50%含稅務一次性利益，期末權益計)；FY26權益因CyberArk換股由$78億暴增至$275億，攤薄ROE，保留盈餘率高(無配息)。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.5 成長動能</h3>
+        <ul>
+          <li><b>營收驅動：</b>營收=平台化客戶數×單客ARR：NGS ARR $97.3億(+66%)，Network and AI Security $23億(+20%)，Cortex +53%(PF +40%)，Idira PF +23%，地區Americas +42%、EMEA +40%、JAPAC +26%；產品營收$5.95億(+37%)、訂閱與支援$28.5億(+40%)。</li>
+          <li><b>毛利率改善動能：</b>規模與平台化降低獲客成本、Idira營益率收斂、營運槓桿；逆風為Cortex與硬體零件成本、SaaS組合與Applied Compute稀釋，管理層預期FY29營益率回到29-30%，FY28起FCF率38%+(不含資料中心資本支出)。</li>
+          <li><b>EPS 三大引擎：</b>EPS=ROE×權益/股數：GAAP ROE低且權益被商譽(約$219億)膨脹；非GAAP EPS靠營收成長與營益率(29.5%)，但股數由709M增至約845M(約+19%)稀釋EPS，庫藏股僅機會式。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.6 經營假設（三情境）</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>情境</th><th>未來 3 年 EPS CAGR</th><th>對應企業價值</th></tr>
+            <tr><td>悲觀</td><td>約8%（FY26至FY29，EPS約$4.84）</td><td>整合不順、ARR成長降至15%以下、營益率受Applied Compute拖累；企業價值僅平庸，估值需大幅回歸。</td></tr>
+            <tr><td>高機率</td><td>約16%（EPS約$6.0）</td><td>ARR成長由26%逐步降至15-18%，營益率回到29-31%，股數年增約1-2%；屬優質平台企業，但成長不足以支撐百倍PE。</td></tr>
+            <tr><td>樂觀</td><td>約22%（EPS約$7.0）</td><td>AI資安與SASE流量變現加速、Applied Compute達標FY29 NGS ARR&gt;$10億、庫藏股放大；企業價值接近頂尖。</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ 市場估值（PEG / PE） ============ -->
+      <h2 class="section" id="valuation">市場估值<span>PEG / PE VALUATION</span></h2>
+
+      <div class="card">
+        <h3 class="sub">2.1 估值現況</h3>
+        <ul>
+          <li>近 4 季 EPS：非GAAP $3.95（FQ2'26至FQ1'27合計）；GAAP $0.61</li>
+          <li>預估 G（未來 3–5 年 EPS CAGR）：約16%（FY26至FY29非GAAP EPS CAGR，區間8-22%） — 依據：以FY27指引EPS $4.28(較FY26僅+11%)為跳板；營收FY28-29成長約15-18%、營益率29.5%升至30-31%、股數年增1-2%，推得EPS CAGR約16%。非GAAP EPS不含股權激勵，GAAP EPS更低，故G偏保守但不可超過25%。</li>
+          <li><b>靜態 PE：</b>123x（非GAAP TTM EPS $3.95）</li>
+          <li><b>動態 PE：</b>114x（FY27指引EPS $4.28）</li>
+          <li><b>PEG：</b>7.7（123/16）；G在12-22%區間約5.6-10</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.2 PEG 區間對照</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>市場情緒</th><th>PEG 區間</th><th>目前是否符合</th></tr>
+            <tr class="current"><td>貪婪興奮</td><td>1.5–2.0</td><td>✓</td></tr><tr><td>樂觀開心</td><td>1.2–1.5</td><td></td></tr><tr><td>過渡階段</td><td>0.8–1.2</td><td></td></tr><tr><td>悲觀失望</td><td>0.6–0.8</td><td></td></tr><tr><td>恐懼絕望</td><td>0.4–0.6</td><td></td></tr>
+          </table>
+        </div>
+        <p>→ <b>市場情緒判斷：</b><span class="pill">貪婪興奮</span></p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.3 PE 預估區間</h3>
+        <ul>
+          <li>合理 PE 區間：35x – 55x</li>
+          <li>對應股價區間：$175 – $275</li>
+          <li>便宜價：$175（約35x FY28E EPS $4.97）　|　合理價：$240（約48x）　|　偏高價：$300（約60x）　|　昂貴價：$375以上（75x以上）</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.4 安全邊際三層級</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>層級</th><th>評估</th></tr>
+            <tr><td>市場估值 MOS</td><td>約-51%（合理價$240相對現價$487.45）</td></tr>
+            <tr><td>企業價值 MOS</td><td>約-46%（FY29E EPS $6.0×45x約$261相對$487）；樂觀情境$7.0×55x約$385仍約-21%</td></tr>
+            <tr><td>投資組合 MOS</td><td>單檔上限2%；PANW/CRWD/ZS/FTNT/NET/OKTA等資安股高度相關，合計勿超過組合5-8%</td></tr>
+          </table>
+        </div>
+      </div>
+
+      
+
+      <!-- ============ 股價生命週期定位 ============ -->
+      <h2 class="section" id="lifecycle">股價生命週期定位<span>SWING LIFECYCLE STAGE</span></h2>
+
+      <div class="card">
+        <h3 class="sub">3.1 技術面快照</h3>
+        <ul>
+          <li>股價 vs 50 / 150 / 200 DMA：股價487.45 vs 50DMA 381.98(+27.6%)／150DMA 350.95(+38.9%)／200DMA 307.11(+58.7%)，50&gt;150&gt;200，多頭排列</li>
+          <li>200 DMA 趨勢：上揚</li>
+          <li>近 6 個月波段高低點：墊高</li>
+          <li>量價型態：量增價漲/量縮價跌（10日均量/50日均量1.09；20日上漲量/下跌量1.17）；12-18爆量1,545萬股約2倍均量</li>
+          <li>股價乖離（季線）：+26.7%（季線60MA 384.69）</li>
+          <li>是否出現特定型態：無（急漲突破；無W底/頭部，週K VCP未能計算）</li>
+        </ul>
+        <p class="note"><b>TradingView 實測數據</b>（NASDAQ:PANW｜截至 2026-12-18 收盤）</p><ul><li>距歷史新高：-3.2%</li><li>52週高低位置：距52週高 -3.2%／距52週低 +249.3%</li><li>均線：50DMA 381.98(+27.6%)／150DMA 350.95(+38.9%)／200DMA 307.11(+58.7%)</li><li>200DMA斜率：+9.5%（20日，上揚）</li><li>趨勢模板通過：7/7</li><li>RSI 70.0／ADX 26.2</li><li>10日相對量：2.0</li></ul><p class="note">資料來源：TradingView；價格僅還原分割、不還原現金股利；TradingView依使用者方案可能為延遲報價；最後一根日K(2026-12-18)為已收盤；週K呼叫遭配額限制兩次失敗，VCP週K指標未計算</p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">3.2 階段判定</h3>
+        <p>→ <b>目前處於：</b><span class="pill">4 多頭上漲</span></p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">3.3 主要風險識別</h3>
+        <ul>
+          <li>永久虧損風險：很高</li>
+          <li>錯失機會風險：低</li>
+        </ul>
+      </div>
+
+      <!-- ============ VCP 型態與進出場 ============ -->
+      <h2 class="section" id="vcp">VCP 型態與進出場<span>VCP PATTERN &amp; ENTRY/EXIT</span></h2>
+      <div class="card">
+        <h3 class="sub">4.1 VCP結構檢視</h3><ul><li><b>VCP 級別：</b>週K（資料不足，無法機械計算）</li><li><b>收縮次數：</b>資料不足，無法機械計算（TradingView週K呼叫遭配額限制）</li><li><b>回檔幅度遞減：</b>資料不足，無法機械計算</li><li><b>最後一次回檔 &lt;5%：</b>資料不足，無法機械計算</li><li><b>凹洞量（Pocket Pivot）：</b>資料不足，無法機械計算（週K凹洞量未驗證）</li><li><b>創新高：</b>日K：2026-12-18盤中創歷史新高503.50，收盤487.45距歷史新高-3.2%，尚未收盤創高</li><li><b>量價型態：</b>日K符合量增價漲/量縮價跌（20日上漲量/下跌量1.17）；週K未算</li></ul><h3 class="sub">4.2 可能進場點</h3><div class="tbl-wrap"><table><tr><th>進場點</th><th>條件是否成立</th><th>對應停損</th><th>建議下注</th></tr><tr><td>凹洞量能點</td><td>資料不足，無法機械計算（週K凹洞量未驗證；且股價已大漲，托盤區已過）</td><td>凹洞量當日最低點（無週K資料，無具體價位）</td><td>約20%</td></tr><tr><td>帶量突破點</td><td>部分成立：12-18日K爆量1,545萬股(約50日均量2.0倍)並盤中突破前高503.50，但收盤487.45未收在新高，需隔日確認；週K基準價未計算</td><td>依框架停損5-7%約$453-463，最高10%約$439；或跌破12-18低點479.33</td><td>約50%</td></tr><tr><td>回測成功點</td><td>尚未成立（無回測帶量三盤過訊號；可觀察12-10至12-14整理區$420-440）</td><td>跌破帶量三盤過的三盤最低點，且虧損不超過10%</td><td>約30%</td></tr></table></div><h3 class="sub">4.3 七大供需轉折訊號</h3><ul class="checklist"><li>極限大量</li><li>超買反轉（季線乖離 &gt;50% / 80%）</li><li>產業逆風</li><li>利多不漲</li><li>利空下跌</li><li>量價背離</li><li>大量黑K</li></ul>
+      </div>
+
+      <!-- ============ 投資組合建議（凱利公式） ============ -->
+      <h2 class="section" id="portfolio">投資組合建議<span>KELLY POSITION SIZING</span></h2>
+
+      <div class="card">
+        <h3 class="sub">5.1 倉位定位</h3>
+        <ul>
+          <li><b>類型：</b>暫不投資</li>
+          <li><b>建議週期：</b>不適合新倉；既有持股以3-8個月波段管理</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">5.2 下注比重（金字塔分批）</h3>
+        <ul>
+          <li>估計勝率：約40%（動能波段視角）；估值回歸視角低於30%</li>
+          <li>估計賠率：短線技術賠率約2（BofA目標$560約+15%／停損-7%）；基本面估值賠率低於0.5（合理價$240約-51%）</li>
+          <li>1/4 凱利公式下的最大下注比重：2.5%（勝率40%、賠率2，全凱利10%，取1/4）</li>
+          <li><b>目前建議買入：</b>現價$487遠高於昂貴價$375，金字塔分批(合理價$240買2%/偏低$200買3%/便宜$175買5%)全未啟動；新資金暫不買，若硬做動能試單上限約1-2%且停損不超過10%；既有持股續抱並依未實現報酬20%/50%/100%設5%/10%移動停利。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">5.3 預先設定的賣出條件</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>賣出理由</th><th>觸發條件</th></tr>
+            <tr><td>錯判買進理由</td><td>FQ2'27(2027-01季)NGS ARR低於指引$102.0-102.2億，或營收低於$35.3億，或Idira/Cortex PF成長顯著低於23%/40%</td></tr><tr><td>買進理由消失</td><td>平台化淨增客戶連續減速、調整後FCF率跌破38%指引、Applied Compute營益率稀釋超過100bps(FY27)/200bps(FY28)</td></tr><tr><td>市場估值過高</td><td>已觸發：現價$487相對偏高價$300，PEG約7-8；以框架應分批賣出，股價每上漲至$500以上再減碼</td></tr><tr><td>機會成本過高</td><td>出現PEG低於1.2且G達20%以上的標的(如同業CRWD/ZS/NET等需另行檢核)，或PANW EPS CAGR預期降至12%以下</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ 後續觀測重點 ============ -->
+      <h2 class="section" id="watch">後續觀測重點<span>FORWARD WATCHLIST</span></h2>
+
+      <div class="card">
+        <h3 class="sub">質化催化劑</h3>
+        <ul><li>Applied Compute完成並證明FY29 NGS ARR&gt;$10億可行，提高EPS CAGR預期</li><li>管理層揭露有機與併購ARR拆分並給出FY28以後長期目標(目前僅FCF率40%，FY28)</li><li>庫藏股轉為積極(尚餘$10億授權)抵銷股權稀釋</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">量化催化劑</h3>
+        <ul>
+          <li>下次法說會：待公告（預估2027年2月中旬，FQ2'27）</li>
+          <li>下次財報公布：待公告（10-Q約於法說會後一週內，預估2027年2月）</li>
+        </ul>
+        <p><b>關鍵觀測指標：</b></p>
+        <ul><li>NGS ARR：FQ2'27指引$102.0-102.2億(+61%)，FY27指引$114.75-115.25億</li><li>營收：FQ2'27指引$35.3-35.5億、FY27 $145.2-145.7億</li><li>非GAAP EPS：FQ2'27指引$1.01-1.03、FY27 $4.26-4.30；流通股數844-847M</li><li>調整後FCF率38%、非GAAP營益率29.5%、GAAP毛利率是否止跌68%</li><li>平台化客戶數與淨留存率&gt;120%，Idira PF成長23%，Prisma AIRS ARR</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">觸發重新評估的條件</h3>
+        <ul><li>股價回落至$300(偏高價)以下並出現W底或VCP，才重新評估建倉</li><li>股價跌破50DMA約$382且200DMA走平，視為階段4轉5(多頭出貨)，不再續抱</li><li>帶量收盤站上$503.50歷史新高並維持，動能延續，可觀察但估值風險不變</li><li>FQ2'27 NGS ARR低於$102億或FY27 EPS指引下修，EPS CAGR預期降至12%以下</li><li>季線乖離超過50%(約$577以上)為超買反轉訊號，需分批減碼</li></ul>
+      </div>
+
+      <!-- ============ 重要提醒 ============ -->
+      <h2 class="section" id="disclaimer">重要提醒<span>IMPORTANT NOTES</span></h2>
+      <div class="warn-box">
+        <p>本報告依「投資邏輯」框架建構，內容包含對企業價值、市場估值、技術面之分析判斷，<b>僅供投資邏輯思考之用，並非個別投資建議</b>。實際投資決策請依個人財務狀況、風險承受度與獨立判斷為準。</p>
+      </div>
+
+    </div>
+
+    <footer class="foot" id="sources">
+      <p style="margin-bottom:10px;"><b>資料來源：</b>TradingView（日K價量，tv_technicals.py計算；週K因配額限制未取得）、SEC EDGAR 8-K（sec.gov，FQ2'26至FQ1'27、FQ4'25財報新聞稿）、Palo Alto Networks投資人關係網站（investors.paloaltonetworks.com）、StockAnalysis FQ1'27法說會逐字稿（stockanalysis.com）、Gartner/Dell'Oro/Omdia（透過sdxcentral.com、atmarkit.itmedia.co.jp、cisco.com轉述）、TIKR、Bullstory、Defense World、MarketBeat（分析師目標價共識，非FactSet）、TECHi/Yahoo Finance/CNBC（2026-12-03 NSA後量子警示漲勢報導）</p>
+      <p>分析框架：投資邏輯（企業價值 × 市場估值 × 波段順向 × 投資組合）　|　由 deep-analysis workflow（stock-analysis skill 完整框架）產出　|　最後更新 2026-12-21</p>
+    </footer>
+
+  </div>
+</body>
+
+</html>

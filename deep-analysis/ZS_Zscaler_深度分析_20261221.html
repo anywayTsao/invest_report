@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZS Zscaler　投資邏輯深度分析</title>
+  <meta property="og:title" content="ZS Zscaler　投資邏輯深度分析">
+  <meta property="og:description" content="Zscaler：ZS 基本面優質但現價約 58 倍 FY27 EPS 且已錨定 CRWD，上檔有限、下檔受 CRWD 與破局風險牽動，不建議新資金買進。">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ZS Zscaler　投資邏輯深度分析">
+  <meta name="twitter:description" content="Zscaler：ZS 基本面優質但現價約 58 倍 FY27 EPS 且已錨定 CRWD，上檔有限、下檔受 CRWD 與破局風險牽動，不建議新資金買進。">
+  <style>
+    /* ============================================================
+       Design system 沿用 industry-tracker 的 navy/orange 風格
+       （.claude/skills/industry-tracker/resource/report_template.html），
+       只把正文換成 deep-analysis 自己的章節內容。
+       ============================================================ */
+    :root {
+      --navy: #1F3A5F;
+      --navy-d: #15233B;
+      --orange: #E8853B;
+      --text: #1E293B;
+      --text-dim: #64748B;
+      --border: #E2E8F0;
+      --bg: #fff;
+      --paper: #fff;
+      --green: #16A34A;
+      --green-d: #15803D;
+      --green-bg: #F0FDF4;
+      --red: #DC2626;
+      --red-d: #B91C1C;
+      --red-bg: #FEF2F2;
+      --amber: #F59E0B;
+      --amber-d: #92400E;
+      --amber-bg: #FFF8E1;
+      --thead: #EDEEF1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 14px;
+      background: var(--bg);
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 24px auto;
+      background: var(--paper);
+      padding: 0 0 40px;
+    }
+
+    a {
+      color: var(--navy);
+    }
+
+    .banner {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-d) 100%);
+      color: #fff;
+      padding: 36px 44px 30px;
+    }
+
+    .banner .label {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      color: #9DB2CE;
+      font-weight: 700;
+    }
+
+    .banner h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 8px 0 10px;
+      line-height: 1.4;
+    }
+
+    .banner .sub {
+      font-size: 13px;
+      color: #C9D6E8;
+      line-height: 1.8;
+    }
+
+    .banner .badges {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 12px;
+    }
+
+    /* 錨點導覽列 */
+    nav.subnav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--paper);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      padding: 0 44px;
+    }
+
+    nav.subnav a {
+      white-space: nowrap;
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 13px 12px;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav.subnav a:hover {
+      color: var(--navy);
+      border-bottom-color: var(--orange);
+    }
+
+    nav.subnav a.home-link {
+      color: var(--navy);
+      border-right: 1px solid var(--border);
+      margin-right: 6px;
+      padding-right: 16px;
+    }
+
+    nav.subnav a.home-link:hover {
+      color: var(--orange);
+      border-bottom-color: var(--orange);
+    }
+
+    .body-wrap {
+      padding: 32px 44px 0;
+    }
+
+    .exec {
+      background: var(--amber-bg);
+      border-left: 5px solid var(--amber);
+      border-radius: 6px;
+      padding: 20px 26px;
+      margin-bottom: 20px;
+    }
+
+    .exec .exec-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-d);
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .exec p {
+      font-size: 14.5px;
+      line-height: 1.85;
+      color: #1F2937;
+    }
+
+    .exec b {
+      color: var(--amber-d);
+    }
+
+    h2.section {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      border-left: 5px solid var(--navy);
+      padding-left: 14px;
+      margin: 44px 0 18px;
+      scroll-margin-top: 54px;
+    }
+
+    h2.section span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    h3.sub {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy-d);
+      margin: 26px 0 12px;
+    }
+
+    p {
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-bottom: 14px;
+    }
+
+    ul li {
+      margin-bottom: 6px;
+      line-height: 1.7;
+    }
+
+    ul.checklist {
+      list-style: none;
+      padding-left: 2px;
+    }
+
+    ul.checklist li::before {
+      content: "⬜ ";
+      color: var(--text-dim);
+    }
+
+    ul.checklist li.checked::before {
+      content: "✅ ";
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+
+    .card h3.sub:first-child {
+      margin-top: 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 8px 0 20px;
+    }
+
+    .stat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 7px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .stat .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+
+    .stat .v {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-top: 5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 18px;
+      font-size: 12.8px;
+    }
+
+    thead th {
+      background: var(--thead);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td,
+    tr td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    tr th {
+      background: var(--thead);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.current td {
+      background: var(--amber-bg);
+      font-weight: 700;
+      color: var(--amber-d);
+    }
+
+    .tbl-wrap {
+      overflow-x: auto;
+    }
+
+    /* 建議戰略 / 情緒判斷 用色語意膠囊（pos=綠／warn=橘／neg=紅／空字串=中性navy） */
+    .pill {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 14px;
+      background: #F1F5F9;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .pill.pos {
+      background: var(--green-bg);
+      color: var(--green-d);
+      border-color: transparent;
+    }
+
+    .pill.neg {
+      background: var(--red-bg);
+      color: var(--red-d);
+      border-color: transparent;
+    }
+
+    .pill.warn {
+      background: var(--amber-bg);
+      color: var(--amber-d);
+      border-color: transparent;
+    }
+
+    span.g {
+      color: var(--green-d);
+      font-weight: 700;
+    }
+
+    span.r {
+      color: var(--red-d);
+      font-weight: 700;
+    }
+
+    span.w {
+      color: var(--amber-d);
+      font-weight: 700;
+    }
+
+    .warn-box {
+      background: var(--red-bg);
+      border: 1px solid #FECACA;
+      border-left: 4px solid var(--red);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 10px 0 18px;
+      font-size: 13px;
+      line-height: 1.75;
+      color: #7F1D1D;
+    }
+
+    .warn-box b {
+      color: var(--red-d);
+    }
+
+    /* ---- 投資重點快照（簡易分析區塊）專用樣式 ---- */
+    .snap-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .snap-hero .snap-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.5;
+    }
+
+    .snap-hero .snap-desc {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-top: 4px;
+      line-height: 1.7;
+    }
+
+    .snap-eps {
+      text-align: right;
+    }
+
+    .snap-eps .v {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .snap-eps .v.pos {
+      color: var(--green-d);
+    }
+
+    .snap-eps .v.neg {
+      color: var(--red-d);
+    }
+
+    .snap-eps .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    .snap-hist {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 8px 0 20px;
+    }
+
+    .kpi {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid #94A3B8;
+      border-radius: 7px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .kpi.pos {
+      border-top-color: var(--green);
+    }
+
+    .kpi.neg {
+      border-top-color: var(--red);
+    }
+
+    .kpi.warn {
+      border-top-color: var(--amber);
+    }
+
+    .kpi .v {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .kpi .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.5;
+      margin-top: 5px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 8px 0 20px;
+    }
+
+    .pillar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+
+    .pillar .ptype {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--orange);
+    }
+
+    .pillar .ptitle {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 4px 0;
+    }
+
+    .pillar .pkey {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .pillar ul {
+      padding-left: 18px;
+      margin-bottom: 0;
+      font-size: 12.8px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-d);
+      background: var(--amber-bg);
+      padding: 1px 8px;
+      border-radius: 10px;
+      margin-left: 6px;
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: -8px;
+    }
+
+    @media (max-width: 900px) {
+
+      .kpis,
+      .pillars {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .kpis,
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+
+      .snap-eps {
+        text-align: left;
+      }
+    }
+
+    footer.foot {
+      margin-top: 40px;
+      padding: 20px 44px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.8;
+      scroll-margin-top: 54px;
+    }
+
+    @media (max-width: 900px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .banner,
+      .body-wrap {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      nav.subnav {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      footer.foot {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      table {
+        font-size: 11.5px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .page {
+        margin: 0;
+        max-width: 100%;
+      }
+
+      nav.subnav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <div class="banner">
+      <div class="label">DEEP ANALYSIS · 深度分析</div>
+      <h1>ZS Zscaler — 投資邏輯深度分析</h1>
+      <div class="sub">當前股價：284.45(TradingView 快照收盤價，約 12/18 前後最後交易日，未經 K 線核對) USD　|　當前 PE：63.1x(non-GAAP 近4季 EPS 4.51；GAAP EPS 為負)　|　52 週區間：114.63 – 309.58</div>
+      <div class="badges">
+        <span class="badge">分析日期 2026-12-21</span>
+        <span class="badge">框架：五大商業邏輯＋PE/PEG＋生命週期＋VCP＋凱利</span>
+        <span class="badge">目前階段：4 多頭上漲</span>
+        <span class="badge">建議戰略：現金為王</span>
+      </div>
+    </div>
+
+    <nav class="subnav">
+      <a class="home-link" href="../index.html">← 回首頁</a>
+      <a href="#summary">結論摘要</a>
+      <a href="#snapshot">投資重點快照</a>
+      <a href="#enterprise">企業價值</a>
+      <a href="#valuation">市場估值</a>
+      <a href="#lifecycle">生命週期</a>
+      <a href="#vcp">VCP進出場</a>
+      <a href="#portfolio">投資組合</a>
+      <a href="#watch">後續觀測</a>
+      <a href="#disclaimer">重要提醒</a>
+      <a href="#sources">資料來源</a>
+    </nav>
+
+    <div class="body-wrap">
+
+      <!-- ============ 結論摘要 ============ -->
+      <h2 class="section" id="summary">結論摘要<span>SUMMARY</span></h2>
+      <div class="exec">
+        <div class="exec-label">EXECUTIVE SUMMARY · 一句話總結</div>
+        <p>（資料不足：TradingView 日額度用完，僅取得快照(均線、52週高低、RSI/ADX)，未取得日K與週K，tv_technicals 趨勢與 VCP 未能機械計算；技術面階段為依均線排列推論，VCP 欄位標資料不足。FactSet 共識查無明確標示頁面，未填。CRWD 同步股價未取得，合併價差未能當日計算。）ZS 基本面優質但現價約 58 倍 FY27 EPS 且已錨定 CRWD，上檔有限、下檔受 CRWD 與破局風險牽動，不建議新資金買進。</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="l">企業價值</div><div class="v">優質</div></div>
+        <div class="stat"><div class="l">市場估值</div><div class="v">昂貴</div></div>
+        <div class="stat"><div class="l">股價階段</div><div class="v">4 多頭上漲</div></div>
+        <div class="stat"><div class="l">建議倉位</div><div class="v">暫不投資 0%</div></div>
+      </div>
+
+      <div class="card">
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>維度</th><th>結論</th><th>信心度</th></tr>
+            <tr><td>企業價值</td><td>優質</td><td>中</td></tr>
+            <tr><td>市場估值</td><td>昂貴（PEG ≈ 3.6 至 3.9）</td><td>中</td></tr>
+            <tr><td>股價階段</td><td>4 多頭上漲</td><td>低</td></tr>
+            <tr><td>建議戰略</td><td><span class="pill neg">現金為王</span></td><td>—</td></tr>
+            <tr><td>建議倉位</td><td>暫不投資 0%</td><td>—</td></tr>
+          </table>
+        </div>
+        <h3 class="sub">主要風險</h3>
+        <ul><li>CRWD 股價下跌或軟體與 AI 修正，ZS 同步下跌(換股比例固定)</li><li>交易破局或審查延長，價格可能回到公告前約 194 美元</li><li>成長降速至約 17%、FCF 利潤率因資本支出下滑，GAAP 仍虧損</li></ul>
+        <h3 class="sub">主要催化劑</h3>
+        <ul><li>S-4 生效、ZS 股東投票(創辦人持股約 34% 已承諾支持)與反壟斷結果</li><li>FY27 Q2、Q3 季報 ARR 成長是否維持約 17% 以上</li><li>Security for AI 放量與合併綜效(5 億成本、10 億營收)</li></ul>
+      </div>
+
+      <!-- ============ 投資重點快照（原「簡易分析」報告的全部內容） ============ -->
+      <h2 class="section" id="snapshot">投資重點快照<span>SNAPSHOT · 簡易分析完整內容</span></h2>
+
+      <div class="card">
+        <div class="snap-hero">
+          <div>
+            <div class="snap-title">Zscaler · 雲原生零信任資安(SSE/SASE) · 已簽約被 CrowdStrike 全股票收購，股價錨定 CRWD</div>
+            <div class="snap-desc">資安軟體 · Zero Trust Exchange 訂閱(ARR 38.8億美元)+ Red Canary 資安營運 · 企業與政府客戶 · 成長放量期(營收成長 25% 降至 20%)</div>
+          </div>
+          <div class="snap-eps">
+            <div class="v pos">4.21</div>
+            <div class="l">FY2026(2026/7 止，non-GAAP) EPS（USD）· 截至 2026-12-21</div>
+          </div>
+        </div>
+        <div class="snap-hist">FY2025 non-GAAP EPS 3.28｜FY27Q1 non-GAAP EPS 1.23｜FY2026 營收 +25%(GAAP EPS 為 -0.39)</div>
+      </div>
+
+      <div class="exec">
+        <div class="exec-label">THESIS · 核心論述</div>
+        <p>Zscaler 是 SSE/零信任龍頭，FY2026 營收 <b>33.5 億美元(+25%)</b>、non-GAAP 營益率 23%、FCF 利潤率 23%，但 GAAP 仍虧損(EPS -0.39)。2026/11/23 宣布以 <b>1.135 股 CRWD 換 1 股 ZS</b> 被收購，預計 2027 下半年完成，股價已與 CRWD 連動。<span class='r'>現價約 58 倍 FY27 non-GAAP EPS，獨立估值昂貴，上檔受 CRWD 股價與交易風險左右</span>。管理層近期指引多數超標(6/7)，可信度高，但已撤回 FY27 指引且不開法說會。</p>
+      </div>
+
+      <div class="kpis"><div class="kpi pos"><div class="v">$949.3M</div><div class="l">FY27Q1 營收<br>YoY +20%</div></div><div class="kpi pos"><div class="v">$3,882M</div><div class="l">ARR<br>YoY +21%</div></div><div class="kpi pos"><div class="v">24.3%</div><div class="l">non-GAAP 營益率<br>GAAP -3.5%</div></div><div class="kpi warn"><div class="v">44%</div><div class="l">Q1 FCF 利潤率<br>去年同期 52%</div></div><div class="kpi neg"><div class="v">63x</div><div class="l">non-GAAP 近4季 PE<br>GAAP EPS 為負</div></div><div class="kpi warn"><div class="v">1.135x</div><div class="l">CRWD 換股比例<br>全股票、約 15.9% 持股</div></div></div>
+
+      <h3 class="sub">KEY SWING FACTORS · 三大支柱</h3>
+      <div class="pillars"><div class="pillar"><div class="ptype">GROWTH</div><div class="ptitle">成長動能</div><div class="pkey">FY26 營收 +25%，FY27 指引已降至約 +17%</div><ul><li>ARR 38.8億美元 +21%，RPO 72.9億美元 +23%；扣除 Red Canary 後 FY26Q4 ARR 約 +20%</li><li>Security for AI 預訂季增逾 50%、ARR 年增逾 100%；1百萬美元以上客戶 785 家(+18%)，NRR 約 115%</li><li>長期目標 ARR 100億美元(無日期)；合併後預期 10億美元營收綜效、5億美元成本綜效</li></ul></div><div class="pillar"><div class="ptype">MOAT</div><div class="ptitle">護城河</div><div class="pkey">轉換成本與規模經濟，non-GAAP 毛利率約 80%</div><ul><li>零信任流量需經其雲端平台，客戶換平台牽動網路與資安架構，轉換成本高</li><li>Gartner 魔力象限領導者；ARR 約 Netskope(約 9 億美元)的 4 倍，規模優勢明顯</li><li>GAAP 毛利率 77% 穩定，但 Palo Alto、Cloudflare、Cisco 與 CRWD 都在搶 SASE，價格競爭仍在</li></ul></div><div class="pillar"><div class="ptype">RISK</div><div class="ptitle">風險</div><div class="pkey">估值已反映併購溢價，且股價隨 CRWD 波動</div><ul><li>換股比例固定，ZS 價值=1.135×CRWD 股價；CRWD 公告當日跌約 9%，下檔不受 ZS 基本面保護</li><li>GAAP 仍虧損(FY26 淨損 6,320 萬美元)，SBC 高；近4季 GAAP EPS 合計約 -0.49</li><li>成長由 25% 放緩至 FY27 指引 17%；資本支出升至營收約 13%(記憶體漲價)，FCF 利潤率下滑</li></ul></div></div>
+
+      <div class="card">
+        <h3 class="sub">損益軌跡 （FY2024–FY2026 與 FY27Q1；營收單位：百萬美元）</h3>
+        <div class="tbl-wrap"><table><tr><th>項目</th><th>FY2024</th><th>FY2025</th><th>FY2026</th><th>FY27Q1</th></tr><tr><td>營收(百萬美元)</td><td>2,167.8</td><td>2,673.1</td><td>3,352.5</td><td>949.3</td></tr><tr><td>毛利率</td><td>81%</td><td>80%</td><td>80%</td><td>80.8%</td></tr><tr><td>營益率</td><td>20%</td><td>22%</td><td>23%</td><td>24.3%</td></tr><tr><td>EPS(USD)</td><td>2.60</td><td>3.28</td><td>4.21</td><td>1.23</td></tr><tr><td>ROE</td><td>-4.5%</td><td>-2.3%</td><td>-2.4%</td><td>—</td></tr></table></div>
+        <p class="note">毛利率、營益率、EPS 均為 non-GAAP；GAAP EPS 為 -0.39(FY24)、-0.27(FY25)、-0.39(FY26)、-0.17(FY27Q1)。ROE 以 GAAP 淨損除以期末權益估算。FY26 起 non-GAAP 稅率由 23% 降至 21%，墊高 EPS 年增。資料來源 SEC 8-K，未做第二來源比對。</p>
+        <h3 class="sub">近 5 季損益</h3>
+        <div class="tbl-wrap"><table><tr><th>季別</th><th>營收(百萬美元)</th><th>毛利率</th><th>EPS(USD)</th></tr><tr><td>FY26Q1</td><td>788.1</td><td>79.9%</td><td>0.96</td></tr><tr><td>FY26Q2</td><td>815.8</td><td>80%</td><td>1.01</td></tr><tr><td>FY26Q3</td><td>850.5</td><td>81%</td><td>1.08</td></tr><tr><td>FY26Q4</td><td>898.2</td><td>N/A</td><td>1.19</td></tr><tr><td>FY27Q1</td><td>949.3</td><td>80.8%</td><td>1.23</td></tr></table></div>
+        <p class="note">毛利率與 EPS 為 non-GAAP；FY26Q4 單季毛利率未取得(全年 80%)。FY27Q1 營收 +20%、ARR 淨新增 1.11 億美元(Q4 為 2.46 億，Q1 屬季節性低點)。Red Canary 於 FY26Q1 併入，FY27Q1 起有機成長基期墊高。</p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">KEY WATCH 關鍵觀察點</h3>
+        <ul><li>FY27Q1 營收 9.493 億美元(+20%)，高於原指引 9.35 至 9.39 億；non-GAAP EPS 1.23 高於指引約 1.15 至 1.16 與市場共識。</li><li>ARR 38.82 億美元 +21%，FY27 原指引 ARR 約 +17%(43.96 至 44.26 億)；成長由 25% 持續降速，已撤回指引。</li><li>non-GAAP 營益率 24.3%(去年 21.8%)擴張，但 FY27Q1 FCF 利潤率 44% 低於去年 52%，資本支出約 1.25 億美元。</li><li>換股條件 1.135 股 CRWD；公告隱含 260.41 美元(溢價約 34%)；創辦人等持股約 34% 已簽投票支持協議，批准風險低。</li><li>近 4 場財報指引達成率約 6/7(營收、ARR、non-GAAP 營業利益、EPS 與 FY27Q1 營收、EPS 超標；FCF 利潤率指引由 26.5-27% 下修至約 23% 未達)；管理層可信度：高</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">催化劑 CATALYSTS</h3>
+        <ul><li>CRWD 合併：S-4 生效、股東投票、反壟斷審查，預計 2027 下半年(CRWD 財年 2028 下半)完成<span class="tag">（進行中）</span></li><li>FY27 ARR 成長約 17% 能否守住，Red Canary 與 Security for AI 貢獻<span class="tag">（待驗證）</span></li><li>Security for AI ARR 年增逾 100%，帶動資料安全與 Z-Flex 升級銷售<span class="tag">（進行中）</span></li><li>合併綜效：5 億美元成本綜效(18 至 24 個月)與 10 億美元營收綜效(30 個月)<span class="tag">（醞釀中）</span></li><li>長期 ARR 100 億美元目標與零信任平台化趨勢<span class="tag">（結構性）</span></li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">主要風險 KEY RISKS</h3>
+        <ul><li>價格風險：ZS=1.135×CRWD，CRWD 公告後一日跌約 9%，AI 與軟體股修正時 ZS 同步大跌(曾單日 -7%)。</li><li>交易風險：需股東與監管批准、約 8 至 13 個月才完成；二手報導終止費約 14 億美元，破局價值可能回到公告前約 194 美元(-32%)。</li><li>成長降速：營收成長 25%→20%→FY27 指引約 17%，有機 ARR 成長約 20%，已撤回指引且不開法說會，能見度下降。</li><li>獲利品質：GAAP 仍虧損(FY27Q1 淨損 2,740 萬美元)，SBC 與 non-GAAP 差距大，近4季 non-GAAP PE 約 63 倍。</li><li>現金流壓力：資本支出加資本化軟體由 FY25 營收約 9% 升至 FY26 約 10.5%，FY27Q1 約 13%；FCF 利潤率由 27% 降至約 23%，記憶體價格續漲。</li><li>競爭與整合：Palo Alto、Netskope、Cloudflare、Cisco 競爭 SASE；合併後客戶重疊、人員流失與整合延誤風險(已宣布裁員約 3%)。</li></ul>
+        <p class="note">估值提醒：現價約 284 美元，約 63 倍 non-GAAP 近4季 EPS、58 倍 FY27 指引 EPS(4.88)，PEG 約 3.6 至 3.9；以公告前價格約 194 美元計約 40 倍，已高於獨立合理區間。｜ 生命週期：放量成長期後段：SSE/SASE 市場年增約 20 至 23%，Zscaler 規模 38.8 億美元 ARR，成長由 25% 降至約 17 至 21%，正由單點產品走向與 CRWD 合併的平台化整合。</p>
+      </div>
+
+      <!-- ============ 企業價值分析（五大商業邏輯） ============ -->
+      <h2 class="section" id="enterprise">企業價值分析<span>FIVE-PILLAR BUSINESS LOGIC</span></h2>
+
+      <div class="card">
+        <h3 class="sub">1.1 經營團隊</h3>
+        <ul>
+          <li><b>資訊透明度：</b>財報稿主動揭露 ARR、淨新增 ARR、RPO、有機成長(扣除 Red Canary)與 FCF 下修原因；但合併後不開法說會並撤回 FY27 指引，揭露頻度下降。</li>
+          <li><b>言行一致性：</b>FY26 原指引(營收 32.82 至 33.01 億、ARR 36.98 至 37.18 億、non-GAAP EPS 3.78 至 3.82)全數超標(實際 33.53 億、37.71 億、4.21)；僅 FCF 利潤率由 26.5-27% 下修至 23%(資本支出)；戰略一致維持零信任平台化。</li>
+          <li><b>資本配置：</b>專注本業並併購(Red Canary 約 6.7 億美元現金)，持有 17.25 億美元 2028 年零息可轉債，未見庫藏股；稀釋使流通股由 154M 增至約 164M，被收購後資本配置改由 CRWD 主導。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.2 產業趨勢</h3>
+        <ul>
+          <li><b>產業生命週期：</b>成長期(放量成長)：SASE 市場 2026 年約 155 至 192 億美元(各機構不一)，年增約 20 至 23%；SSE 約 92 億美元。需求來自雲端化、AI 與零信任，供給競爭者增加。</li>
+          <li><b>市場規模：</b>TAM SASE 2026 約 155 至 192 億美元(Mordor 15.5B、Gartner 逾 18B、MarketsandMarkets 19.2B)，Mordor 預估 2031 年約 391 億美元；各機構口徑差異大，僅供參考 ／ SAM SSE 2026 約 92 億美元(Grand View Research)，2033 年約 369 億美元 ／ SOM Zscaler ARR 38.8 億美元(含 Red Canary 等非 SSE，口徑不同，不宜與 SAM 直接相除)；FY27 原指引 ARR 約 44 億美元</li>
+          <li><b>競爭格局：</b>領導者包含 Zscaler、Netskope(ARR 約 9 億美元)與 Palo Alto(SASE ARR 約 13 億美元)；Cloudflare 在 Gartner SSE 屬利基，Cisco、Cato 同場競爭；CRWD 收購後補上網路安全缺口。競爭強度高。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.3 商業模式</h3>
+        <ul>
+          <li><b>價值主張：</b>以雲端零信任交換平台取代傳統 VPN 與防火牆，降低攻擊面並加入資料保護與 AI 安全，單一平台、依用戶訂閱。</li>
+          <li><b>目標客群與通路：</b>全球大型企業與政府(Z-Flex 彈性授權)，直銷搭配通路夥伴；1百萬美元以上 ARR 客戶 785 家，NRR 約 115%。</li>
+        </ul>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>含金量指標</th><th>數值</th></tr>
+            <tr><td>營業利益率</td><td>non-GAAP 24.3%、GAAP -3.5%(FY27Q1)（含金量 低）</td></tr>
+            <tr><td>營業現金流／稅後淨利</td><td>FY26 營業現金流 11.30 億美元，GAAP 淨損 6,320 萬美元，不適用；約為 non-GAAP 淨利(估約 7.2 億)的 1.6 倍，含 SBC 加回與遞延收入</td></tr>
+            <tr><td>資本支出／營收</td><td>FY26 資本支出加資本化軟體 3.51 億美元，約 10.5%；FY27Q1 約 13%</td></tr>
+            <tr><td>現金循環天數</td><td>應收與應付天數未取得；採先收款後服務，遞延收入 26.8 億美元，現金循環傾向為負</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.4 競爭優勢</h3>
+        <ul>
+          <li><b>類型：</b>轉換成本、經濟規模(雲端流量處理)</li>
+          <li><b>強度與期間：</b>轉換成本高且 non-GAAP 毛利率約 80%，但被 CRWD 收購後原獨立護城河將併入更大平台；競爭者多，預估可維持 5 年以上</li>
+          <li><b>ROE 軌跡：</b>GAAP 淨損，ROE 約 -4.5%(FY24)、-2.3%(FY25)、-2.4%(FY26)，保留盈餘率不適用；權益由 12.7 億增至 27.9 億，主要來自 SBC 與可轉債相關增資</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.5 成長動能</h3>
+        <ul>
+          <li><b>營收驅動：</b>訂閱 ARR=客戶數×單客 ARR：新客加上 NRR 約 115% 的擴充；Red Canary 提供資安營運(ARR 約 1.4 億美元)；Security for AI 為新增量。ASP 提升靠平台加購。</li>
+          <li><b>毛利率改善動能：</b>規模經濟與營運槓桿使 non-GAAP 營益率由 20% 升至 24%；毛利率約 80% 持平，資料中心與記憶體成本上升是逆風。</li>
+          <li><b>EPS 三大引擎：</b>ROE 為負，EPS 由 SBC 加回的 non-GAAP 利潤驅動；權益 27.9 億；流通股約 1.64 億，年增約 2% 稀釋；合併後 ZS 股東持有約 15.9% 的合併公司。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.6 經營假設（三情境）</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>情境</th><th>未來 3 年 EPS CAGR</th><th>對應企業價值</th></tr>
+            <tr><td>悲觀</td><td>約 8%</td><td>營收成長掉到約 12%，整合與 AI 價格壓力使營益率持平；企業價值平庸</td></tr>
+            <tr><td>高機率</td><td>約 16%</td><td>依 FY27 指引營收約 +17%、non-GAAP EPS 4.86 至 4.90，企業價值優質但非頂尖</td></tr>
+            <tr><td>樂觀</td><td>約 22%</td><td>Security for AI 放量加上合併綜效兌現；企業價值優質偏頂尖</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ 市場估值（PEG / PE） ============ -->
+      <h2 class="section" id="valuation">市場估值<span>PEG / PE VALUATION</span></h2>
+
+      <div class="card">
+        <h3 class="sub">2.1 估值現況</h3>
+        <ul>
+          <li>近 4 季 EPS：non-GAAP 4.51(FY26Q2 1.01、Q3 1.08、Q4 1.19、FY27Q1 1.23)；GAAP 約 -0.49</li>
+          <li>預估 G（未來 3–5 年 EPS CAGR）：約 16% — 依據：FY27 指引營收 +16.6% 至 +17.5%、non-GAAP 營業利益 +21%、EPS 4.86 至 4.90(較 4.21 增約 16%)；S&P Global 彙整共識 FY27 EPS 約 4.97(非 FactSet)；以 16% 為基準，悲觀 8%、樂觀 22%。</li>
+          <li><b>靜態 PE：</b>63.1x(284.45/4.51，non-GAAP)；GAAP 為負不適用</li>
+          <li><b>動態 PE：</b>58.3x(以 FY27 指引中點 4.88)</li>
+          <li><b>PEG：</b>3.6 至 3.9</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.2 PEG 區間對照</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>市場情緒</th><th>PEG 區間</th><th>目前是否符合</th></tr>
+            <tr class="current"><td>貪婪興奮</td><td>1.5–2.0</td><td>✓</td></tr><tr><td>樂觀開心</td><td>1.2–1.5</td><td></td></tr><tr><td>過渡階段</td><td>0.8–1.2</td><td></td></tr><tr><td>悲觀失望</td><td>0.6–0.8</td><td></td></tr><tr><td>恐懼絕望</td><td>0.4–0.6</td><td></td></tr>
+          </table>
+        </div>
+        <p>→ <b>市場情緒判斷：</b><span class="pill">貪婪興奮</span></p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.3 PE 預估區間</h3>
+        <ul>
+          <li>合理 PE 區間：25x – 45x</li>
+          <li>對應股價區間：約 $122(25x×FY27E 4.88) – 約 $220(45x×FY27E 4.88)</li>
+          <li>便宜價：約 $120 至 135(25 至 28x；接近 52 週低點 114.6)　|　合理價：約 $170 至 195(35 至 40x；約等於公告前 11/20 收盤約 194)　|　偏高價：約 $220 至 245(45 至 50x)　|　昂貴價：高於 $245(逾 50x；現價約 58x)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.4 安全邊際三層級</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>層級</th><th>評估</th></tr>
+            <tr><td>市場估值 MOS</td><td>目前企業價值約 $185 − 現價 284 ≈ -$100(約 -35%)</td></tr>
+            <tr><td>企業價值 MOS</td><td>三年後 EPS 約 6.6，以 30 至 35x 推 $197 至 230，仍低於現價，約 -$70(-25%)</td></tr>
+            <tr><td>投資組合 MOS</td><td>單一標的上限 2%，且與 CRWD 重複曝險，須合併計算；ZS 股東合併後轉為 CRWD 約 15.9% 持股</td></tr>
+          </table>
+        </div>
+      </div>
+
+      
+
+      <!-- ============ 股價生命週期定位 ============ -->
+      <h2 class="section" id="lifecycle">股價生命週期定位<span>SWING LIFECYCLE STAGE</span></h2>
+
+      <div class="card">
+        <h3 class="sub">3.1 技術面快照</h3>
+        <ul>
+          <li>股價 vs 50 / 150 / 200 DMA：股價 284.45 > 50DMA 235.4(+20.8%)> 150DMA 187.5(+51.7%)> 200DMA 176.3(+61.4%)；100DMA 209.8；多頭排列。快照取自 TradingView，未跑 tv_technicals。</li>
+          <li>200 DMA 趨勢：上揚</li>
+          <li>近 6 個月波段高低點：墊高</li>
+          <li>量價型態：10 日相對量 1.83 倍(放量)，30 日均量約 341 萬股；未逐根檢驗量價配合</li>
+          <li>股價乖離（季線）：約 +20%(以 50DMA 近似，60MA 未取得)，距超買 +50% 尚遠；RSI 63.0、ADX 21.4</li>
+          <li>是否出現特定型態：無(併購公告跳空後橫向，未判定 W 底或 VCP)</li>
+        </ul>
+        
+      </div>
+
+      <div class="card">
+        <h3 class="sub">3.2 階段判定</h3>
+        <p>→ <b>目前處於：</b><span class="pill">4 多頭上漲</span></p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">3.3 主要風險識別</h3>
+        <ul>
+          <li>永久虧損風險：高</li>
+          <li>錯失機會風險：低</li>
+        </ul>
+      </div>
+
+      <!-- ============ VCP 型態與進出場 ============ -->
+      <h2 class="section" id="vcp">VCP 型態與進出場<span>VCP PATTERN &amp; ENTRY/EXIT</span></h2>
+      <div class="card">
+        <h3 class="sub">4.1 VCP結構檢視</h3><ul><li>VCP 級別：週K(資料不足，無法機械計算)</li><li>收縮次數(T)：資料不足，無法機械計算</li><li>回檔幅度遞減：資料不足，無法機械計算</li><li>最後一次回檔小於 5%：資料不足，無法機械計算</li><li>口袋支點(Pocket Pivot)：資料不足，無法機械計算</li><li>是否創新高：否：距歷史新高 376.11 約 -24.4%，距 52 週高 309.58 約 -8.1%</li><li>量價型態：資料不足，無法機械計算(僅知 10 日相對量 1.83 倍)</li></ul><h3 class="sub">4.2 可能進場點</h3><div class="tbl-wrap"><table><tr><th>進場點</th><th>條件是否成立</th><th>對應停損</th><th>建議下注</th></tr><tr><td>凹洞量能點</td><td>無法判斷：缺週K與凹洞量計算；且股價隨 CRWD 連動，型態失真</td><td>跌破凹洞量當日最低點，幅度上限 7%</td><td>約20%</td></tr><tr><td>帶量突破點</td><td>未成立：股價低於 52 週高 309.58 約 8%，無新突破</td><td>跌破頸線或紅K最低價，最大不超過 10%</td><td>約50%</td></tr><tr><td>回測成功點</td><td>無法判斷：缺回測量價資料</td><td>跌破三盤過最低點，最大不超過 10%</td><td>約30%</td></tr></table></div><h3 class="sub">4.3 七大供需轉折訊號</h3><ul class="checklist"><li>極限大量</li><li>超買反轉（季線乖離 >50% / 80%）</li><li>產業逆風</li><li>利多不漲</li><li>利空下跌</li><li>量價背離</li><li>大量黑K</li></ul>
+      </div>
+
+      <!-- ============ 投資組合建議（凱利公式） ============ -->
+      <h2 class="section" id="portfolio">投資組合建議<span>KELLY POSITION SIZING</span></h2>
+
+      <div class="card">
+        <h3 class="sub">5.1 倉位定位</h3>
+        <ul>
+          <li><b>類型：</b>暫不投資</li>
+          <li><b>建議週期：</b>不適合新資金；合併預計 8 至 13 個月(2027 年 8 月至 2028 年 1 月)完成後轉為 CRWD 持股</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">5.2 下注比重（金字塔分批）</h3>
+        <ul>
+          <li>估計勝率：約 40%(實為 CRWD 方向賭注；合併完成機率高但價差僅約 2%)</li>
+          <li>估計賠率：約 0.1 至 0.5：上檔為價差約 2% 加 CRWD 漲幅，下檔破局回約 194 美元(-32%)</li>
+          <li>1/4 凱利公式下的最大下注比重：0%(凱利值為負，不下注)</li>
+          <li><b>目前建議買入：</b>0%：現價為昂貴價，ZS 與 CRWD 重複曝險，想參與資安與合併題材直接評估 CRWD；持有者可續抱至合併，但不加碼；需等回到偏低價(約 $135 以下)才重評。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">5.3 預先設定的賣出條件</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>賣出理由</th><th>觸發條件</th></tr>
+            <tr><td>錯判買進理由</td><td>ZS 與 1.135×CRWD 的價差擴大至 5% 以上，或監管發出第二次資料要求(Second Request)，表示交易時程與機率判斷錯誤</td></tr><tr><td>買進理由消失</td><td>合併協議終止，或 FY27 季報 ARR 年增跌破約 15%(低於 17% 指引)，企業成長邏輯消失</td></tr><tr><td>市場估值過高</td><td>價格高於 $245(逾 50 倍 FY27E，PEG 逾 2)，目前已觸發；分批賣出並避免新增</td></tr><tr><td>機會成本過高</td><td>年化價差低於 3%，或 CRWD 直接持有的賠率明顯較高時，轉持 CRWD 或現金</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ 後續觀測重點 ============ -->
+      <h2 class="section" id="watch">後續觀測重點<span>FORWARD WATCHLIST</span></h2>
+
+      <div class="card">
+        <h3 class="sub">質化催化劑</h3>
+        <ul><li>合併後 CRWD 取得 SSE/零信任能力，與 Falcon 平台交叉銷售</li><li>Security for AI 與資料安全產品使單客 ARR 提升</li><li>Red Canary 的資安營運服務整合進平台</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">量化催化劑</h3>
+        <ul>
+          <li>下次法說會：待公告(合併期間不舉行法說會)</li>
+          <li>下次財報公布：待公告(FY27Q2 季度止 2027-01-31，10-Q 預計約 2027 年 3 月)</li>
+        </ul>
+        <p><b>關鍵觀測指標：</b></p>
+        <ul><li>ARR 年增率(FY27 原指引約 +17%)與淨新增 ARR</li><li>RPO 72.9 億美元(+23%)與遞延收入</li><li>non-GAAP 營益率(24.3%)與 FCF 利潤率(Q1 44%，FY27 原指引 23 至 23.5%)</li><li>資本支出占營收比(Q1 約 13%)</li><li>1百萬美元以上客戶數(785)與 NRR(約 115%)</li><li>ZS 對 1.135×CRWD 的價差與審查進度</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">觸發重新評估的條件</h3>
+        <ul><li>股價回落至約 $135 以下(便宜價，約 28x FY27E)且基本面未變</li><li>合併協議終止或出現第二次資料要求</li><li>ARR 年增跌破 15% 或升回 20% 以上</li><li>CRWD 與 ZS 價差擴大超過 5%</li></ul>
+      </div>
+
+      <!-- ============ 重要提醒 ============ -->
+      <h2 class="section" id="disclaimer">重要提醒<span>IMPORTANT NOTES</span></h2>
+      <div class="warn-box">
+        <p>本報告依「投資邏輯」框架建構，內容包含對企業價值、市場估值、技術面之分析判斷，<b>僅供投資邏輯思考之用，並非個別投資建議</b>。實際投資決策請依個人財務狀況、風險承受度與獨立判斷為準。</p>
+      </div>
+
+    </div>
+
+    <footer class="foot" id="sources">
+      <p style="margin-bottom:10px;"><b>資料來源：</b>SEC 8-K Q4 FY2026 與 Q1 FY2027 財報新聞稿(sec.gov)、SEC 8-K Q2、Q3 FY2026 與 FY2025 財報新聞稿(sec.gov)、Zscaler 10-Q 2026-10-31(sec.gov)、CrowdStrike 收購 Zscaler 新聞稿與 SEC 425(sec.gov)、CNBC、Benzinga、Yahoo Finance、GuruFocus 併購報導、SDxCentral、Mordor Intelligence、Grand View Research 市場規模、StockAnalysis、MarketBeat 共識彙整(非 FactSet)、TradingView 快照(均線、52 週高低、RSI/ADX；非 K 線計算)</p>
+      <p>分析框架：投資邏輯（企業價值 × 市場估值 × 波段順向 × 投資組合）　|　由 deep-analysis workflow（stock-analysis skill 完整框架）產出　|　最後更新 2026-12-21</p>
+    </footer>
+
+  </div>
+</body>
+
+</html>

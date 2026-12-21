@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NET Cloudflare　投資邏輯深度分析</title>
+  <meta property="og:title" content="NET Cloudflare　投資邏輯深度分析">
+  <meta property="og:description" content="Cloudflare(NET)基本面加速但動態PE 277x、PEG 約 9，估值昂貴；持有者續抱，新資金不追。">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="NET Cloudflare　投資邏輯深度分析">
+  <meta name="twitter:description" content="Cloudflare(NET)基本面加速但動態PE 277x、PEG 約 9，估值昂貴；持有者續抱，新資金不追。">
+  <style>
+    /* ============================================================
+       Design system 沿用 industry-tracker 的 navy/orange 風格
+       （.claude/skills/industry-tracker/resource/report_template.html），
+       只把正文換成 deep-analysis 自己的章節內容。
+       ============================================================ */
+    :root {
+      --navy: #1F3A5F;
+      --navy-d: #15233B;
+      --orange: #E8853B;
+      --text: #1E293B;
+      --text-dim: #64748B;
+      --border: #E2E8F0;
+      --bg: #fff;
+      --paper: #fff;
+      --green: #16A34A;
+      --green-d: #15803D;
+      --green-bg: #F0FDF4;
+      --red: #DC2626;
+      --red-d: #B91C1C;
+      --red-bg: #FEF2F2;
+      --amber: #F59E0B;
+      --amber-d: #92400E;
+      --amber-bg: #FFF8E1;
+      --thead: #EDEEF1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 14px;
+      background: var(--bg);
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 24px auto;
+      background: var(--paper);
+      padding: 0 0 40px;
+    }
+
+    a {
+      color: var(--navy);
+    }
+
+    .banner {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-d) 100%);
+      color: #fff;
+      padding: 36px 44px 30px;
+    }
+
+    .banner .label {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      color: #9DB2CE;
+      font-weight: 700;
+    }
+
+    .banner h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 8px 0 10px;
+      line-height: 1.4;
+    }
+
+    .banner .sub {
+      font-size: 13px;
+      color: #C9D6E8;
+      line-height: 1.8;
+    }
+
+    .banner .badges {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 12px;
+    }
+
+    /* 錨點導覽列 */
+    nav.subnav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--paper);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      padding: 0 44px;
+    }
+
+    nav.subnav a {
+      white-space: nowrap;
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 13px 12px;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav.subnav a:hover {
+      color: var(--navy);
+      border-bottom-color: var(--orange);
+    }
+
+    nav.subnav a.home-link {
+      color: var(--navy);
+      border-right: 1px solid var(--border);
+      margin-right: 6px;
+      padding-right: 16px;
+    }
+
+    nav.subnav a.home-link:hover {
+      color: var(--orange);
+      border-bottom-color: var(--orange);
+    }
+
+    .body-wrap {
+      padding: 32px 44px 0;
+    }
+
+    .exec {
+      background: var(--amber-bg);
+      border-left: 5px solid var(--amber);
+      border-radius: 6px;
+      padding: 20px 26px;
+      margin-bottom: 20px;
+    }
+
+    .exec .exec-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-d);
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .exec p {
+      font-size: 14.5px;
+      line-height: 1.85;
+      color: #1F2937;
+    }
+
+    .exec b {
+      color: var(--amber-d);
+    }
+
+    h2.section {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      border-left: 5px solid var(--navy);
+      padding-left: 14px;
+      margin: 44px 0 18px;
+      scroll-margin-top: 54px;
+    }
+
+    h2.section span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    h3.sub {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy-d);
+      margin: 26px 0 12px;
+    }
+
+    p {
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-bottom: 14px;
+    }
+
+    ul li {
+      margin-bottom: 6px;
+      line-height: 1.7;
+    }
+
+    ul.checklist {
+      list-style: none;
+      padding-left: 2px;
+    }
+
+    ul.checklist li::before {
+      content: "⬜ ";
+      color: var(--text-dim);
+    }
+
+    ul.checklist li.checked::before {
+      content: "✅ ";
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+
+    .card h3.sub:first-child {
+      margin-top: 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 8px 0 20px;
+    }
+
+    .stat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 7px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .stat .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+
+    .stat .v {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-top: 5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 18px;
+      font-size: 12.8px;
+    }
+
+    thead th {
+      background: var(--thead);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td,
+    tr td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    tr th {
+      background: var(--thead);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.current td {
+      background: var(--amber-bg);
+      font-weight: 700;
+      color: var(--amber-d);
+    }
+
+    .tbl-wrap {
+      overflow-x: auto;
+    }
+
+    /* 建議戰略 / 情緒判斷 用色語意膠囊（pos=綠／warn=橘／neg=紅／空字串=中性navy） */
+    .pill {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 14px;
+      background: #F1F5F9;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .pill.pos {
+      background: var(--green-bg);
+      color: var(--green-d);
+      border-color: transparent;
+    }
+
+    .pill.neg {
+      background: var(--red-bg);
+      color: var(--red-d);
+      border-color: transparent;
+    }
+
+    .pill.warn {
+      background: var(--amber-bg);
+      color: var(--amber-d);
+      border-color: transparent;
+    }
+
+    span.g {
+      color: var(--green-d);
+      font-weight: 700;
+    }
+
+    span.r {
+      color: var(--red-d);
+      font-weight: 700;
+    }
+
+    span.w {
+      color: var(--amber-d);
+      font-weight: 700;
+    }
+
+    .warn-box {
+      background: var(--red-bg);
+      border: 1px solid #FECACA;
+      border-left: 4px solid var(--red);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 10px 0 18px;
+      font-size: 13px;
+      line-height: 1.75;
+      color: #7F1D1D;
+    }
+
+    .warn-box b {
+      color: var(--red-d);
+    }
+
+    /* ---- 投資重點快照（簡易分析區塊）專用樣式 ---- */
+    .snap-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .snap-hero .snap-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.5;
+    }
+
+    .snap-hero .snap-desc {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-top: 4px;
+      line-height: 1.7;
+    }
+
+    .snap-eps {
+      text-align: right;
+    }
+
+    .snap-eps .v {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .snap-eps .v.pos {
+      color: var(--green-d);
+    }
+
+    .snap-eps .v.neg {
+      color: var(--red-d);
+    }
+
+    .snap-eps .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    .snap-hist {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 8px 0 20px;
+    }
+
+    .kpi {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid #94A3B8;
+      border-radius: 7px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .kpi.pos {
+      border-top-color: var(--green);
+    }
+
+    .kpi.neg {
+      border-top-color: var(--red);
+    }
+
+    .kpi.warn {
+      border-top-color: var(--amber);
+    }
+
+    .kpi .v {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .kpi .l {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.5;
+      margin-top: 5px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 8px 0 20px;
+    }
+
+    .pillar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+
+    .pillar .ptype {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--orange);
+    }
+
+    .pillar .ptitle {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 4px 0;
+    }
+
+    .pillar .pkey {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .pillar ul {
+      padding-left: 18px;
+      margin-bottom: 0;
+      font-size: 12.8px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-d);
+      background: var(--amber-bg);
+      padding: 1px 8px;
+      border-radius: 10px;
+      margin-left: 6px;
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: -8px;
+    }
+
+    @media (max-width: 900px) {
+
+      .kpis,
+      .pillars {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .kpis,
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+
+      .snap-eps {
+        text-align: left;
+      }
+    }
+
+    footer.foot {
+      margin-top: 40px;
+      padding: 20px 44px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.8;
+      scroll-margin-top: 54px;
+    }
+
+    @media (max-width: 900px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .banner,
+      .body-wrap {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      nav.subnav {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      footer.foot {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      table {
+        font-size: 11.5px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .page {
+        margin: 0;
+        max-width: 100%;
+      }
+
+      nav.subnav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <div class="banner">
+      <div class="label">DEEP ANALYSIS · 深度分析</div>
+      <h1>NET Cloudflare — 投資邏輯深度分析</h1>
+      <div class="sub">當前股價：374.83 USD　|　當前 PE：非GAAP PE 約 312x(TTM 1.20)；GAAP 虧損 PE 不適用　|　52 週區間：158.83(2026-02-23) – 389.00(2026-12-03)</div>
+      <div class="badges">
+        <span class="badge">分析日期 2026-12-21</span>
+        <span class="badge">框架：五大商業邏輯＋PE/PEG＋生命週期＋VCP＋凱利</span>
+        <span class="badge">目前階段：4 多頭上漲</span>
+        <span class="badge">建議戰略：繼續持有</span>
+      </div>
+    </div>
+
+    <nav class="subnav">
+      <a class="home-link" href="../index.html">← 回首頁</a>
+      <a href="#summary">結論摘要</a>
+      <a href="#snapshot">投資重點快照</a>
+      <a href="#enterprise">企業價值</a>
+      <a href="#valuation">市場估值</a>
+      <a href="#lifecycle">生命週期</a>
+      <a href="#vcp">VCP進出場</a>
+      <a href="#portfolio">投資組合</a>
+      <a href="#watch">後續觀測</a>
+      <a href="#disclaimer">重要提醒</a>
+      <a href="#sources">資料來源</a>
+    </nav>
+
+    <div class="body-wrap">
+
+      <!-- ============ 結論摘要 ============ -->
+      <h2 class="section" id="summary">結論摘要<span>SUMMARY</span></h2>
+      <div class="exec">
+        <div class="exec-label">EXECUTIVE SUMMARY · 一句話總結</div>
+        <p>（資料不足：TradingView 日K/週K 逐根資料因 MCP 配額冷卻(TOOL_QUOTA_EXCEEDED)未取得，僅 get-symbol-data 快照成功(SMA50/100/150/200、52週高低、RSI、ADX)；VCP 的 T 數、跌幅、凹洞量、停損數字無法機械計算，200DMA 斜率與 6 個月高低點為依快照與新聞推判，量價型態未逐根驗證；FactSet 共識查無明確標示 FactSet 的公開來源(已查)；GAAP 虧損故 ROE 與 PE 以非GAAP 輔助；Q4 指引是否再被調升有來源衝突，採 SEC 8-K 數字。）Cloudflare 基本面加速但股價 374.83 美元對應動態PE 277x、PEG 約 9，屬昂貴區：持有者續抱並用移動停利，新資金不追，等待回到合理價或毛利率與 AI 合約兌現。</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="l">企業價值</div><div class="v">優質</div></div>
+        <div class="stat"><div class="l">市場估值</div><div class="v">昂貴</div></div>
+        <div class="stat"><div class="l">股價階段</div><div class="v">4 多頭上漲</div></div>
+        <div class="stat"><div class="l">建議倉位</div><div class="v">暫不新買；已持有者續抱設移動停利，新單上限 0.5–2%</div></div>
+      </div>
+
+      <div class="card">
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>維度</th><th>結論</th><th>信心度</th></tr>
+            <tr><td>企業價值</td><td>優質</td><td>中</td></tr>
+            <tr><td>市場估值</td><td>昂貴（PEG ≈ 約 9(6–10)）</td><td>中</td></tr>
+            <tr><td>股價階段</td><td>4 多頭上漲</td><td>中</td></tr>
+            <tr><td>建議戰略</td><td><span class="pill ">繼續持有</span></td><td>—</td></tr>
+            <tr><td>建議倉位</td><td>暫不新買；已持有者續抱設移動停利，新單上限 0.5–2%</td><td>—</td></tr>
+          </table>
+        </div>
+        <h3 class="sub">主要風險</h3>
+        <ul><li>估值透支：動態PE 277x，框架合理價約 102 美元，現價高出約 3.7 倍</li><li>毛利率與資本支出：非GAAP毛利率降至 72.4%，AI 合約再增約 23 億美元資本支出</li><li>客戶集中與 SBC：單一 AI 客戶約占今年營收 40% 規模，SBC 約 21% 營收</li></ul>
+        <h3 class="sub">主要催化劑</h3>
+        <ul><li>AI 算力合約 2027 年起認列(年均約 12 億美元)</li><li>26Q4 預期首度 GAAP 獲利，指引再度超標</li><li>Workers/Act 4 代理式流量變現與大客戶 pool-of-funds 擴張</li></ul>
+      </div>
+
+      <!-- ============ 投資重點快照（原「簡易分析」報告的全部內容） ============ -->
+      <h2 class="section" id="snapshot">投資重點快照<span>SNAPSHOT · 簡易分析完整內容</span></h2>
+
+      <div class="card">
+        <div class="snap-hero">
+          <div>
+            <div class="snap-title">Cloudflare (NET) · 全球邊緣網路平台 · 資安與 Workers AI 算力雙引擎，估值已透支</div>
+            <div class="snap-desc">雲端網路/資安/開發者平台 · 訂閱＋用量(資安、網路、Workers 開發者平台) · 大客戶(>10萬美元)占營收75% · 放量成長期</div>
+          </div>
+          <div class="snap-eps">
+            <div class="v neg">-0.29</div>
+            <div class="l">2025 EPS（USD）· 截至 2026-12-21</div>
+          </div>
+        </div>
+        <div class="snap-hist">2024 GAAP EPS -0.23｜26Q3 GAAP EPS -0.10(非GAAP 0.38)｜2025 營收 +29.8%</div>
+      </div>
+
+      <div class="exec">
+        <div class="exec-label">THESIS · 核心論述</div>
+        <p>Cloudflare 是用全球邊緣網路同時賣資安、網路與 Workers 開發者平台的成長股，26Q3 營收 <b>7.83 億美元 +39% YoY</b>、非GAAP營益率 <span class='g'>17.5%創高</span>，並簽下 7 年期 86 億美元 AI 算力合約。但股價 374.83 美元對應 FY26E 非GAAP EPS 1.35 約 277 倍、GAAP 仍虧損，<span class='r'>毛利率連續下滑、SBC 約占營收 21%、AI 合約需約 23 億美元額外資本支出</span>。成敗關鍵是 AI 合約毛利與 EPS 兌現速度能否追上估值；管理層近 3 季指引 9/9 超標，可信度高。</p>
+      </div>
+
+      <div class="kpis"><div class="kpi pos"><div class="v">7.83億美元</div><div class="l">26Q3 營收<br>+39% YoY 近4年最快</div></div><div class="kpi pos"><div class="v">17.5%</div><div class="l">26Q3 非GAAP營益率<br>GAAP 為 -8.7%</div></div><div class="kpi pos"><div class="v">122%</div><div class="l">美元淨留存率 DBNR<br>年增 +3 個百分點</div></div><div class="kpi pos"><div class="v">28.8億美元</div><div class="l">RPO 總額<br>年增 34%</div></div><div class="kpi warn"><div class="v">72.4%</div><div class="l">26Q3 非GAAP毛利率<br>YoY -290bps</div></div><div class="kpi neg"><div class="v">277x</div><div class="l">動態PE(FY26E 非GAAP)<br>PEG 約 9</div></div></div>
+
+      <h3 class="sub">KEY SWING FACTORS · 三大支柱</h3>
+      <div class="pillars"><div class="pillar"><div class="ptype">GROWTH</div><div class="ptitle">成長動能</div><div class="pkey">營收 YoY 由 25Q4 的 +34% 加速到 26Q3 的 +39%，FY26 指引 29.63 億美元(+37%)</div><ul><li>新增付費客戶 15.8 萬(+110% YoY)，大客戶約 5,000 家(+25%)，開發者 1,000 萬</li><li>86 億美元/7 年 AI 算力合約，年均約 12 億美元，約占今年營收 40%，多數 2027 年起認列</li><li>投資人日目標：2028 年營收&gt;50 億美元、營益率 30%、FCF 率 30–35%</li></ul></div><div class="pillar"><div class="ptype">MOAT</div><div class="ptitle">護城河</div><div class="pkey">網路效應＋規模經濟：全球邊緣網路同時承載資安與算力，多產品綁定提高轉換成本</div><ul><li>平台整合單一網路上的 CDN、Zero Trust、WAF、Workers，大客戶採 pool-of-funds 承諾</li><li>DBNR 122%、銷售生產力連續 11 季年增，顯示擴張力道</li><li>Workers 毛利略低但獲客成本低，Zero Trust 對第一代廠商贏率提升(管理層說法)</li></ul></div><div class="pillar"><div class="ptype">RISK</div><div class="ptitle">風險</div><div class="pkey">估值遠高於框架合理區：動態PE 277x、EV/FY26 營收約 45x</div><ul><li>非GAAP毛利率由 75.3% 降至 72.4%，AI 合約可能再稀釋</li><li>SBC 9M 達 4.42 億美元(約 21% 營收)，GAAP 營益率 -8.7%</li><li>2027 年約 23 億美元額外資本支出，且客戶集中於單一未具名 AI 公司</li></ul></div></div>
+
+      <div class="card">
+        <h3 class="sub">損益軌跡 （2023–2025 與 26Q3；營收單位：百萬美元）</h3>
+        <div class="tbl-wrap"><table><tr><th>項目</th><th>2023</th><th>2024</th><th>2025</th><th>26Q3</th></tr><tr><td>營收(百萬美元)</td><td>1296.7</td><td>1669.6</td><td>2167.9</td><td>782.5</td></tr><tr><td>毛利率</td><td>76.3%</td><td>77.3%</td><td>74.5%</td><td>71.2%</td></tr><tr><td>營益率</td><td>-14.3%</td><td>-9.3%</td><td>-9.6%</td><td>-8.7%</td></tr><tr><td>EPS(USD)</td><td>-0.55</td><td>-0.23</td><td>-0.29</td><td>-0.10</td></tr><tr><td>ROE</td><td>N/A</td><td>N/A</td><td>N/A</td><td>—</td></tr></table></div>
+        <p class="note">上表為 GAAP；非GAAP EPS 為 2023 0.49、2024 0.75、2025 0.93、26Q3 0.38；非GAAP營益率 2024 13.8%、2025 14.0%、26Q3 17.5%。GAAP 虧損，ROE 為負未列。26Q2 GAAP 營業虧損擴大至 -29.6%，與重組相關(明細未逐項查證)。</p>
+        <h3 class="sub">近 5 季損益</h3>
+        <div class="tbl-wrap"><table><tr><th>季別</th><th>營收(百萬美元)</th><th>毛利率</th><th>EPS(USD)</th></tr><tr><td>25Q3</td><td>562.0</td><td>74.0%</td><td>-0.00</td></tr><tr><td>25Q4</td><td>614.5</td><td>73.6%</td><td>-0.03</td></tr><tr><td>26Q1</td><td>639.8</td><td>71.2%</td><td>-0.07</td></tr><tr><td>26Q2</td><td>696.1</td><td>71.8%</td><td>-0.48</td></tr><tr><td>26Q3</td><td>782.5</td><td>71.2%</td><td>-0.10</td></tr></table></div>
+        <p class="note">毛利率與 EPS 為 GAAP；非GAAP EPS 依序 0.27、0.28、0.25、0.29、0.38。26Q4 指引營收 845–846 百萬美元、非GAAP營業利益 156–157 百萬美元，公司預期 26Q4 轉為 GAAP 獲利(較原訂 2028 提前)。</p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">KEY WATCH 關鍵觀察點</h3>
+        <ul><li>26Q3 營收 7.825 億美元 +39% YoY、非GAAP營益率 17.5%(+220bps)，FY26 指引一年內自 27.85–27.95 億美元連升至 29.63 億美元</li><li>DBNR 122%(前季 120%、去年同期 119%)，大客戶約 5,000 家(+25%)占營收 75%，RPO 28.77 億美元 +34% YoY</li><li>非GAAP毛利率 72.4%，YoY -290bps，仍在 70–77% 長期區間內，AI 合約(CPU 算力 79 億美元)對毛利為核心觀察</li><li>26Q3 FCF 8,210 萬美元(率 10%，去年同期 13%)；資本支出占營收 15%，2027 年另需約 23 億美元合約專屬資本支出</li><li>近 3 季法說會指引達成率 9/9(營收、非GAAP營業利益、非GAAP EPS 皆超標，營收超標幅度 3.1%/4.7%/6.2%)；毛利率下滑未列指引；管理層可信度：高</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">催化劑 CATALYSTS</h3>
+        <ul><li>86 億美元 7 年期 AI 算力合約自 2027 年起逐步認列，年均約 12 億美元<span class="tag">（待驗證）</span></li><li>26Q4 預期首度 GAAP 轉盈，較原訂 2028 年提前<span class="tag">（進行中）</span></li><li>Workers 開發者平台擴張：1,000 萬活躍開發者，幾乎每筆 pool-of-funds 都含 Workers<span class="tag">（進行中）</span></li><li>Act 4 代理式流量與 pay-per-crawl 變現，已認列首筆收入但金額未揭露<span class="tag">（醞釀中）</span></li><li>投資人日長期模型：營益率 30%、FCF 率 30–35%、2028 年營收&gt;50 億美元<span class="tag">（結構性）</span></li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">主要風險 KEY RISKS</h3>
+        <ul><li>估值：股價 374.83 美元，動態PE 277x、EV/FY26 營收約 45x，市值約 1,340 億美元；FY27E 共識 EPS 1.86 仍對應 201x</li><li>毛利率：非GAAP 由 25Q3 的 75.3% 降至 72.4%，AI 算力合約毛利不明，可能再稀釋</li><li>資本密集：AI 合約需約 23 億美元額外資本支出(約 2025 全年資本支出 3.4 億美元的 7 倍)，短期壓低 FCF 率</li><li>SBC 與稀釋：9M SBC 4.42 億美元，基本加權股數年增 2.2%(3.49 億股至 3.57 億股)，另有可轉債 44.4 億美元</li><li>客戶集中：單筆 AI 合約年均約 12 億美元，約占今年營收 40%，且對手方未具名</li><li>競爭與波動：對 Zscaler、Palo Alto、Akamai、Fastly 的競爭持續；12/11 升評日反跌 6.5%，12 月內自 389 回落至 309 再回升，波動大</li></ul>
+        <p class="note">估值提醒：GAAP 虧損且非GAAP 動態PE 達 277x，PEG 約 9，遠高於 PEG 1.5–2.0 的貪婪區；價格已隱含 AI 合約與 30% 以上 EPS 成長多年兌現。｜ 生命週期：放量成長期：營收規模約 30 億美元年化、增速反而加速至 39%，AI 與資安需求疊加；非GAAP獲利改善中但 GAAP 尚未轉盈。</p>
+      </div>
+
+      <!-- ============ 企業價值分析（五大商業邏輯） ============ -->
+      <h2 class="section" id="enterprise">企業價值分析<span>FIVE-PILLAR BUSINESS LOGIC</span></h2>
+
+      <div class="card">
+        <h3 class="sub">1.1 經營團隊</h3>
+        <ul>
+          <li><b>資訊透明度：</b>主動揭露付費客戶、大客戶數、DBNR、RPO、pool-of-funds 等關鍵指標並說明上修原因(變量營收與提前續約)；對毛利率下滑原因說明偏簡略(僅提 Workers 毛利較低與運算效率改善)，負面資訊仍有披露。</li>
+          <li><b>言行一致性：</b>近 3 季營收皆明顯超標指引(Q1 639.8 vs 620–621、Q2 696.1 vs 664–665、Q3 782.5 vs 736–737 百萬美元)，FY26 指引由 27.85–27.95 億連升 3 次至 29.63 億；GAAP 獲利目標由 2028 年提前至 26Q4；戰略(平台整合＋開發者導向)一致，惟投資人日曾調整長期成長與利潤目標。</li>
+          <li><b>資本配置：</b>以本業再投資為主：資本支出約占營收 14–15%，另為 AI 合約追加約 23 億美元；無股利與庫藏股，以可轉債(本季發行 25 億美元、償還 13 億美元)籌資，股數年增約 2%。成長空間大但稀釋與資本密集度升高。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.2 產業趨勢</h3>
+        <ul>
+          <li><b>產業生命週期：</b>放量成長期：Gartner 估其可服務市場 2026 年約 2,380 億美元、2029 年約 3,840 億美元(投資人日資料，第三方轉述)，AI 推論與代理式網路為新增量。</li>
+          <li><b>市場規模：</b>TAM 約 2,380 億美元(2026，Gartner 引述，約 3,840 億美元至 2029) ／ SAM 資安(Zero Trust/WAF/DDoS)、網路與開發者平台合計；SAM 未單獨揭露，保守視為 TAM 的 30–40% 約 700–950 億美元(本報告推估，非公司數字) ／ SOM FY26E 營收約 29.6 億美元，約為 TAM 的 1.2%；公司目標 2028 年&gt;50 億美元</li>
+          <li><b>競爭格局：</b>CDN/邊緣：Akamai、Fastly；Zero Trust/SASE：Zscaler、Palo Alto Networks；開發者平台：Fastly Compute 與大型雲端。無公開精確市占，Cloudflare 在 Zero Trust 對第一代廠商贏率提升(管理層說法)，競爭強度高。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.3 商業模式</h3>
+        <ul>
+          <li><b>價值主張：</b>單一全球網路上整合資安、效能、Zero Trust 與 Workers 開發者平台，並向 AI 算力與代理式流量延伸，降低客戶多供應商成本。</li>
+          <li><b>目標客群與通路：</b>從自助式開發者到大型企業與 AI 公司；大客戶(&gt;10 萬美元)約 5,000 家占營收 75%，以直銷加合作夥伴與自助通路並行。</li>
+        </ul>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>含金量指標</th><th>數值</th></tr>
+            <tr><td>營業利益率</td><td>GAAP -8.7%／非GAAP 17.5%(26Q3)（含金量 低）</td></tr>
+            <tr><td>營業現金流／稅後淨利</td><td>GAAP 淨損不適用；9M OCF 4.913 億美元 vs 非GAAP 淨利 3.455 億美元約 142%，差異主因 SBC</td></tr>
+            <tr><td>資本支出／營收</td><td>2025 約 15.8%(含資本化軟體 3.43 億美元)；2026 指引 14–15%；2027 另有約 23 億美元合約專屬投入</td></tr>
+            <tr><td>現金循環天數</td><td>約 -34 天(DSO 約 56 天、無存貨、DPO 約 90 天，AP 含資本支出應付，僅供參考)</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.4 競爭優勢</h3>
+        <ul>
+          <li><b>類型：</b>網路效應、經濟規模、轉換成本(可複選)</li>
+          <li><b>強度與期間：</b>全球邊緣網路規模與多產品綁定構成中高強度優勢，預期可維持 5–10 年；但毛利率下滑顯示價格優勢並未擴大，AI 算力為資本密集新戰場。</li>
+          <li><b>ROE 軌跡：</b>GAAP 持續虧損，ROE 為負(TTM 淨損約 2.4 億美元對股東權益 14.6 億美元)；無股利，保留盈餘率不適用。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.5 成長動能</h3>
+        <ul>
+          <li><b>營收驅動：</b>營收=客戶數×ARPU：付費客戶單季淨增 15.8 萬、大客戶 +25%、DBNR 122%；結構為資安/網路訂閱加 Workers 用量，AI 合約新增約 12 億美元/年。</li>
+          <li><b>毛利率改善動能：</b>規模與銷售生產力(S&amp;M 占非GAAP營收 34.5%)、裁員後組織扁平、算力效率；逆風為 Workers 與 AI 算力產品組合拉低毛利。</li>
+          <li><b>EPS 三大引擎：</b>EPS=ROE×股東權益/股數：ROE 為負、股東權益 14.6 億美元、流通股約 3.58 億股(年增約 2%)；非GAAP EPS 主靠營業槓桿，股數反向稀釋。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">1.6 經營假設（三情境）</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>情境</th><th>未來 3 年 EPS CAGR</th><th>對應企業價值</th></tr>
+            <tr><td>悲觀</td><td>約 15–20%</td><td>營收 CAGR 降至約 20%、毛利率續降至 68–70%；2029E 非GAAP EPS 約 2.1–2.3 美元，企業價值平庸，估值大幅下修</td></tr>
+            <tr><td>高機率</td><td>約 30%</td><td>營收 CAGR 約 30%(達 2028 年&gt;50 億美元)，營益率升至 22–25%；2029E EPS 約 3.0 美元，企業價值優質</td></tr>
+            <tr><td>樂觀</td><td>約 40–45%</td><td>AI 合約毛利達標且 30% 營益率提早實現；2029E EPS 約 4.0–4.5 美元，企業價值頂尖但估值仍高</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ 市場估值（PEG / PE） ============ -->
+      <h2 class="section" id="valuation">市場估值<span>PEG / PE VALUATION</span></h2>
+
+      <div class="card">
+        <h3 class="sub">2.1 估值現況</h3>
+        <ul>
+          <li>近 4 季 EPS：非GAAP 1.20 美元(0.28+0.25+0.29+0.38)；GAAP -0.68 美元</li>
+          <li>預估 G（未來 3–5 年 EPS CAGR）：約 30% — 依據：FY23–FY26E 非GAAP EPS CAGR 約 40%(0.49→1.35)；FY27E 共識約 1.86(+38%，17 位分析師，TIKR/投資彙整，非 FactSet)；營收共識 FY27 約 38.9 億美元；扣除稀釋與 AI 合約毛利不確定，保守取 30%。</li>
+          <li><b>靜態 PE：</b>312x(TTM 非GAAP EPS 1.20；GAAP 虧損不適用)</li>
+          <li><b>動態 PE：</b>277x(FY26E 1.35)／201x(FY27E 共識 1.86)</li>
+          <li><b>PEG：</b>約 9(6–10)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.2 PEG 區間對照</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>市場情緒</th><th>PEG 區間</th><th>目前是否符合</th></tr>
+            <tr class="current"><td>貪婪興奮</td><td>1.5–2.0</td><td>✓</td></tr><tr><td>樂觀開心</td><td>1.2–1.5</td><td></td></tr><tr><td>過渡階段</td><td>0.8–1.2</td><td></td></tr><tr><td>悲觀失望</td><td>0.6–0.8</td><td></td></tr><tr><td>恐懼絕望</td><td>0.4–0.6</td><td></td></tr>
+          </table>
+        </div>
+        <p>→ <b>市場情緒判斷：</b><span class="pill">貪婪興奮</span></p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.3 PE 預估區間</h3>
+        <ul>
+          <li>合理 PE 區間：40x – 70x</li>
+          <li>對應股價區間：74 – 130</li>
+          <li>便宜價：約 74 美元以下(40x FY27E EPS)　|　合理價：約 102 美元(55x)　|　偏高價：約 130 美元(70x)　|　昂貴價：約 186 美元以上(100x 以上)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">2.4 安全邊際三層級</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>層級</th><th>評估</th></tr>
+            <tr><td>市場估值 MOS</td><td>約 -273 美元(合理價約 102 vs 現價 374.83，-73%)</td></tr>
+            <tr><td>企業價值 MOS</td><td>約 -189 美元(2029E EPS 3.4×55x≈186 美元貼現前，仍低於現價；樂觀情境 4.5×70x≈315 美元仍不足)</td></tr>
+            <tr><td>投資組合 MOS</td><td>單檔上限 2%(高波動、估值昂貴)；軟體/資安同質標的合計不超過 10%</td></tr>
+          </table>
+        </div>
+      </div>
+
+      
+
+      <!-- ============ 股價生命週期定位 ============ -->
+      <h2 class="section" id="lifecycle">股價生命週期定位<span>SWING LIFECYCLE STAGE</span></h2>
+
+      <div class="card">
+        <h3 class="sub">3.1 技術面快照</h3>
+        <ul>
+          <li>股價 vs 50 / 150 / 200 DMA：股價 374.83 高於 50DMA 315.80(+18.7%)、150DMA 292.12(+28.3%)、200DMA 271.01(+38.3%)，50&gt;150&gt;200 多頭排列(TradingView 快照)</li>
+          <li>200 DMA 趨勢：上揚</li>
+          <li>近 6 個月波段高低點：墊高</li>
+          <li>量價型態：10 日相對量 0.94，無極限大量；12/11 升評日反跌 6.5%、12/15 因 AI 合約 +10.3%，量價未逐根驗證</li>
+          <li>股價乖離（季線）：約 +19%(以 50DMA 近似，未取得 60MA)，未達超買 50%</li>
+          <li>是否出現特定型態：無(12 月高位劇烈震盪 389→309→375，未確認 VCP)</li>
+        </ul>
+        
+      </div>
+
+      <div class="card">
+        <h3 class="sub">3.2 階段判定</h3>
+        <p>→ <b>目前處於：</b><span class="pill">4 多頭上漲</span></p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">3.3 主要風險識別</h3>
+        <ul>
+          <li>永久虧損風險：很高</li>
+          <li>錯失機會風險：中</li>
+        </ul>
+      </div>
+
+      <!-- ============ VCP 型態與進出場 ============ -->
+      <h2 class="section" id="vcp">VCP 型態與進出場<span>VCP PATTERN &amp; ENTRY/EXIT</span></h2>
+      <div class="card">
+        <h3 class="sub">4.1 VCP結構檢視</h3><ul><li>VCP 級別：週K(資料不足，未能機械計算)</li><li>收縮次數(T)：資料不足，無法機械計算</li><li>回檔幅度是否遞減：資料不足，無法機械計算</li><li>最後一次回檔是否小於 5%：資料不足，無法機械計算</li><li>凹洞量：資料不足，未見明確凹洞量</li><li>是否創新高：否，現價距 52 週高點 389 約 -3.6%</li><li>量價型態：資料不足，無法驗證</li></ul><h3 class="sub">4.2 可能進場點</h3><div class="tbl-wrap"><table><tr><th>進場點</th><th>條件是否成立</th><th>對應停損</th><th>建議下注</th></tr><tr><td>凹洞量能點</td><td>資料不足，無法機械計算</td><td>跌破凹洞量當日最低點(待週K資料)</td><td>約 20%</td></tr><tr><td>帶量突破點</td><td>未成立：現價 374.83 低於 389 前高，尚無帶量突破確認</td><td>買進價下方 7–8%(上限 10%)；參考支撐約 334.84 與 50DMA 約 316</td><td>約 50%</td></tr><tr><td>回測成功點</td><td>資料不足，無法機械計算</td><td>跌破帶量三盤過之三盤最低點</td><td>約 30%</td></tr></table></div><h3 class="sub">4.3 七大供需轉折訊號</h3><ul class="checklist"><li>極限大量</li><li>超買反轉（季線乖離 &gt;50% / 80%）</li><li>產業逆風</li><li>利多不漲</li><li>利空下跌</li><li>量價背離</li><li>大量黑K</li></ul>
+      </div>
+
+      <!-- ============ 投資組合建議（凱利公式） ============ -->
+      <h2 class="section" id="portfolio">投資組合建議<span>KELLY POSITION SIZING</span></h2>
+
+      <div class="card">
+        <h3 class="sub">5.1 倉位定位</h3>
+        <ul>
+          <li><b>類型：</b>暫不投資</li>
+          <li><b>建議週期：</b>不適合(長期)；僅順勢波段可 3–8 個月</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">5.2 下注比重（金字塔分批）</h3>
+        <ul>
+          <li>估計勝率：約 35%</li>
+          <li>估計賠率：約 2.5(目標 +20%/停損 -8%)</li>
+          <li>1/4 凱利公式下的最大下注比重：約 2.3%(全凱利 0.35-0.65/2.5=9%，取 1/4)</li>
+          <li><b>目前建議買入：</b>暫不投資；金字塔依序為合理價約 102 美元 2%→偏低約 85 美元 3%→便宜約 74 美元 5%，現價遠高於合理價，PEG 屬貪婪興奮，僅持有者續抱。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">5.3 預先設定的賣出條件</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>賣出理由</th><th>觸發條件</th></tr>
+            <tr><td>錯判買進理由</td><td>26Q4/27Q1 營收 YoY 回落至 30% 以下，或 DBNR 跌破 118%</td></tr><tr><td>買進理由消失</td><td>AI 合約認列延後、或非GAAP毛利率跌破 70% 長期區間下緣，或 26Q4 未如期 GAAP 轉盈</td></tr><tr><td>市場估值過高</td><td>PEG 大於 2 已成立(目前約 9)，分批減碼；股價每上漲 20% 再減 1/4 部位</td></tr><tr><td>機會成本過高</td><td>同業(如 CRWD/ZS 等)PEG 明顯較低且成長相近，或 NET 動態PE 持續大於 200x 而 EPS 上修停滯</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ 後續觀測重點 ============ -->
+      <h2 class="section" id="watch">後續觀測重點<span>FORWARD WATCHLIST</span></h2>
+
+      <div class="card">
+        <h3 class="sub">質化催化劑</h3>
+        <ul><li>AI 合約毛利率揭露優於公司平均，推升長期營益率目標可信度</li><li>Act 4(pay-per-crawl、代理式流量)出現可量化營收</li><li>更多 AI 公司簽下類似多年期算力合約，降低客戶集中度</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">量化催化劑</h3>
+        <ul>
+          <li>下次法說會：待公告(第三方預估 2027-02-04，亦有列 02-08；公司通常於 1 月中公告)</li>
+          <li>下次財報公布：待公告(第三方預估 2027-02-04，10-K 隨後)</li>
+        </ul>
+        <p><b>關鍵觀測指標：</b></p>
+        <ul><li>營收 YoY 是否維持 35% 以上(26Q4 指引 +38%)</li><li>非GAAP毛利率是否守住 70%，及 AI 合約毛利揭露</li><li>DBNR 是否持續 120% 以上，RPO 與 cRPO 增速</li><li>GAAP 營益率與 26Q4 GAAP 轉盈，SBC 占營收比</li><li>資本支出/營收與 FCF 率(26Q3 10%)，2027 年合約專屬資本支出節奏</li></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sub">觸發重新評估的條件</h3>
+        <ul><li>股價回落至 130 美元(70x FY27E)以下且基本面未惡化，重啟完整評估與分批布局</li><li>收盤跌破 50DMA 約 316 且 200DMA 轉平，視為多頭上漲階段結束</li><li>有效突破 389 且量增，並完成週K收縮型態，才評估帶量突破點試單</li><li>非GAAP毛利率單季跌破 70% 或營收 YoY 低於 30%</li><li>FY27 共識 EPS 上修到 2.3 美元以上(約 +25%)，重算 G 與合理價</li></ul>
+      </div>
+
+      <!-- ============ 重要提醒 ============ -->
+      <h2 class="section" id="disclaimer">重要提醒<span>IMPORTANT NOTES</span></h2>
+      <div class="warn-box">
+        <p>本報告依「投資邏輯」框架建構，內容包含對企業價值、市場估值、技術面之分析判斷，<b>僅供投資邏輯思考之用，並非個別投資建議</b>。實際投資決策請依個人財務狀況、風險承受度與獨立判斷為準。</p>
+      </div>
+
+    </div>
+
+    <footer class="foot" id="sources">
+      <p style="margin-bottom:10px;"><b>資料來源：</b>SEC 8-K 新聞稿 Q1/Q2/Q3 2026 與 Q4/FY2025(sec.gov)、Cloudflare 投資人關係 cloudflare.net 與 FY2023 新聞稿(cloudflare.com)、Motley Fool 26Q3 法說會逐字稿摘要(fool.com，LLM 輔助轉錄)、TIKR(AI 合約、分析師目標價)、Benzinga、Defense World、TradingKey(12 月股價與技術位階)、Quartr 與 Fool：2026 投資人日 TAM 與長期目標(第三方轉述)、Webull/Simply Wall St、Investing.com、Earnings Whispers(共識與財報日預估)、CNBC 報價頁(52 週高低日期)、TradingView(僅 get-symbol-data 快照：SMA/52週/RSI/ADX；日K/週K 未取得)</p>
+      <p>分析框架：投資邏輯（企業價值 × 市場估值 × 波段順向 × 投資組合）　|　由 deep-analysis workflow（stock-analysis skill 完整框架）產出　|　最後更新 2026-12-21</p>
+    </footer>
+
+  </div>
+</body>
+
+</html>
